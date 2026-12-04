@@ -62,7 +62,7 @@ Ninguna. Es el primer cambio del repo.
 ## Impact
 
 - **Repo nuevo y público:** `ivanamat/macos`, con GitHub Pages activado (fuente: GitHub Actions).
-- **GitHub App nueva** `ivanamat-macos-publisher` (Contents: lectura y escritura, Metadata: lectura),
+- **GitHub App nueva** «Iván Amat - macOS» (Contents: lectura y escritura, Metadata: lectura),
   instalada solo en `ivanamat/macos`.
 - **Repo privado `ivanamat/macos-file-transfer-client`:** queda fuera de este cambio y tendrá su
   propio cambio OpenSpec (`publish-to-public-hub`), que hará falta aprobar aparte. Incluirá:

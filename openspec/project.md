@@ -41,7 +41,7 @@ Autor: Iván Amat. Licencia: todos los derechos reservados.
 | Sitio | VitePress (Node LTS), i18n con carpetas por idioma |
 | Despliegue | GitHub Pages con `actions/deploy-pages` (fuente: GitHub Actions) |
 | Automatización | GitHub Actions + `gh` CLI + scripts Node (`src/scripts/`) |
-| Credencial entre repos | GitHub App `ivanamat-macos-publisher`, instalada solo en `ivanamat/macos` |
+| Credencial entre repos | GitHub App «Iván Amat - macOS», instalada solo en `ivanamat/macos` |
 | Especificaciones | OpenSpec (`schema: spec-driven`) |
 
 ## 4. Estructura del repositorio

@@ -90,7 +90,7 @@ release vX.Y.Z (.dmg + SHA256SUMS.txt)
                                                              └─ deploy-pages.yml → GitHub Pages
 ```
 
-La escritura en el hub se hace con la GitHub App **ivanamat-macos-publisher**:
+La escritura en el hub se hace con la GitHub App **Iván Amat - macOS**:
 - está instalada solo en este repo;
 - tiene permisos de Contents (lectura y escritura) y Metadata (lectura);
 - sus tokens duran una hora.
@@ -118,7 +118,7 @@ El hub no guarda ningún secreto.
 
      ```sh
      gh variable set HUB_APP_CLIENT_ID --repo ivanamat/macos-otra-app --body "<Client ID de la App>"
-     gh secret set HUB_APP_PRIVATE_KEY --repo ivanamat/macos-otra-app < ivanamat-macos-publisher.pem
+     gh secret set HUB_APP_PRIVATE_KEY --repo ivanamat/macos-otra-app < iván-amat-macos.private-key.pem
      ```
 
    - Añade `.github/workflows/distribute.yml`:

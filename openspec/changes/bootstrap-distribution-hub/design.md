@@ -115,7 +115,7 @@ El repo está vacío salvo por OpenSpec (ver `proposal.md`). La primera app,
 - Alternativa descartada: `workflow_run`. Su contexto de rama y etiqueta es menos fiable.
 
 **H-07 · GitHub App en lugar de un PAT.**
-- `ivanamat-macos-publisher`: Contents: lectura y escritura (releases y `repository_dispatch`),
+- «Iván Amat - macOS»: Contents: lectura y escritura (releases y `repository_dispatch`),
   Metadata: lectura. Sin webhook. Instalada solo en `ivanamat/macos`.
 - Se crea con el *manifest flow* de GitHub: un clic del usuario en el navegador y luego
   `POST /app-manifests/{code}/conversions` devuelve el ID y la clave.

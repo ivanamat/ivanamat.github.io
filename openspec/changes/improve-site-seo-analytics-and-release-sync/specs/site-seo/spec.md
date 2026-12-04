@@ -1,0 +1,54 @@
+# Spec Delta
+
+## Purpose
+
+Que buscadores y redes sociales indexen y presenten bien cada página del hub, en el idioma correcto.
+
+## ADDED Requirements
+
+### Requirement: Metadatos propios por página
+Cada página indexable DEBE (MUST) tener:
+- un título único;
+- una descripción de 70 a 160 caracteres en su idioma;
+- una URL `canonical` absoluta;
+- Open Graph (`og:title`, `og:description`, `og:url`, `og:image`, `og:locale` y `og:locale:alternate`) y Twitter Card `summary_large_image`.
+
+#### Scenario: Instalación en inglés
+- **WHEN** se compila `en/apps/<slug>/install`
+- **THEN** su HTML contiene un `<title>` y una `meta description` en inglés distintos de los de cualquier otra página, `canonical` hacia su URL absoluta y `og:locale` `en_US` con `og:locale:alternate` `es_ES`
+
+### Requirement: Alternativas de idioma
+Cada página DEBE (MUST) declarar con `<link rel="alternate" hreflang>` su versión en cada idioma
+soportado y `x-default`. La raíz del sitio es la `x-default` de la portada y redirige por idioma.
+
+#### Scenario: Página con traducción
+- **WHEN** se compila `es/apps/<slug>/user_guide`
+- **THEN** contiene `hreflang="es"` hacia sí misma, `hreflang="en"` hacia `en/apps/<slug>/user_guide` y `hreflang="x-default"`
+
+### Requirement: Datos estructurados
+El sitio DEBE (MUST) incluir JSON-LD válido:
+- `WebSite` y `Person` (autor) en las portadas;
+- `SoftwareApplication` en la ficha y la instalación de cada app, con sistema operativo, categoría, versión vigente, precio 0 y URL de descarga;
+- `BreadcrumbList` en las páginas de apps.
+
+#### Scenario: Ficha de app
+- **GIVEN** la versión estable vigente es 0.1.1
+- **WHEN** se compila la ficha de la app
+- **THEN** su JSON-LD `SoftwareApplication` tiene `softwareVersion` `0.1.1`, `operatingSystem` `macOS 15.0 o posterior` y `offers.price` `0`
+
+### Requirement: Sitemap e indexación
+El sitio DEBE (MUST) publicar `sitemap.xml` con todas las páginas indexables, su `lastmod` y sus
+alternativas de idioma. Las páginas de redirección (`download`) y la de error no aparecen en él y
+llevan `noindex`.
+
+#### Scenario: Sitemap tras compilar
+- **WHEN** se compila el sitio
+- **THEN** `sitemap.xml` lista las páginas de los dos idiomas con `xhtml:link` `hreflang` y no contiene ninguna URL `download`
+
+### Requirement: Imágenes accesibles
+Toda imagen de contenido DEBE (MUST) tener un texto alternativo descriptivo en el idioma de la
+página. La compilación falla si alguna no lo tiene.
+
+#### Scenario: Imagen sin alt
+- **WHEN** una página incluye una imagen sin `alt`
+- **THEN** la comprobación de la CI falla y señala el archivo

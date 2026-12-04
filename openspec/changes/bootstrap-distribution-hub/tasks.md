@@ -51,17 +51,17 @@
 
 ## 9. Publicación en GitHub (requiere confirmación del usuario antes de cada paso)
 
-- [ ] 9.1 Primer commit (`feat: bootstrap macOS apps distribution hub`, Conventional Commits en inglés), `gh repo create ivanamat/macos --public` y push de `main`. Verificar con `gh repo view`.
-- [ ] 9.2 Activar Pages con la fuente «GitHub Actions» (`gh api`) y lanzar `deploy-pages`. Verificar que `https://ivanamat.github.io/macos/` responde y redirige por idioma.
-- [ ] 9.3 Crear y subir la etiqueta inmutable `publisher-v1.0.0` y el alias `publisher-v1` en el mismo commit (H-16). Verificar con `git ls-remote --tags` que los dos apuntan al mismo commit.
+- [x] 9.1 Primer commit (`feat: bootstrap macOS apps distribution hub`, Conventional Commits en inglés), `gh repo create ivanamat/macos --public` y push de `main`. Verificar con `gh repo view`.
+- [x] 9.2 Activar Pages con la fuente «GitHub Actions» (`gh api`) y lanzar `deploy-pages`. Verificar que `https://ivanamat.github.io/macos/` responde y redirige por idioma.
+- [x] 9.3 Crear y subir la etiqueta inmutable `publisher-v1.0.0` y el alias `publisher-v1` en el mismo commit (H-16). Verificar con `git ls-remote --tags` que los dos apuntan al mismo commit.
 
 ## 10. GitHub App (requiere un clic del usuario)
 
-- [ ] 10.1 Crear `ivanamat-macos-publisher` con el *manifest flow* (Contents: lectura y escritura, Metadata: lectura, sin webhook) e instalarla solo en `ivanamat/macos`. Verificar con `gh api /repos/ivanamat/macos/installation`.
-- [ ] 10.2 Guardar `HUB_APP_CLIENT_ID` (variable) y `HUB_APP_PRIVATE_KEY` (secreto) en `ivanamat/macos-file-transfer-client` y borrar la clave local. Verificar con `gh variable list` y `gh secret list`.
+- [ ] 10.1 Crear la App «Iván Amat - macOS» (nombre elegido por el usuario) con el *manifest flow* (Contents: lectura y escritura, Metadata: lectura, sin webhook) e instalarla solo en `ivanamat/macos`. Verificar con `gh api /repos/ivanamat/macos/installation`.
+- [x] 10.2 Guardar `HUB_APP_CLIENT_ID` (variable) y `HUB_APP_PRIVATE_KEY` (secreto) en `ivanamat/macos-file-transfer-client` y borrar la clave local. Verificar con `gh variable list` y `gh secret list`.
 
 ## Workflow follow-up
 
-- Cambio OpenSpec `publish-to-public-hub` en `ivanamat/macos-file-transfer-client`, que el usuario aprueba aparte: `src/docs/es` y `src/docs/en` (con la traducción de `handoff/`), `distribute.yml`, job `publish` en `release.yml`, spec `release-distribution`, `config.yaml`, `AGENTS.md`, README y CHANGELOG.
+- Cambio OpenSpec `publish-to-public-hub` en `ivanamat/macos-file-transfer-client`, que el usuario aprueba aparte: `docs/es` y `docs/en` (con la traducción de `handoff/`), `distribute.yml`, job `publish` en `release.yml`, spec `release-distribution`, `config.yaml`, `AGENTS.md`, README y CHANGELOG.
 - Prueba de extremo a extremo: `workflow_dispatch` de `distribute.yml` con `v0.1.0` y comprobación de la release del hub, del commit del bot, del despliegue y de la descarga (200 y SHA correcto).
 - Archivar `bootstrap-distribution-hub` después de la prueba de extremo a extremo y validar con `--strict`.
