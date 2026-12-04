@@ -47,18 +47,7 @@ renombres la app: si lo haces, macOS mostrará el nombre nuevo en lugar de «Fil
 
 ## 2. La ventana principal
 
-```
-┌──────────────────────────┬──────────────────────────────────────────────┐
-│ Conexiones               │  ‹ ›  ↑   /  home  usuario         [+][⇪][⇩]… │
-│  ● Producción (SFTP)     │ ┌──────────────────────────────────────────┐ │
-│    Copias (FTP)          │ │ Nombre          Fecha de modif.  Tamaño   │ │
-│    Nube (WebDAVS)        │ │ 📁 docs                                   │ │
-│    Router (SSH)          │ │ 📄 informe.pdf   2,1 MB                   │ │
-│                          │ └──────────────────────────────────────────┘ │
-│──────────────────────────│ 3 de 10 archivos · 12 MB de 40 MB · 2:05 …   │
-│ ⏻ Mostrar en Finder      │                                              │
-└──────────────────────────┴──────────────────────────────────────────────┘
-```
+<img class="screenshot" src="/assets/apps/macos-file-transfer-client/screenshots/es/main-window.png" alt="Ventana principal de File Transfer con conexiones guardadas en la barra lateral" width="903" />
 
 - **Barra lateral «Conexiones»:** tus conexiones guardadas, por orden alfabético. Cada una muestra
   el protocolo, el servidor y «Finder» si está visible en Finder. La marca de la derecha indica el

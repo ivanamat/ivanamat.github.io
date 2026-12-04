@@ -107,3 +107,13 @@ test('notas: enlace al README sin ancla → instalación', () => {
   const out = sanitizeNotes(`[README](https://github.com/ivanamat/${slug})`, { slug, lang: 'en' })
   assert.ok(out.includes('[README](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install)'))
 })
+
+test('los diagramas ASCII de ventanas se sustituyen por la captura; el resto del código se conserva', async () => {
+  const { importGuide } = await import('../import-guide.mjs')
+  const md = '# Guía\n\n## 2. Ventana\n\n```\n┌──┐\n│ a │\n└──┘\n```\n\n```sh\nxattr -cr /Applications/X.app\n```\n'
+  const out = importGuide(md, { slug: 'x', shot: { src: '/assets/apps/x/screenshots/es/main-window.png', alt: 'Ventana "principal"' } })
+  assert.ok(!out.includes('┌'))
+  assert.ok(out.includes('<img class="screenshot" src="/assets/apps/x/screenshots/es/main-window.png" alt="Ventana &quot;principal&quot;"'))
+  assert.ok(out.includes('xattr -cr /Applications/X.app'))
+  assert.ok(importGuide(md, { slug: 'x' }).includes('┌'))
+})

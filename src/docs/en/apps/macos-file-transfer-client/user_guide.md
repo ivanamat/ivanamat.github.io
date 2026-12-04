@@ -53,18 +53,7 @@ on in Finder settings. Do not rename the app: if you do, macOS will show the new
 
 ## 2. The main window
 
-```
-┌──────────────────────────┬──────────────────────────────────────────────┐
-│ Conexiones               │  ‹ ›  ↑   /  home  user            [+][⇪][⇩]… │
-│  ● Production (SFTP)     │ ┌──────────────────────────────────────────┐ │
-│    Backups (FTP)         │ │ Nombre          Fecha de modif.  Tamaño   │ │
-│    Cloud (WebDAVS)       │ │ 📁 docs                                   │ │
-│    Router (SSH)          │ │ 📄 report.pdf    2.1 MB                   │ │
-│                          │ └──────────────────────────────────────────┘ │
-│──────────────────────────│ 3 de 10 archivos · 12 MB de 40 MB · 2:05 …   │
-│ ⏻ Mostrar en Finder      │                                              │
-└──────────────────────────┴──────────────────────────────────────────────┘
-```
+<img class="screenshot" src="/assets/apps/macos-file-transfer-client/screenshots/es/main-window.png" alt="File Transfer main window with saved connections in the sidebar (Spanish interface)" width="903" />
 
 - **"Conexiones" sidebar** (*Connections*): your saved connections, in alphabetical order. Each one
   shows the protocol, the server and "Finder" if it is visible in Finder. The mark on the right shows

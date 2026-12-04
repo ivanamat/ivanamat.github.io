@@ -14,7 +14,7 @@
 //   quitan (las imágenes de las guías van en assets/apps/<slug>/ del hub).
 // - Anclas internas (#…) del formato de GitHub → ids de VitePress.
 // - Los bloques de código no se tocan.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMain } from './lib/is-main.mjs'
@@ -133,7 +133,29 @@ export function guideDescription(app, lang) {
   return lang === 'es' ? `Guía de uso de ${app.name}: ${summary}` : `${app.name} user guide: ${summary}`
 }
 
-export function importGuide(md, { slug, description }) {
+/**
+ * Captura de la ventana principal para la guía de un idioma: la de ese idioma o, si no existe, la
+ * española (la interfaz de la app solo está en español por ahora). null si no hay ninguna.
+ */
+export function mainWindowShot(root, app, lang) {
+  for (const l of [lang, 'es']) {
+    if (!existsSync(resolve(root, 'assets', 'apps', app.slug, 'screenshots', l, 'main-window.png'))) continue
+    const alt = lang === 'es'
+      ? `Ventana principal de ${app.name} con conexiones guardadas en la barra lateral`
+      : `${app.name} main window with saved connections in the sidebar${l === 'es' ? ' (Spanish interface)' : ''}`
+    return { src: `/assets/apps/${app.slug}/screenshots/${l}/main-window.png`, alt }
+  }
+  return null
+}
+
+/** Sustituye los diagramas ASCII de ventanas (bloques de código con ┌ … └) por la captura real. */
+export function replaceWindowDiagrams(md, shot) {
+  if (!shot) return md
+  const img = `<img class="screenshot" src="${shot.src}" alt="${shot.alt.replace(/"/g, '&quot;')}" width="903" />`
+  return md.replace(/^```[a-z]*\n([\s\S]*?)^```[ \t]*$/gm, (block, code) => (/[┌╭]/.test(code) && /[└╰]/.test(code) ? img : block))
+}
+
+export function importGuide(md, { slug, description, shot = null }) {
   md = md.replace(/\r\n/g, '\n').replace(/^﻿/, '')
   const h1 = md.match(/^#[ \t]+(.+)$/m)
   const title = h1 ? plainHeading(h1[1]) : slug
@@ -141,6 +163,7 @@ export function importGuide(md, { slug, description }) {
   const firstH2 = md.search(/^##[ \t]/m)
   const head = firstH2 < 0 ? md : md.slice(0, firstH2)
   md = head.replace(LIVING_DOC, '') + (firstH2 < 0 ? '' : md.slice(firstH2))
+  md = replaceWindowDiagrams(md, shot)
   const body = transform(md, { slug, installHref: './install', guideHref: './user_guide' }).replace(/\n{3,}/g, '\n\n').trim()
   const fm = ['---', `title: ${JSON.stringify(title)}`, ...(description ? [`description: ${JSON.stringify(description)}`] : []),
     'outline: [2, 3]', 'editLink: false',
@@ -164,7 +187,7 @@ if (isMain(import.meta.url)) {
     const [lang, input, output] = rest
     const root = resolve(fileURLToPath(import.meta.url), '../..')
     const app = JSON.parse(readFileSync(resolve(root, 'apps', slug, 'app.json'), 'utf8'))
-    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug, description: guideDescription(app, lang) }))
+    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang) }))
   } else if (mode === 'notes' && (rest.length === 2 || rest.length === 3)) {
     const [input, output, lang = 'es'] = rest
     writeFileSync(output, sanitizeNotes(readFileSync(input, 'utf8'), { slug, lang }))

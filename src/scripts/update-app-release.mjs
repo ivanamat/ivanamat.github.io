@@ -13,7 +13,7 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compareSemver, isSemver, isPrereleaseVersion } from './lib/semver.mjs'
 import { renderBlock, replaceBlock } from './lib/release-block.mjs'
-import { guideDescription, importGuide } from './import-guide.mjs'
+import { guideDescription, importGuide, mainWindowShot } from './import-guide.mjs'
 import { isMain } from './lib/is-main.mjs'
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -94,7 +94,7 @@ export function applyRelease(root, payload, { guidesDir } = {}) {
       const guide = join(guidesDir, `USER_GUIDE.${lang}.md`)
       if (existsSync(guide)) {
         const out = join(root, 'docs', lang, 'apps', payload.app, 'user_guide.md')
-        writeIfChanged(out, importGuide(readFileSync(guide, 'utf8'), { slug: payload.app, description: guideDescription(app, lang) }), changed)
+        writeIfChanged(out, importGuide(readFileSync(guide, 'utf8'), { slug: payload.app, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang) }), changed)
       } else {
         warnings.push(`la versión ${payload.release.version} no trae la guía en «${lang}»; se conserva la actual`)
       }
