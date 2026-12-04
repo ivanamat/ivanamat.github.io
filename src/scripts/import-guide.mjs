@@ -126,7 +126,14 @@ function transform(md, opts) {
 
 const LIVING_DOC = /^>[^\n]*(documento vivo|living document)[^\n]*\n(?:>[^\n]*\n)*\n?/im
 
-export function importGuide(md, { slug }) {
+/** Descripción SEO de la guía de uso a partir de app.json (nombre y resumen en ese idioma). */
+export function guideDescription(app, lang) {
+  const summary = app?.summary?.[lang]
+  if (!summary) return undefined
+  return lang === 'es' ? `Guía de uso de ${app.name}: ${summary}` : `${app.name} user guide: ${summary}`
+}
+
+export function importGuide(md, { slug, description }) {
   md = md.replace(/\r\n/g, '\n').replace(/^﻿/, '')
   const h1 = md.match(/^#[ \t]+(.+)$/m)
   const title = h1 ? plainHeading(h1[1]) : slug
@@ -135,7 +142,8 @@ export function importGuide(md, { slug }) {
   const head = firstH2 < 0 ? md : md.slice(0, firstH2)
   md = head.replace(LIVING_DOC, '') + (firstH2 < 0 ? '' : md.slice(firstH2))
   const body = transform(md, { slug, installHref: './install', guideHref: './user_guide' }).replace(/\n{3,}/g, '\n\n').trim()
-  const fm = ['---', `title: ${JSON.stringify(title)}`, 'outline: [2, 3]', 'editLink: false',
+  const fm = ['---', `title: ${JSON.stringify(title)}`, ...(description ? [`description: ${JSON.stringify(description)}`] : []),
+    'outline: [2, 3]', 'editLink: false',
     `# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.`, '---', '']
   return fm.join('\n') + '\n' + body + '\n'
 }
@@ -153,8 +161,10 @@ export function sanitizeNotes(md, { slug, lang = 'es' }) {
 if (isMain(import.meta.url)) {
   const [mode, slug, ...rest] = process.argv.slice(2)
   if (mode === 'guide' && rest.length === 3) {
-    const [, input, output] = rest
-    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug }))
+    const [lang, input, output] = rest
+    const root = resolve(fileURLToPath(import.meta.url), '../..')
+    const app = JSON.parse(readFileSync(resolve(root, 'apps', slug, 'app.json'), 'utf8'))
+    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug, description: guideDescription(app, lang) }))
   } else if (mode === 'notes' && (rest.length === 2 || rest.length === 3)) {
     const [input, output, lang = 'es'] = rest
     writeFileSync(output, sanitizeNotes(readFileSync(input, 'utf8'), { slug, lang }))

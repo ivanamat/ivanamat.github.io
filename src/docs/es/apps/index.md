@@ -1,5 +1,6 @@
 ---
-title: Apps
+title: Catálogo de apps para macOS
+description: Catálogo de las apps nativas para macOS de Iván Amat, con la última versión, su instalación paso a paso y la guía de uso completa.
 ---
 
 # Apps

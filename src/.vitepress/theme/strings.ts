@@ -21,6 +21,11 @@ const strings = {
     redirecting: 'Iniciando la descarga…',
     manual: 'Si no empieza sola, descárgala aquí:',
     back: 'Volver a la instalación',
+    consentTitle: 'Cookies de analítica',
+    consentText: 'Usamos Google Analytics para saber qué páginas se visitan y mejorar el sitio. Solo se activa si lo aceptas, y puedes cambiar de idea cuando quieras desde el pie de página.',
+    consentMore: 'Más información',
+    consentAccept: 'Aceptar',
+    consentReject: 'Rechazar',
   },
   en: {
     install: 'Install',
@@ -40,6 +45,11 @@ const strings = {
     redirecting: 'Starting the download…',
     manual: 'If it does not start automatically, download it here:',
     back: 'Back to installation',
+    consentTitle: 'Analytics cookies',
+    consentText: 'We use Google Analytics to learn which pages are visited and improve the site. It is only enabled if you accept, and you can change your mind at any time from the footer.',
+    consentMore: 'Learn more',
+    consentAccept: 'Accept',
+    consentReject: 'Reject',
   },
 }
 

@@ -1,5 +1,6 @@
 ---
 title: "File Transfer user guide"
+description: "File Transfer user guide: Native FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal and Finder integration."
 outline: [2, 3]
 editLink: false
 # Importada automáticamente de la guía de la app; los cambios se hacen en su repo.

@@ -13,6 +13,8 @@ Lo imprescindible:
   documentación para el usuario final y recursos gráficos.
 - **Fuentes de verdad:** `openspec/project.md`, `openspec/config.yaml`, `openspec/specs/` y
   `src/apps/<slug>/app.json`.
+- **Estilo visual:** `openspec/style-guide.md` es la referencia para cualquier cambio visual y para
+  cualquier otro desarrollo web del usuario.
 - **Bilingüe:** cada página existe en `src/docs/es/` y `src/docs/en/` con el mismo nombre de archivo.
 - **Antes de implementar:** debe existir un cambio validado en `openspec/changes/<cambio>/`.
 - **Acciones en GitHub** (repos, releases, secretos, Pages): solo con confirmación del usuario.

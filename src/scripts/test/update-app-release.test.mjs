@@ -39,6 +39,7 @@ test('nueva versión estable: app.json, bloques de descarga y guías', () => {
   assert.match(install(root, 'es'), /\*\*Versión:\*\* 1\.2\.0 \(publicada el 2027-01-15\)/)
   const guideEs = readFileSync(join(root, 'docs/es/apps', slug, 'user_guide.md'), 'utf8')
   assert.ok(guideEs.includes('# Guía 1.2') && !guideEs.includes('Documento vivo'))
+  assert.match(guideEs, /^description: "Guía de uso de File Transfer: .+"$/m)
   assert.equal(r.changed.length, 5)
   assert.deepEqual(r.warnings, [])
 })
@@ -51,11 +52,11 @@ test('aviso repetido: sin cambios', () => {
   assert.deepEqual(r.changed, [])
 })
 
-test('el estado sembrado de la 0.1.0 coincide con lo que generaría el aviso real', () => {
+test('el estado vigente del repo coincide con lo que generaría el aviso real de su versión', () => {
   const root = hub()
-  const r = applyRelease(root, validatePayload({ app: slug, version: '0.1.0', tag: `${slug}-v0.1.0`,
-    asset: 'AMAT-File-Transfer-0.1.0.dmg', sha256: '126bee19cb074590e17d563327ffc9898b90155a5d54fda6518d585a6c87608a',
-    prerelease: false, published_at: '2026-12-04T00:42:59Z' }, root))
+  const { version, tag, asset, sha256, published_at } = appJson(root).stable
+  const r = applyRelease(root, validatePayload({ app: slug, version, tag, asset, sha256, prerelease: false, published_at }, root))
+  assert.equal(r.kind, 'stable')
   assert.deepEqual(r.changed, [])
 })
 
@@ -70,9 +71,10 @@ test('versión antigua: no cambia nada', () => {
 
 test('prerelease más reciente: aparte, sin tocar la estable; la estable posterior la retira', () => {
   const root = hub()
+  const stableBefore = appJson(root).stable.version
   const r = applyRelease(root, validatePayload(payload({ version: '2.0.0-beta.1', prerelease: true }), root))
   assert.equal(r.kind, 'prerelease')
-  assert.equal(appJson(root).stable.version, '0.1.0')
+  assert.equal(appJson(root).stable.version, stableBefore)
   assert.equal(appJson(root).prerelease.version, '2.0.0-beta.1')
   assert.match(install(root, 'en'), /\*\*Beta version:\*\* \[AMAT-File-Transfer-2\.0\.0-beta\.1\.dmg\]/)
   applyRelease(root, validatePayload(payload({ version: '2.0.0' }), root))

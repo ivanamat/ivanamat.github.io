@@ -16,6 +16,13 @@ Se aplican siempre, a cualquier agente y en cualquier fase.
    etiquetas versionadas:
    - apps: `<slug>-vX.Y.Z[-prerelease]`;
    - publicador: `publisher-vX.Y.Z` más el alias de versión mayor `publisher-vX`.
+4. **Versión vigente publicada:** cada release estable de una app **debe** acabar publicada en el
+   hub, y el sitio debe ofrecer siempre la última. Es una obligación, no una mejora: si una release
+   no llega al hub, se publica de inmediato (spec `app-release-mirroring`, H-18 y H-19). El control
+   diario `release-drift.yml` falla si una release del hub no está aplicada en el sitio.
+5. **Nombres de las apps:** las páginas usan el nombre visible de `app.json` (`name`). El nombre del
+   archivo (`bundle`) solo aparece en el Terminal, las rutas y la desinstalación, y los nombres
+   antiguos (`legacy_names`) solo en notas históricas con su versión (`npm run check:naming`).
 
 ## 1. Estructura y fuentes de verdad
 
@@ -32,6 +39,7 @@ Se aplican siempre, a cualquier agente y en cualquier fase.
 | Cambios en curso | `openspec/changes/<cambio>/` |
 | Cambios terminados | `openspec/changes/archive/AAAA-MM-DD-<cambio>/` |
 | Versión publicada de cada app | `src/apps/<slug>/app.json` |
+| Estilo visual (referencia para cualquier desarrollo) | `openspec/style-guide.md` |
 
 ## 2. Flujo de trabajo
 

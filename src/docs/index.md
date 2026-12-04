@@ -1,5 +1,7 @@
 ---
-title: Iván Amat · macOS apps
+title: macOS apps · Apps para macOS · Iván Amat
+titleTemplate: false
+description: Native macOS apps by Iván Amat · Apps nativas para macOS de Iván Amat. Downloads, installation and user guides in English and Spanish.
 layout: page
 sidebar: false
 aside: false

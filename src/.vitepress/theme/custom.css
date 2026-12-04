@@ -39,10 +39,14 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
 }
 
-/* Icono del hero: el PNG de Icon Composer ya trae forma, brillo y sombra de macOS. */
-.VPHero .image-src {
-  max-width: 320px;
-  max-height: 320px;
+/* Icono del hero: el PNG de Icon Composer ya trae forma, brillo y sombra de macOS. En móvil y
+   tableta se respetan los tamaños de VitePress (192 y 256 px), que encajan en el hueco reservado
+   sin tapar el título; solo en escritorio se amplía (H-21). */
+@media (min-width: 960px) {
+  .VPHero .image-src {
+    max-width: 320px;
+    max-height: 320px;
+  }
 }
 
 /* Cabecera de la presentación de una app: icono junto al nombre. */

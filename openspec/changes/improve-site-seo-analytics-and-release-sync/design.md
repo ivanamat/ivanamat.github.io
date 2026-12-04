@@ -93,10 +93,11 @@
 **H-23 · Analítica y consentimiento.**
 - El código que facilitó el usuario mezcla Tag Manager (`gtm.js`) con la función `gtag` de GA4, y
   no envía el evento `gtm.js`, que el contenedor necesita para disparar sus etiquetas.
-- Se usa el fragmento oficial de Tag Manager:
-  - en `head`, el script con `dataLayer.push({'gtm.start': …, event: 'gtm.js'})`;
-  - en `body`, el `<noscript>` con el `iframe`;
-  - se conserva `gtag()` para las órdenes de consentimiento.
+- Se usa el fragmento oficial de Tag Manager en `head`, con
+  `dataLayer.push({'gtm.start': …, event: 'gtm.js'})`, y se conserva `gtag()` para las órdenes de
+  consentimiento.
+- **No se incluye el `<noscript>` con el `iframe`** (cambio respecto al plan inicial): sin JavaScript
+  no se puede mostrar el aviso ni pedir consentimiento, así que tampoco se mide.
 - Orden en `head`:
   1. `gtag('consent', 'default', { …: 'denied', wait_for_update: 500 })`;
   2. si hay una decisión guardada (`localStorage['hub-consent']`), `gtag('consent', 'update', …)`;
@@ -104,9 +105,11 @@
 - El componente `ConsentBanner.vue` es bilingüe y sigue el estilo del sitio:
   - «Aceptar» y «Rechazar» tienen el mismo peso visual;
   - incluye un enlace a `privacy`;
-  - el pie de página tiene «Preferencias de cookies».
+  - el pie de página tiene «Privacidad y cookies» y «Preferencias de cookies».
+- VitePress oculta el pie del sitio en las páginas con barra lateral (fichas, instalación y guías).
+  Por eso `DocFooterLinks.vue` repite el pie al final de esas páginas, en la ranura `doc-after`.
 - Vistas de página en la SPA: en `router.onAfterRouteChange` se envía
-  `dataLayer.push({ event: 'page_view', page_location, page_title, language })`. En el contenedor,
+  `dataLayer.push({ event: 'hub_page_view', page_location, page_path, page_title, language })`. En el contenedor,
   la etiqueta de GA4 debe dispararse con ese evento, o con «Historial» si se activa la medición
   mejorada. Se documenta en el README.
 - El dominio de las releases (`github.com`) queda fuera de la medición. Las descargas se miden como

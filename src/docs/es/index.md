@@ -1,6 +1,8 @@
 ---
 layout: home
-title: Apps para macOS
+title: Apps para macOS · Iván Amat
+titleTemplate: false
+description: Apps nativas para macOS de Iván Amat. Descarga oficial de la última versión con su suma SHA-256, instalación y guía de uso en español.
 hero:
   name: Apps para macOS
   text: Software nativo para tu Mac

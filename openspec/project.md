@@ -43,6 +43,9 @@ Autor: Iván Amat. Licencia: todos los derechos reservados.
 | Automatización | GitHub Actions + `gh` CLI + scripts Node (`src/scripts/`) |
 | Credencial entre repos | GitHub App «Iván Amat - macOS», instalada solo en `ivanamat/macos` |
 | Especificaciones | OpenSpec (`schema: spec-driven`) |
+| Estilo visual | `openspec/style-guide.md`: obligatorio para este sitio y referencia para cualquier otro desarrollo web |
+| SEO | `src/.vitepress/seo.mts` (canonical, hreflang, Open Graph, JSON-LD) y `npm run check:seo` |
+| Analítica | Google Tag Manager `GTM-PD2KCFR2` (GA4) con Modo de consentimiento v2 (`src/.vitepress/analytics.mts`) |
 
 ## 4. Estructura del repositorio
 
@@ -86,6 +89,12 @@ Los comandos de npm se ejecutan dentro de `src/`; los de OpenSpec, en la raíz.
     `publisher-vX`, que se mueve a la última `publisher-vX.y.z` (como `actions/checkout@v5`). MAJOR si
     cambian sus entradas o el contrato del aviso de forma incompatible, MINOR si se añaden funciones
     compatibles y PATCH si solo hay correcciones.
+- **Versión vigente (obligatorio):** cada release estable de una app se publica en el hub en la
+  misma ejecución que la crea (job `publish` del `release.yml` de su repo). El sitio ofrece siempre
+  la última versión estable; `release-drift.yml` lo comprueba a diario.
+- **Nombres de las apps:** `app.json` registra el nombre visible (`name`, p. ej. «File Transfer»),
+  el archivo (`bundle`, p. ej. `AMATFileTransfer.app`) y los nombres anteriores (`legacy_names`).
+  Ver la spec `app-naming`.
 - **Slug de app:** el nombre del repo privado (`macos-file-transfer-client`). Es también el nombre de
   la carpeta en `src/apps/` y en `src/docs/<idioma>/apps/`.
 - **Etiquetas de release del hub:** `<slug>-vX.Y.Z` (SemVer, con prerelease opcional, por ejemplo

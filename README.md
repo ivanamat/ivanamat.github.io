@@ -20,7 +20,7 @@ the bilingual website (English and Spanish) and the automation that keeps everyt
 |---|---|---|
 | **File Transfer**: FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal | [Install](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/user_guide) |
 
-Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.0`) and ships the
+Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.1`) and ships the
 `.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/macos/issues).
 
 The technical documentation of the repository (structure, development, adding apps and the release
@@ -50,7 +50,7 @@ src/                           Todo el código y el contenido del sitio (proyect
   assets/                      Logotipos, favicons, iconos y capturas (ver src/assets/README.md)
   .vitepress/                  Configuración (idiomas en locales.mts) y tema del sitio
   scripts/                     Automatización (Node sin dependencias) y sus tests
-.github/                       Workflows (ci, deploy-pages, app-released, publish-app) y Dependabot
+.github/                       Workflows (ci, deploy-pages, app-released, publish-app, release-drift) y Dependabot
 ```
 
 `.github/` se queda en la raíz porque GitHub solo lee los workflows de ahí.
@@ -65,11 +65,15 @@ npm ci
 npm run docs:dev        # sitio en http://localhost:5173/macos/
 npm test                # tests de los scripts
 npm run check:i18n      # mismas páginas en todos los idiomas
+npm run check:naming    # nombres de las apps (sin nombres antiguos)
+npm run check:seo       # título, descripción (70–160) y alt de imágenes
 npm run docs:build      # compilación de producción (falla con enlaces rotos)
 ```
 
 - **Logotipos y favicons:** se regeneran con `swift scripts/brand/generate-brand.swift`. Solo funciona
   en macOS.
+- **Estilo visual:** [`openspec/style-guide.md`](openspec/style-guide.md) es la referencia para
+  cualquier cambio visual.
 - **Cambios:** se proponen y validan con OpenSpec (`openspec validate --all --strict`). Ver
   [`AGENTS.md`](AGENTS.md).
 
@@ -96,6 +100,39 @@ La escritura en el hub se hace con la GitHub App **Iván Amat - macOS**:
 - sus tokens duran una hora.
 
 El hub no guarda ningún secreto.
+
+**Obligatorio:** cada release estable de una app se publica en el hub en la misma ejecución que la
+crea, y el sitio ofrece siempre la última versión. El workflow diario **release-drift.yml** compara
+las releases del hub con `app.json` y falla en rojo si alguna no está aplicada. Para corregirlo,
+lanza **Actions → App released → Run workflow** con el slug y la versión.
+
+### SEO
+
+- Cada página tiene título y descripción propios (`npm run check:seo` en la CI).
+- `src/.vitepress/seo.mts` añade canonical, `hreflang` (es, en y `x-default`), Open Graph, Twitter y
+  JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
+- El sitemap (`/macos/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
+  descarga y la 404.
+- **Search Console:** añade la propiedad de prefijo de URL `https://ivanamat.github.io/macos/`,
+  verifícala con el método **Google Tag Manager** y envía `sitemap.xml`. Un `robots.txt` no tiene
+  efecto en una subcarpeta de `github.io`; con un dominio propio sí.
+
+### Analítica y cookies
+
+- Google Tag Manager `GTM-PD2KCFR2`, con la etiqueta de GA4 `G-BHR8VBQD0J`, se carga con el **Modo
+  de consentimiento v2** denegado por defecto (`src/.vitepress/analytics.mts`). GA4 no guarda cookies
+  hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).
+- La decisión se guarda en `localStorage` (`hub-consent`) y se puede cambiar desde «Preferencias de
+  cookies», en el pie de cada página. Detalles en la página de privacidad (`docs/<idioma>/privacy.md`).
+- **Configuración en Tag Manager**, para medir bien la navegación interna del sitio:
+  1. Activador **Evento personalizado** con nombre `hub_page_view`.
+  2. En la etiqueta de GA4 (Etiqueta de Google `G-BHR8VBQD0J`): desactiva el envío automático de
+     `page_view` (`send_page_view: false`) y añade una etiqueta **Evento de GA4** `page_view` con ese
+     activador y los parámetros `page_location`, `page_title` y `language` (variables de la capa de
+     datos).
+  3. En **Consentimiento**, deja las etiquetas de Google con la comprobación integrada (no hace falta
+     consentimiento adicional).
+  4. Publica el contenedor.
 
 ### Dar de alta una app
 

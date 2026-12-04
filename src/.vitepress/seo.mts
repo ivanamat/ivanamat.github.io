@@ -1,0 +1,170 @@
+// Metadatos SEO por página (spec site-seo, decisión H-22): canonical, hreflang, Open Graph, Twitter y
+// JSON-LD. Funciones puras: config.mts las llama desde transformPageData y el sitemap, y los tests
+// las usan directamente.
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import type { AppData } from './apps.mts'
+import type { HeadConfig } from 'vitepress'
+
+export const base = '/macos/'
+export const siteUrl = `https://ivanamat.github.io${base}`
+export const author = { '@type': 'Person', name: 'Iván Amat', url: 'https://github.com/ivanamat' }
+
+/** Idioma de cada locale: código del sitio → BCP 47 y locale de Open Graph. */
+export const LOCALES: Record<string, { hreflang: string; og: string; name: string }> = {
+  es: { hreflang: 'es', og: 'es_ES', name: 'Apps para macOS · Iván Amat' },
+  en: { hreflang: 'en', og: 'en_US', name: 'macOS apps · Iván Amat' },
+}
+const DEFAULT_LANG = 'en'
+
+const T: Record<string, Record<string, string>> = {
+  es: { home: 'Inicio', apps: 'Apps', install: 'Instalación', user_guide: 'Guía de uso', os: 'o posterior' },
+  en: { home: 'Home', apps: 'Apps', install: 'Installation', user_guide: 'User guide', os: 'or later' },
+}
+
+/** «es/apps/x/install.md» → «es/apps/x/install»; «es/index.md» → «es/»; «index.md» → «». */
+export function pagePath(relativePath: string): string {
+  return relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+}
+
+/** Idioma de la página y ruta relativa dentro de él («es/apps/x» → ['es', 'apps/x']). */
+export function splitLang(path: string): [string | null, string] {
+  const m = path.match(/^([a-z]{2})(?:\/|$)(.*)$/)
+  return m && LOCALES[m[1]] ? [m[1], m[2]] : [null, path]
+}
+
+/**
+ * Alternativas de idioma de una página: las versiones que existen en docs/<idioma>/ y x-default
+ * (la raíz para las portadas, la versión inglesa para el resto).
+ */
+export function alternates(relativePath: string, srcDir: string): { lang: string; url: string }[] {
+  const path = pagePath(relativePath)
+  const [lang, rest] = splitLang(path)
+  const isHome = lang === null ? path === '' : rest === ''
+  const file = relativePath.replace(/^[a-z]{2}\//, '')
+  const out: { lang: string; url: string }[] = []
+  for (const code of Object.keys(LOCALES)) {
+    if (lang === null && !isHome) break
+    const candidate = isHome ? `${code}/index.md` : `${code}/${file}`
+    if (existsSync(join(srcDir, candidate))) out.push({ lang: LOCALES[code].hreflang, url: `${siteUrl}${pagePath(candidate)}` })
+  }
+  if (out.length) {
+    const def = isHome ? siteUrl : out.find((a) => a.lang === LOCALES[DEFAULT_LANG].hreflang)?.url ?? out[0].url
+    out.push({ lang: 'x-default', url: def })
+  }
+  return out
+}
+
+/** App de una ruta «<idioma>/apps/<slug>/<página>», si la hay. */
+export function appOf(path: string, apps: AppData[]): { app: AppData; page: string } | null {
+  const m = splitLang(path)[1].match(/^apps\/([^/]+)\/?(.*)$/)
+  const app = m && apps.find((a) => a.slug === m[1])
+  return app ? { app, page: m![2] || 'index' } : null
+}
+
+export function softwareApplication(app: AppData, lang: string) {
+  const t = T[lang]
+  const s = app.stable
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    description: app.summary[lang],
+    url: `${siteUrl}${lang}/apps/${app.slug}/`,
+    operatingSystem: `macOS ${app.requirements.macos} ${t.os}`,
+    applicationCategory: 'UtilitiesApplication',
+    inLanguage: app.languages,
+    image: `${siteUrl}assets/apps/${app.slug}/icon/icon-512.png`,
+    author,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    ...(s
+      ? {
+          softwareVersion: s.version,
+          datePublished: s.published_at.slice(0, 10),
+          downloadUrl: `${siteUrl}${lang}/apps/${app.slug}/download`,
+          installUrl: `${siteUrl}${lang}/apps/${app.slug}/install`,
+        }
+      : {}),
+  }
+}
+
+export function breadcrumbs(app: AppData, lang: string, page: string) {
+  const t = T[lang]
+  const items = [
+    { name: t.home, url: `${siteUrl}${lang}/` },
+    { name: t.apps, url: `${siteUrl}${lang}/apps/` },
+    { name: app.name, url: `${siteUrl}${lang}/apps/${app.slug}/` },
+  ]
+  if (t[page]) items.push({ name: t[page], url: `${siteUrl}${lang}/apps/${app.slug}/${page}` })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  }
+}
+
+export function website(lang: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: LOCALES[lang].name,
+    url: `${siteUrl}${lang}/`,
+    inLanguage: LOCALES[lang].hreflang,
+    description,
+    publisher: author,
+    author,
+  }
+}
+
+const ld = (data: object): HeadConfig => ['script', { type: 'application/ld+json' }, JSON.stringify(data)]
+
+/** Todas las etiquetas SEO de una página. */
+export function seoHead(
+  page: { relativePath: string; title: string; description: string; noindex?: boolean },
+  ctx: { srcDir: string; apps: AppData[] },
+): HeadConfig[] {
+  const path = pagePath(page.relativePath)
+  const url = `${siteUrl}${path}`
+  const [lang] = splitLang(path)
+  const title = page.title || LOCALES[lang ?? DEFAULT_LANG].name
+  const image = `${siteUrl}assets/brand/social/og-image.png`
+  const head: HeadConfig[] = [
+    ['link', { rel: 'canonical', href: url }],
+    ['meta', { property: 'og:title', content: title }],
+    ['meta', { property: 'og:url', content: url }],
+    ['meta', { name: 'twitter:title', content: title }],
+    ['meta', { name: 'twitter:image', content: image }],
+  ]
+  if (page.description) {
+    head.push(['meta', { property: 'og:description', content: page.description }])
+    head.push(['meta', { name: 'twitter:description', content: page.description }])
+  }
+  for (const a of alternates(page.relativePath, ctx.srcDir)) head.push(['link', { rel: 'alternate', hreflang: a.lang, href: a.url }])
+  if (lang) {
+    head.push(['meta', { property: 'og:locale', content: LOCALES[lang].og }])
+    for (const other of Object.keys(LOCALES).filter((c) => c !== lang))
+      head.push(['meta', { property: 'og:locale:alternate', content: LOCALES[other].og }])
+  }
+  if (page.noindex) {
+    head.push(['meta', { name: 'robots', content: 'noindex' }])
+    return head
+  }
+  if (lang && splitLang(path)[1] === '') head.push(ld(website(lang, page.description)))
+  const found = lang ? appOf(path, ctx.apps) : null
+  if (found && lang) {
+    if (found.page === 'index' || found.page === 'install') head.push(ld(softwareApplication(found.app, lang)))
+    head.push(ld(breadcrumbs(found.app, lang, found.page)))
+  }
+  return head
+}
+
+/** Entradas del sitemap: sin redirecciones ni 404 y con sus alternativas de idioma. */
+export function sitemapItems<T extends { url: string; links?: unknown }>(items: T[], srcDir: string, excluded: Set<string>): T[] {
+  return items
+    .filter((it) => !excluded.has(it.url) && !/(^|\/)404(\.html)?$/.test(it.url))
+    .map((it) => {
+      const rel = it.url === '' ? 'index.md' : it.url.endsWith('/') ? `${it.url}index.md` : `${it.url}.md`
+      const links = alternates(rel, srcDir).map((a) => ({ lang: a.lang, url: a.url }))
+      return links.length ? { ...it, links } : it
+    })
+}

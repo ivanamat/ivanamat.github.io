@@ -25,6 +25,11 @@ context: |
   - Commits: Conventional Commits (<tipo>(<ámbito>)!: <descripción>), escritos en inglés.
   - Etiquetas y releases: SemVer 2.0.0. Apps: <slug>-vX.Y.Z[-prerelease]. Publicador:
     publisher-vX.Y.Z (inmutable) más el alias de versión mayor publisher-vX.
+  - Cada release estable de una app DEBE publicarse en el hub y el sitio DEBE ofrecer siempre la
+    última versión (obligatorio; control diario release-drift.yml).
+  - Las páginas usan el nombre visible de la app (app.json → name); bundle y legacy_names solo
+    donde corresponde (npm run check:naming).
+  - Estilo visual: openspec/style-guide.md es la referencia para cualquier cambio visual.
 
 rules:
   proposal:

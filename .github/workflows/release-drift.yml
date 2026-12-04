@@ -1,0 +1,36 @@
+# Control diario de desfase (spec app-release-mirroring, H-19): falla si el sitio no ofrece la última
+# release estable <slug>-vX.Y.Z publicada en el hub. Solo lectura: no corrige nada, avisa en rojo.
+name: Control de versiones publicadas
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: El sitio ofrece la última versión
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: src
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: src/.nvmrc
+
+      - name: Releases del hub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh release list --repo "$REPO" --limit 500 --json tagName,isPrerelease,isDraft > "$RUNNER_TEMP/releases.json"
+
+      - name: Comparar con app.json
+        working-directory: src
+        run: node scripts/check-release-drift.mjs "$RUNNER_TEMP/releases.json"

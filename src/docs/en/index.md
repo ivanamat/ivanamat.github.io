@@ -1,6 +1,8 @@
 ---
 layout: home
-title: macOS apps
+title: macOS apps · Iván Amat
+titleTemplate: false
+description: Native macOS apps by Iván Amat. Official download of the latest version with its SHA-256 checksum, installation guide and user guide.
 hero:
   name: macOS apps
   text: Native software for your Mac

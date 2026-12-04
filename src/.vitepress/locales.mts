@@ -15,6 +15,8 @@ export interface LocaleUI {
   guide: string
   copyright: (year: number) => string
   footer: string
+  privacy: string
+  cookiePrefs: string
   outline: string
   prev: string
   next: string
@@ -44,6 +46,8 @@ export const ui: Record<string, LocaleUI> = {
     guide: 'Guía de uso',
     copyright: (y) => `© ${y} Iván Amat. Todos los derechos reservados.`,
     footer: 'Instaladores alojados en GitHub Releases.',
+    privacy: 'Privacidad y cookies',
+    cookiePrefs: 'Preferencias de cookies',
     outline: 'En esta página',
     prev: 'Anterior',
     next: 'Siguiente',
@@ -80,6 +84,8 @@ export const ui: Record<string, LocaleUI> = {
     guide: 'User guide',
     copyright: (y) => `© ${y} Iván Amat. All rights reserved.`,
     footer: 'Installers hosted on GitHub Releases.',
+    privacy: 'Privacy and cookies',
+    cookiePrefs: 'Cookie preferences',
     outline: 'On this page',
     prev: 'Previous',
     next: 'Next',
@@ -141,7 +147,11 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
               { text: t.apps, link: `/${code}/apps/`, activeMatch: `^/${code}/apps/` },
             ],
             sidebar: { [`/${code}/apps/`]: sidebar(code, apps) },
-            footer: { message: t.footer, copyright: t.copyright(year) },
+            footer: {
+              // El enlace de preferencias lo atiende ConsentBanner.vue (data-consent-open).
+              message: `${t.footer} · <a href="/macos/${code}/privacy">${t.privacy}</a> · <a href="#cookie-preferences" data-consent-open>${t.cookiePrefs}</a>`,
+              copyright: t.copyright(year),
+            },
             outline: { label: t.outline, level: [2, 3] },
             docFooter: { prev: t.prev, next: t.next },
             lastUpdated: { text: t.lastUpdated, formatOptions: { dateStyle: 'medium' } },
