@@ -40,4 +40,4 @@
 
 - [x] 7.1 README: analítica (configuración de GA4 en Tag Manager), Search Console y control de desfase.
 - [x] 7.2 Verificación completa: `npm ci && npm test && npm run check:i18n && npm run docs:build` en `src/`, `openspec validate --all --strict` y actionlint.
-- [ ] 7.3 Commit (`feat(site): improve SEO, add consent-based analytics and sync release 0.1.1`), push, despliegue y comprobación del sitio publicado (móvil, metadatos, aviso de cookies y versión 0.1.1).
+- [x] 7.3 Commit (`feat(site): improve SEO, add consent-based analytics and sync release 0.1.1`), push, despliegue y comprobación del sitio publicado (móvil, metadatos, aviso de cookies y versión 0.1.1).
