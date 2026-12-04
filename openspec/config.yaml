@@ -1,0 +1,54 @@
+schema: spec-driven
+
+# Contexto que todo agente lee antes de proponer, aplicar o archivar (detalles en openspec/project.md).
+context: |
+  Hub público de distribución y documentación de las apps de macOS de Iván Amat (repo ivanamat/macos).
+  NO contiene código fuente de ninguna app: solo documentación, datos de versión, recursos gráficos,
+  el sitio estático y la automatización. El código de cada app vive en su repo privado
+  (ivanamat/<slug>), que publica en este hub los instaladores (.dmg + SHA256SUMS.txt) como GitHub
+  Releases con la etiqueta <slug>-vX.Y.Z y avisa con un repository_dispatch «app-released».
+  Sitio: VitePress, bilingüe desde el inicio (es, en) con carpetas por idioma (src/docs/<idioma>/) y los
+  mismos nombres de archivo en cada idioma; se despliega en GitHub Pages con GitHub Actions.
+  Estructura (H-17): openspec/ solo para OpenSpec; src/ para todo el código y el contenido del sitio
+  (proyecto npm: ejecuta npm dentro de src/); .github/ en la raíz porque GitHub lo exige.
+  Datos neutros por app en src/apps/<slug>/app.json (fuente de verdad de la versión publicada).
+  Recursos gráficos del autor en src/assets/ (los deja el usuario; no se inventan logotipos).
+  Escribe los artefactos de OpenSpec en español. En los escenarios usa las palabras clave
+  **WHEN**/**THEN**/**GIVEN** (las exige el validador) y en los requisitos «DEBE (MUST)», en menos
+  de 500 caracteres.
+  Registra cada ambigüedad resuelta como decisión H-NN en design.md (H = hub, para no confundirla con
+  las A-NN de los repos de las apps).
+  Toda página para el usuario final existe en todos los idiomas soportados con el mismo nombre de
+  archivo; si falta una traducción, el cambio no está terminado.
+  REGLAS OBLIGATORIAS (ver openspec/AGENTS.md §0):
+  - Con el usuario, comunícate siempre en español de España.
+  - Commits: Conventional Commits (<tipo>(<ámbito>)!: <descripción>), escritos en inglés.
+  - Etiquetas y releases: SemVer 2.0.0. Apps: <slug>-vX.Y.Z[-prerelease]. Publicador:
+    publisher-vX.Y.Z (inmutable) más el alias de versión mayor publisher-vX.
+
+rules:
+  proposal:
+    - Definir alcance, exclusiones y riesgos de seguridad (fugas de código privado, tokens, inyección en workflows).
+    - Indicar qué idiomas, apps y workflows se ven afectados.
+  design:
+    - Registrar las decisiones como H-NN, continuando la numeración.
+    - Explicar el flujo entre repos (quién escribe, con qué token y qué se valida).
+  specs:
+    - Escenarios verificables para el catálogo, cada idioma, la descarga, el contrato de etiquetas y payload y el despliegue.
+  tasks:
+    - Desglosar en tareas pequeñas, ordenadas y comprobables con criterios claros.
+    - Si una tarea crea etiquetas o releases, indicar la versión SemVer y el tipo de cambio (MAJOR, MINOR o PATCH).
+    - Incluir siempre la verificación (npm run docs:build en src/, openspec validate --all --strict en la raíz) y las traducciones de todos los idiomas.
+
+operations:
+  apply:
+    guidance:
+      - Marcar una tarea como hecha solo después de verificarla contra sus escenarios.
+      - No copiar nunca código fuente de un repo privado al hub; solo documentación de usuario y recursos gráficos.
+      - Cualquier acción que publique o cambie algo en GitHub (crear repos, releases, secretos, Pages) requiere confirmación del usuario.
+      - Escribir cada commit en inglés y con Conventional Commits (feat, fix, docs, chore, ci, refactor, test, build, style, perf, revert; «!» o BREAKING CHANGE si rompe la compatibilidad).
+      - Crear etiquetas y releases solo con versiones SemVer 2.0.0 válidas y mayores que la anterior de su serie.
+      - Hablar siempre con el usuario en español de España.
+  archive:
+    guidance:
+      - Ejecutar openspec validate --all --strict (raíz) y npm run docs:build (en src/) antes de archivar.

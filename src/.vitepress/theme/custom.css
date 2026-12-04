@@ -1,0 +1,66 @@
+/* Estética macOS: fuente del sistema (SF Pro en Mac), rojo de marca #C63F55 como acento y superficies
+   neutras que siguen el modo claro/oscuro del sistema. */
+:root {
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --vp-font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+
+  --brand-red: #c63f55;
+  --vp-c-brand-1: #b23149;
+  --vp-c-brand-2: #c63f55;
+  --vp-c-brand-3: #c63f55;
+  --vp-c-brand-soft: rgba(198, 63, 85, 0.12);
+
+  --vp-home-hero-name-color: var(--brand-red);
+  --vp-button-brand-bg: var(--brand-red);
+  --vp-button-brand-hover-bg: #b23149;
+  --vp-button-brand-active-bg: #9e2b40;
+
+  --app-card-radius: 14px;
+  --app-icon-radius: 22.5%;
+}
+
+.dark {
+  --vp-c-brand-1: #f07b8e;
+  --vp-c-brand-2: #e2607a;
+  --vp-c-brand-3: #c63f55;
+  --vp-c-brand-soft: rgba(226, 96, 122, 0.16);
+}
+
+.VPHero .name,
+.VPHero .text {
+  letter-spacing: -0.02em;
+}
+
+/* Imágenes de contenido (capturas) con el aspecto de una ventana. */
+.vp-doc img.screenshot {
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+/* Icono del hero: el PNG de Icon Composer ya trae forma, brillo y sombra de macOS. */
+.VPHero .image-src {
+  max-width: 320px;
+  max-height: 320px;
+}
+
+/* Cabecera de la presentación de una app: icono junto al nombre. */
+.vp-doc .app-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+.vp-doc .app-header h1 {
+  margin: 0;
+}
+.vp-doc .app-header p {
+  margin: 4px 0 0;
+}
+.vp-doc .app-vendor {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+}

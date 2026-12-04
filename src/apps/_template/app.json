@@ -1,0 +1,22 @@
+{
+  "slug": "__SLUG__",
+  "name": "__NAME__",
+  "vendor": "AMAT",
+  "summary": {
+    "es": "Descripción corta en español.",
+    "en": "Short description in English."
+  },
+  "requirements": {
+    "macos": "15.0",
+    "arch": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "languages": [
+    "es"
+  ],
+  "signed": false,
+  "stable": null,
+  "prerelease": null
+}

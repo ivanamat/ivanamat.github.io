@@ -1,0 +1,102 @@
+# Spec Delta
+
+## Purpose
+
+Sitio público del hub, en GitHub Pages: presenta el propósito del repositorio, el catálogo de apps de
+macOS y, por cada app, su ficha, la instalación con la descarga de la última versión, la guía de uso
+y una URL de descarga estable.
+
+## ADDED Requirements
+
+### Requirement: Portada con propósito y catálogo
+El sitio DEBE (MUST) tener una portada por idioma que explique para qué sirve el hub (descargar y
+aprender a usar las apps de macOS del autor) y muestre el catálogo de todas las apps registradas en
+`src/apps/*/app.json` (excepto `_template`), con nombre, icono, descripción corta, versión vigente y
+accesos a la instalación y a la guía.
+
+#### Scenario: Catálogo generado desde los datos
+- **GIVEN** dos carpetas de app con su `app.json` válido
+- **WHEN** se compila el sitio
+- **THEN** la portada de cada idioma muestra dos tarjetas, cada una con su nombre, icono, descripción en ese idioma, versión y enlaces a «Instalar» y «Guía de uso»
+
+#### Scenario: App sin versión publicada
+- **GIVEN** una app cuyo `app.json` no tiene versión publicada
+- **WHEN** se compila el sitio
+- **THEN** su tarjeta aparece marcada como «Próximamente» / «Coming soon» y sin enlace de descarga
+
+### Requirement: Páginas por app
+El sitio DEBE (MUST) publicar, por cada app y en cada idioma, cuatro páginas bajo
+`src/docs/<idioma>/apps/<slug>/`: `index.md` (ficha), `install.md` (instalación), `user_guide.md` (guía de
+uso) y `download.md` (descarga estable). Todas las páginas de la app aparecen agrupadas en la
+navegación lateral.
+
+#### Scenario: Navegación de una app
+- **WHEN** un usuario abre la ficha de una app
+- **THEN** la barra lateral muestra la ficha, la instalación y la guía de uso de esa app en el idioma actual
+
+### Requirement: Instalación con la última versión
+La página `install.md` DEBE (MUST) mostrar los requisitos del sistema, el botón de descarga del
+`.dmg` de la última versión estable (con número de versión, fecha y SHA-256), los pasos de
+instalación, cómo abrir la app si Gatekeeper la bloquea, cómo verificar la suma y un enlace al
+historial de versiones de esa app.
+
+#### Scenario: Descarga de la última versión
+- **GIVEN** `app.json` indica la versión estable 1.2.0 con el asset `App-1.2.0.dmg`
+- **WHEN** el usuario pulsa el botón de descarga
+- **THEN** descarga `https://github.com/ivanamat/macos/releases/download/<slug>-v1.2.0/App-1.2.0.dmg`
+
+#### Scenario: Legible en GitHub
+- **WHEN** alguien lee `install.md` directamente en github.com, sin el sitio
+- **THEN** el bloque delimitado por `<!-- download:start -->` y `<!-- download:end -->` contiene en Markdown la versión, el enlace directo al `.dmg` y la suma SHA-256 vigentes
+
+#### Scenario: Versión de prueba
+- **GIVEN** existe una prerelease más reciente que la versión estable
+- **WHEN** se muestra la instalación
+- **THEN** la versión estable sigue siendo la descarga principal y la prerelease aparece aparte, marcada como versión de prueba
+
+### Requirement: URL de descarga estable
+El sitio DEBE (MUST) ofrecer en cada idioma la URL `/<idioma>/apps/<slug>/download`, que redirige al
+`.dmg` de la última versión estable. Así se puede enlazar desde fuera sin actualizar el enlace en
+cada versión.
+
+#### Scenario: Redirección a la versión vigente
+- **GIVEN** la versión estable vigente es 1.2.0
+- **WHEN** se abre `https://ivanamat.github.io/macos/es/apps/<slug>/download`
+- **THEN** el navegador empieza a descargar el `.dmg` de la 1.2.0 y la página muestra un enlace manual por si la redirección no funciona
+
+### Requirement: Recursos gráficos del autor
+El sitio DEBE (MUST) usar como logotipo, favicon, iconos de app y capturas exclusivamente los
+recursos de `src/assets/` (`src/assets/brand/` y `src/assets/apps/<slug>/`, con los nombres de
+`src/assets/README.md`). Si falta un recurso de app, usa un sustituto neutro sin inventar logotipos.
+
+#### Scenario: Logotipo de marca
+- **GIVEN** existe `src/assets/brand/source/app-icon-1024.png` y sus derivados en `src/assets/brand/png/`
+- **WHEN** se compila el sitio
+- **THEN** la cabecera de todas las páginas muestra ese logotipo, y el favicon y la imagen social son los de `src/assets/brand/favicon/` y `src/assets/brand/social/`
+
+#### Scenario: Icono de app ausente
+- **GIVEN** una app sin `src/assets/apps/<slug>/icon/icon-1024.png`
+- **WHEN** se compila el sitio
+- **THEN** su tarjeta muestra un marcador neutro con la inicial del nombre y la compilación no falla
+
+### Requirement: Despliegue en GitHub Pages
+El sitio DEBE (MUST) desplegarse en GitHub Pages (`https://ivanamat.github.io/macos/`) con GitHub
+Actions, cada vez que cambie el contenido en `main`, tras cada actualización automática de una
+release y a petición manual. Una compilación con enlaces internos rotos falla y no despliega.
+
+#### Scenario: Cambio de contenido
+- **WHEN** se hace push a `main` con cambios en `src/docs/`, `src/apps/`, `src/assets/` o `src/.vitepress/`
+- **THEN** el workflow compila y publica el sitio, y la nueva versión es visible en la URL pública
+
+#### Scenario: Enlace roto
+- **GIVEN** una página enlaza a otra página que no existe
+- **WHEN** se compila el sitio
+- **THEN** la compilación falla y no se despliega nada
+
+### Requirement: Licencia y autoría
+El sitio y el repositorio DEBEN (MUST) indicar que todo el contenido es propiedad de Iván Amat, con
+todos los derechos reservados: archivo `LICENSE` en la raíz y aviso en el pie de todas las páginas.
+
+#### Scenario: Pie de página
+- **WHEN** se abre cualquier página del sitio
+- **THEN** el pie muestra «© <año> Iván Amat. Todos los derechos reservados.» o su traducción

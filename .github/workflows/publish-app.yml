@@ -1,0 +1,198 @@
+# Publicador reutilizable (H-05): lo llama el repo privado de cada app para publicar una versión en el
+# hub público ivanamat/macos (app-release-mirroring: «Workflow reutilizable de publicación»).
+#
+#   jobs:
+#     publish:
+#       uses: ivanamat/macos/.github/workflows/publish-app.yml@publisher-v1
+#       with:
+#         tag: v1.2.0                       # etiqueta de la release del repo privado
+#         app-name: File Transfer
+#         hub-app-client-id: ${{ vars.HUB_APP_CLIENT_ID }}
+#       secrets:
+#         hub-app-private-key: ${{ secrets.HUB_APP_PRIVATE_KEY }}
+#
+# Se ejecuta en el contexto del repo privado. Su GITHUB_TOKEN (contents: read) solo lee la release y
+# docs/; para escribir en el hub usa un token de 1 hora de la GitHub App, limitado a ivanamat/macos.
+# Al hub solo llegan el .dmg, su línea de SHA256SUMS.txt, las guías de uso y las notas saneadas.
+name: Publish app (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Etiqueta vX.Y.Z de la release del repo privado
+        type: string
+        required: true
+      app-name:
+        description: Nombre visible de la app (título de la release del hub)
+        type: string
+        required: true
+      hub-app-client-id:
+        description: Client ID de la GitHub App del hub (vars.HUB_APP_CLIENT_ID)
+        type: string
+        required: true
+      slug:
+        description: Slug de la app en el hub (por defecto, el nombre del repo)
+        type: string
+        default: ""
+      notes-language:
+        description: Idioma de las notas de la release privada (es, en)
+        type: string
+        default: es
+      publisher-ref:
+        description: Versión de los scripts del hub (debe coincidir con la de este workflow)
+        type: string
+        default: publisher-v1
+    secrets:
+      hub-app-private-key:
+        description: Clave privada de la GitHub App del hub (secrets.HUB_APP_PRIVATE_KEY)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publicar en el hub
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      HUB: ivanamat/macos
+      SRC_TAG: ${{ inputs.tag }}
+      APP_NAME: ${{ inputs.app-name }}
+      SLUG_INPUT: ${{ inputs.slug }}
+      NOTES_LANG: ${{ inputs.notes-language }}
+      WORK: ${{ github.workspace }}/publish
+    steps:
+      - name: Validar las entradas
+        id: meta
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          slug="${SLUG_INPUT:-${GITHUB_REPOSITORY#*/}}"
+          [[ "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "slug no válido: $slug"
+          [[ "$SRC_TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]] || fail "la etiqueta debe ser vX.Y.Z: $SRC_TAG"
+          version="${BASH_REMATCH[1]}" # antes de cualquier otro =~, que sobrescribiría BASH_REMATCH
+          [[ "$NOTES_LANG" =~ ^[a-z]{2}$ ]] || fail "idioma de las notas no válido: $NOTES_LANG"
+          [[ -n "$APP_NAME" && "$APP_NAME" != *$'\n'* ]] || fail "app-name no válido"
+          {
+            echo "slug=$slug"
+            echo "version=$version"
+            echo "hub_tag=$slug-v$version"
+          } >> "$GITHUB_OUTPUT"
+          mkdir -p "$WORK/out" "$WORK/src"
+
+      - name: Descargar y verificar el .dmg de la release privada
+        id: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$SRC_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json isPrerelease,publishedAt,body > "$WORK/src/release.json"
+          gh release download "$SRC_TAG" --repo "$GITHUB_REPOSITORY" --dir "$WORK/src" \
+            --pattern '*.dmg' --pattern SHA256SUMS.txt
+          cd "$WORK/src"
+          shopt -s nullglob; dmgs=(*.dmg)
+          [[ ${#dmgs[@]} -eq 1 ]] || { echo "::error::la release debe tener exactamente un .dmg (tiene ${#dmgs[@]})"; exit 1; }
+          asset="${dmgs[0]}"
+          [[ "$asset" =~ ^[A-Za-z0-9._-]+\.dmg$ ]] || { echo "::error::nombre de .dmg no válido: $asset"; exit 1; }
+          # Solo la línea del .dmg: nada más de la release privada llega al hub.
+          awk -v f="$asset" '{ n = $2; sub(/^\*/, "", n) } n == f' SHA256SUMS.txt > "$WORK/out/SHA256SUMS.txt"
+          [[ -s "$WORK/out/SHA256SUMS.txt" ]] || { echo "::error::SHA256SUMS.txt no contiene $asset"; exit 1; }
+          sha256sum -c "$WORK/out/SHA256SUMS.txt"
+          mv "$asset" "$WORK/out/"
+          {
+            echo "asset=$asset"
+            echo "sha256=$(cut -d' ' -f1 "$WORK/out/SHA256SUMS.txt")"
+            echo "prerelease=$(jq -r .isPrerelease release.json)"
+            echo "published_at=$(jq -r .publishedAt release.json)"
+          } >> "$GITHUB_OUTPUT"
+          jq -r .body release.json > notes.md
+
+      - name: Obtener las guías de uso de la etiqueta
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          path: publish/app-docs
+          sparse-checkout: docs
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Scripts del hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ivanamat/macos
+          ref: ${{ inputs.publisher-ref }}
+          path: publish/hub
+          sparse-checkout: src/scripts
+          persist-credentials: false
+
+      - name: Preparar guías y notas
+        env:
+          SLUG: ${{ steps.meta.outputs.slug }}
+        run: |
+          docs="$WORK/app-docs/docs"
+          for guide in "$docs"/*/USER_GUIDE.md; do
+            [[ -e "$guide" ]] || continue
+            lang="$(basename "$(dirname "$guide")")"
+            [[ "$lang" =~ ^[a-z]{2}$ ]] && cp "$guide" "$WORK/out/USER_GUIDE.$lang.md"
+          done
+          # Estructura anterior (solo docs/USER_GUIDE.md, en español).
+          if [[ ! -e "$WORK/out/USER_GUIDE.es.md" && -f "$docs/USER_GUIDE.md" ]]; then
+            cp "$docs/USER_GUIDE.md" "$WORK/out/USER_GUIDE.es.md"
+            echo "::warning::docs/USER_GUIDE.md sin carpetas por idioma: se publica como guía en español"
+          fi
+          ls "$WORK"/out/USER_GUIDE.*.md >/dev/null 2>&1 || echo "::warning::la etiqueta no contiene guías de uso"
+          node "$WORK/hub/src/scripts/import-guide.mjs" notes "$SLUG" \
+            "$WORK/src/notes.md" "$WORK/notes.md" "$NOTES_LANG"
+
+      - name: Token de la GitHub App (solo ivanamat/macos)
+        id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ inputs.hub-app-client-id }}
+          private-key: ${{ secrets.hub-app-private-key }}
+          owner: ivanamat
+          repositories: macos
+          permission-contents: write
+
+      - name: Crear o completar la release del hub
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          HUB_TAG: ${{ steps.meta.outputs.hub_tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PRERELEASE: ${{ steps.src.outputs.prerelease }}
+        run: |
+          files=("$WORK"/out/*)
+          if gh release view "$HUB_TAG" --repo "$HUB" >/dev/null 2>&1; then
+            echo "La release $HUB_TAG ya existe: se reemplazan sus assets y sus notas."
+            gh release upload "$HUB_TAG" "${files[@]}" --repo "$HUB" --clobber
+            gh release edit "$HUB_TAG" --repo "$HUB" --notes-file "$WORK/notes.md" --title "$APP_NAME $VERSION"
+          else
+            flags=(--repo "$HUB" --target main --title "$APP_NAME $VERSION" --notes-file "$WORK/notes.md" --latest=false)
+            [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
+            gh release create "$HUB_TAG" "${files[@]}" "${flags[@]}"
+          fi
+
+      - name: Avisar al hub (app-released)
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.meta.outputs.slug }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          HUB_TAG: ${{ steps.meta.outputs.hub_tag }}
+          ASSET: ${{ steps.src.outputs.asset }}
+          SHA256: ${{ steps.src.outputs.sha256 }}
+          PRERELEASE: ${{ steps.src.outputs.prerelease }}
+          PUBLISHED_AT: ${{ steps.src.outputs.published_at }}
+        run: |
+          jq -n --arg app "$SLUG" --arg version "$VERSION" --arg tag "$HUB_TAG" --arg asset "$ASSET" \
+                --arg sha256 "$SHA256" --arg pre "$PRERELEASE" --arg published_at "$PUBLISHED_AT" \
+            '{event_type: "app-released", client_payload: {app: $app, version: $version, tag: $tag,
+              asset: $asset, sha256: $sha256, prerelease: ($pre == "true"), published_at: $published_at}}' \
+            | gh api "repos/$HUB/dispatches" --input -
+          {
+            echo "### $APP_NAME $VERSION publicada en el hub"
+            echo "- Release: https://github.com/$HUB/releases/tag/$HUB_TAG"
+            echo "- Instalación: https://ivanamat.github.io/macos/es/apps/$SLUG/install"
+          } >> "$GITHUB_STEP_SUMMARY"

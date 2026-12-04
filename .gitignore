@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+*.log
+.env*
+*.pem
+
+# Generados al compilar el sitio (src/)
+src/.vitepress/dist/
+src/.vitepress/cache/
+src/docs/public/assets/
+src/docs/public/site.webmanifest

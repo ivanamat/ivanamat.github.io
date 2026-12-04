@@ -1,0 +1,28 @@
+{
+  "slug": "macos-file-transfer-client",
+  "name": "File Transfer",
+  "vendor": "AMAT",
+  "summary": {
+    "es": "Cliente nativo de FTP, SFTP, WebDAV y WebDAVS con terminal SSH e integración con Finder.",
+    "en": "Native FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal and Finder integration."
+  },
+  "requirements": {
+    "macos": "15.0",
+    "arch": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "languages": [
+    "es"
+  ],
+  "signed": false,
+  "stable": {
+    "version": "0.1.0",
+    "tag": "macos-file-transfer-client-v0.1.0",
+    "asset": "AMAT-File-Transfer-0.1.0.dmg",
+    "sha256": "126bee19cb074590e17d563327ffc9898b90155a5d54fda6518d585a6c87608a",
+    "published_at": "2026-12-04T00:42:59Z"
+  },
+  "prerelease": null
+}

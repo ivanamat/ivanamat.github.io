@@ -1,0 +1,135 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { applyRelease, validatePayload, verifySums, PayloadError, nextState } from '../update-app-release.mjs'
+
+const repo = resolve(import.meta.dirname, '../..')
+const slug = 'macos-file-transfer-client'
+const sha = (c) => c.repeat(64)
+
+function hub() {
+  const root = mkdtempSync(join(tmpdir(), 'hub-release-'))
+  for (const p of ['apps', 'docs/es', 'docs/en']) cpSync(join(repo, p), join(root, p), { recursive: true })
+  return root
+}
+const payload = (over = {}) => {
+  const version = over.version ?? '1.2.0'
+  return { app: slug, version, tag: `${slug}-v${version}`, asset: `AMAT-File-Transfer-${version}.dmg`, sha256: sha('a'),
+    prerelease: false, published_at: '2027-01-15T10:00:00Z', ...over }
+}
+const appJson = (root) => JSON.parse(readFileSync(join(root, 'apps', slug, 'app.json'), 'utf8'))
+const install = (root, l) => readFileSync(join(root, 'docs', l, 'apps', slug, 'install.md'), 'utf8')
+
+test('nueva versión estable: app.json, bloques de descarga y guías', () => {
+  const root = hub()
+  const guides = mkdtempSync(join(tmpdir(), 'guides-'))
+  writeFileSync(join(guides, 'USER_GUIDE.es.md'), '# Guía 1.2\n\n> Documento vivo. Interno.\n\n## 1. Uno\n')
+  writeFileSync(join(guides, 'USER_GUIDE.en.md'), '# Guide 1.2\n\n## 1. One\n')
+  const r = applyRelease(root, validatePayload(payload(), root), { guidesDir: guides })
+  assert.equal(r.kind, 'stable')
+  assert.equal(appJson(root).stable.version, '1.2.0')
+  assert.equal(appJson(root).stable.tag, `${slug}-v1.2.0`)
+  for (const l of ['es', 'en']) {
+    assert.match(install(root, l), /releases\/download\/macos-file-transfer-client-v1\.2\.0\/AMAT-File-Transfer-1\.2\.0\.dmg/)
+    assert.ok(!install(root, l).includes('0.1.0.dmg'))
+  }
+  assert.match(install(root, 'es'), /\*\*Versión:\*\* 1\.2\.0 \(publicada el 2027-01-15\)/)
+  const guideEs = readFileSync(join(root, 'docs/es/apps', slug, 'user_guide.md'), 'utf8')
+  assert.ok(guideEs.includes('# Guía 1.2') && !guideEs.includes('Documento vivo'))
+  assert.equal(r.changed.length, 5)
+  assert.deepEqual(r.warnings, [])
+})
+
+test('aviso repetido: sin cambios', () => {
+  const root = hub()
+  applyRelease(root, validatePayload(payload(), root))
+  const r = applyRelease(root, validatePayload(payload(), root))
+  assert.equal(r.kind, 'stable')
+  assert.deepEqual(r.changed, [])
+})
+
+test('el estado sembrado de la 0.1.0 coincide con lo que generaría el aviso real', () => {
+  const root = hub()
+  const r = applyRelease(root, validatePayload({ app: slug, version: '0.1.0', tag: `${slug}-v0.1.0`,
+    asset: 'AMAT-File-Transfer-0.1.0.dmg', sha256: '126bee19cb074590e17d563327ffc9898b90155a5d54fda6518d585a6c87608a',
+    prerelease: false, published_at: '2026-12-04T00:42:59Z' }, root))
+  assert.deepEqual(r.changed, [])
+})
+
+test('versión antigua: no cambia nada', () => {
+  const root = hub()
+  applyRelease(root, validatePayload(payload(), root))
+  const r = applyRelease(root, validatePayload(payload({ version: '1.1.5' }), root))
+  assert.equal(r.kind, 'ignored')
+  assert.deepEqual(r.changed, [])
+  assert.equal(appJson(root).stable.version, '1.2.0')
+})
+
+test('prerelease más reciente: aparte, sin tocar la estable; la estable posterior la retira', () => {
+  const root = hub()
+  const r = applyRelease(root, validatePayload(payload({ version: '2.0.0-beta.1', prerelease: true }), root))
+  assert.equal(r.kind, 'prerelease')
+  assert.equal(appJson(root).stable.version, '0.1.0')
+  assert.equal(appJson(root).prerelease.version, '2.0.0-beta.1')
+  assert.match(install(root, 'en'), /\*\*Beta version:\*\* \[AMAT-File-Transfer-2\.0\.0-beta\.1\.dmg\]/)
+  applyRelease(root, validatePayload(payload({ version: '2.0.0' }), root))
+  assert.equal(appJson(root).stable.version, '2.0.0')
+  assert.equal(appJson(root).prerelease, null)
+  assert.ok(!install(root, 'en').includes('Beta version'))
+})
+
+test('prerelease no más reciente que la estable: se ignora', () => {
+  assert.equal(nextState({ stable: { version: '1.0.0' }, prerelease: null }, { prerelease: true, release: { version: '1.0.0-rc.1' } }).kind, 'ignored')
+})
+
+test('guía ausente en un idioma: se conserva y se avisa', () => {
+  const root = hub()
+  const before = readFileSync(join(root, 'docs/en/apps', slug, 'user_guide.md'), 'utf8')
+  const guides = mkdtempSync(join(tmpdir(), 'guides-'))
+  writeFileSync(join(guides, 'USER_GUIDE.es.md'), '# Guía\n')
+  const r = applyRelease(root, validatePayload(payload(), root), { guidesDir: guides })
+  assert.equal(readFileSync(join(root, 'docs/en/apps', slug, 'user_guide.md'), 'utf8'), before)
+  assert.deepEqual(r.warnings, ['la versión 1.2.0 no trae la guía en «en»; se conserva la actual'])
+})
+
+const rejects = (name, over, re) => test(`rechazo: ${name}`, () => {
+  const root = hub()
+  assert.throws(() => validatePayload(payload(over), root), (e) => e instanceof PayloadError && re.test(e.message))
+})
+rejects('app desconocida', { app: 'no-existe', tag: 'no-existe-v1.2.0' }, /app desconocida/)
+rejects('slug con recorrido de rutas', { app: '../apps', tag: '../apps-v1.2.0' }, /slug/)
+rejects('inyección en version', { version: '1.0.0; rm -rf /' }, /SemVer/)
+rejects('inyección en asset', { asset: '$(curl evil).dmg' }, /asset/)
+rejects('tag incoherente', { tag: 'otra-app-v1.2.0' }, /tag/)
+rejects('sha256 en mayúsculas', { sha256: sha('A') }, /sha256/)
+rejects('sha256 corto', { sha256: 'abc' }, /sha256/)
+rejects('fecha no válida', { published_at: 'ayer' }, /published_at/)
+rejects('prerelease no booleano', { prerelease: 'quizá' }, /prerelease/)
+rejects('campo ausente', { asset: undefined }, /asset/)
+
+test('SHA256SUMS.txt: coincide, no coincide o no contiene el asset', () => {
+  const sums = `${sha('a')}  AMAT-File-Transfer-1.2.0.dmg\n`
+  verifySums(sums, 'AMAT-File-Transfer-1.2.0.dmg', sha('a'))
+  assert.throws(() => verifySums(sums, 'AMAT-File-Transfer-1.2.0.dmg', sha('b')), /no coincide/)
+  assert.throws(() => verifySums(sums, 'otro.dmg', sha('a')), /no contiene/)
+})
+
+test('CLI: datos por entorno, salida para GitHub Actions y error claro', () => {
+  const root = hub()
+  mkdirSync(join(root, 'scripts'), { recursive: true })
+  cpSync(join(repo, 'scripts'), join(root, 'scripts'), { recursive: true })
+  const sums = join(root, 'sums.txt'); writeFileSync(sums, `${sha('a')}  AMAT-File-Transfer-1.2.0.dmg\n`)
+  const ghout = join(root, 'gh-output.txt'); writeFileSync(ghout, '')
+  const p = payload()
+  const env = { ...process.env, GITHUB_OUTPUT: ghout, APP: p.app, VERSION: p.version, TAG: p.tag, ASSET: p.asset,
+    SHA256: p.sha256, PRERELEASE: 'false', PUBLISHED_AT: p.published_at }
+  const ok = spawnSync('node', [join(root, 'scripts/update-app-release.mjs'), '--sums', sums], { env, encoding: 'utf8' })
+  assert.equal(ok.status, 0, ok.stderr)
+  assert.match(readFileSync(ghout, 'utf8'), /changed=true\nkind=stable/)
+  const bad = spawnSync('node', [join(root, 'scripts/update-app-release.mjs'), '--sums', sums], { env: { ...env, APP: 'x;y' }, encoding: 'utf8' })
+  assert.equal(bad.status, 1)
+  assert.match(bad.stderr, /::error::aviso rechazado: «app» no es un slug válido/)
+})

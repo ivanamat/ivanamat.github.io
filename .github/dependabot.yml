@@ -1,0 +1,17 @@
+# Actualizaciones semanales de las actions (fijadas por SHA) y de las dependencias de npm.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /src
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]

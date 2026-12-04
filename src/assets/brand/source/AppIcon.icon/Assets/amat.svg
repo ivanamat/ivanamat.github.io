@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Wordmark «AMAT» vectorizado a partir de source/Logo-AMAT.png (mismas coordenadas). -->
+  <g fill="#ffffff" fill-rule="evenodd">
+    <path d="M113,652 L164,373 L241,373 L293,652 L222.5,652 L218,617.3 L177,617.3 L173,652 Z M182.5,569 L196.5,452 L212,569 Z"/>
+    <path d="M312,652 L312,373 L398,373 L431.5,547.5 L465.5,373 L550,373 L550,652 L481,652 L481,497.5 L449.5,652 L405,652 L373,496.5 L373,652 Z"/>
+    <path d="M567,652 L618,373 L695,373 L747,652 L676.5,652 L672,617.3 L631,617.3 L627,652 Z M636.5,569 L650.5,452 L666,569 Z"/>
+    <path d="M733,373 L910,373 L910,422.4 L856,422.4 L856,652 L787,652 L787,422.4 L733,422.4 Z"/>
+  </g>
+</svg>

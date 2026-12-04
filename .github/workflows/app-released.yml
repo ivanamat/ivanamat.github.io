@@ -1,0 +1,130 @@
+# Recibe el aviso «app-released» de un repo de app y actualiza el hub (app-release-mirroring, H-10, H-11):
+#   1. valida el aviso y lo contrasta con la release real del hub (asset y SHA256SUMS.txt);
+#   2. actualiza src/apps/<slug>/app.json, el bloque de descarga de install.md y, si es estable, las guías;
+#   3. hace un único commit en main y despliega el sitio.
+#
+# Seguridad: los datos del aviso solo entran por `env:` y se validan antes de usarlos; nunca se
+# interpolan con ${{ }} dentro de `run:`. El hub no guarda secretos: solo usa GITHUB_TOKEN.
+name: App released
+
+on:
+  repository_dispatch:
+    types: [app-released]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Slug de la app (carpeta en src/apps/)
+        required: true
+      version:
+        description: Versión SemVer (sin «v»)
+        required: true
+      asset:
+        description: Nombre del .dmg en la release del hub
+        required: true
+      sha256:
+        description: SHA-256 del .dmg
+        required: true
+      prerelease:
+        description: Es una versión de prueba
+        type: boolean
+        default: false
+      published_at:
+        description: Fecha de publicación (ISO 8601)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Actualizar datos y documentación
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+    env:
+      APP: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.app || inputs.app }}
+      VERSION: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.version || inputs.version }}
+      TAG: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.tag || format('{0}-v{1}', inputs.app, inputs.version) }}
+      ASSET: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.asset || inputs.asset }}
+      SHA256: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.sha256 || inputs.sha256 }}
+      PRERELEASE: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload.prerelease) || inputs.prerelease }}
+      PUBLISHED_AT: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.published_at || inputs.published_at }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: src/.nvmrc
+
+      - name: Comprobar el formato antes de consultar GitHub
+        run: |
+          fail() { echo "::error::aviso rechazado: $1"; exit 1; }
+          [[ "$APP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "«app» no es un slug válido"
+          [[ -f "src/apps/$APP/app.json" ]] || fail "app desconocida: no existe src/apps/$APP/app.json"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || fail "«version» no es SemVer"
+          [[ "$TAG" == "$APP-v$VERSION" ]] || fail "«tag» debe ser <app>-v<version>"
+          [[ "$ASSET" =~ ^[A-Za-z0-9._-]+\.dmg$ ]] || fail "«asset» debe ser un nombre de archivo .dmg"
+
+      - name: Contrastar con la release del hub
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[].name' > "$RUNNER_TEMP/assets.txt" \
+            || { echo "::error::aviso rechazado: no existe la release $TAG"; exit 1; }
+          grep -Fxq -- "$ASSET" "$RUNNER_TEMP/assets.txt" \
+            || { echo "::error::aviso rechazado: la release $TAG no contiene $ASSET"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release" \
+            --pattern SHA256SUMS.txt --pattern 'USER_GUIDE.*.md'
+
+      - name: Aplicar la versión
+        id: apply
+        run: >-
+          node src/scripts/update-app-release.mjs
+          --sums "$RUNNER_TEMP/release/SHA256SUMS.txt"
+          --guides "$RUNNER_TEMP/release"
+
+      - name: Commit en main
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/apps src/docs
+          git commit -m "chore(release): $APP $VERSION"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "::warning::push rechazado (intento $attempt); reintentando"
+            sleep $((attempt * 5))
+          done
+          echo "::error::no se pudo hacer push a main"; exit 1
+
+      - name: Resumen
+        if: always()
+        env:
+          CHANGED: ${{ steps.apply.outputs.changed || 'ninguno' }}
+          KIND: ${{ steps.apply.outputs.kind || 'sin aplicar' }}
+        run: |
+          {
+            echo "### $APP $VERSION"
+            echo "- Release: [$TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG)"
+            echo "- Cambios en el hub: $CHANGED ($KIND)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Desplegar el sitio
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml

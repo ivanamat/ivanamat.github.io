@@ -1,0 +1,57 @@
+# Comprobaciones de cada push y pull request: specs de OpenSpec, tests de los scripts, paridad de idiomas,
+# compilación del sitio (falla con enlaces internos rotos) y lint de los workflows.
+# Sin secretos y con permisos de solo lectura: es seguro también para PR desde forks.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Comprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: src/.nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: src
+        run: npm ci --no-audit --no-fund
+
+      - name: Validar OpenSpec
+        run: npx --yes @fission-ai/openspec@2.3.0 validate --all --strict --no-interactive
+        env:
+          OPENSPEC_TELEMETRY: "0"
+
+      - name: Tests de los scripts
+        working-directory: src
+        run: npm test
+
+      - name: Paridad de idiomas
+        working-directory: src
+        run: npm run check:i18n
+
+      - name: Compilar el sitio
+        working-directory: src
+        run: npm run docs:build
+
+      - name: Lint de los workflows
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
