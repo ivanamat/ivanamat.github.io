@@ -37,8 +37,12 @@ be released soon.
 3. Eject the `.dmg` disk and open the app from **Applications** or **Launchpad**. If macOS blocks it,
    follow the next section.
 
-The app file is named `AMATFileTransfer.app`, without spaces, so that Terminal paths need no quotes.
-Version 0.1.0 is shown in Finder, the Dock and Launchpad as **AMAT File Transfer**.
+::: info App name and file name
+The app is called **File Transfer**, and that is how you will see it in Finder, the Dock, Launchpad,
+Spotlight and the menu bar. The file is named `AMATFileTransfer.app`, without spaces, so that
+Terminal paths need no quotes; you will only see it in Terminal, in "Get Info" or if Finder shows all
+file extensions. Do not rename it.
+:::
 
 ## If macOS blocks the first launch {#gatekeeper}
 
@@ -46,7 +50,7 @@ Until the app has an **Apple Developer ID** certificate, releases are **ad hoc s
 notarized**. macOS (Gatekeeper) only opens apps downloaded from the Internet directly when Apple has
 verified them. The warning does not mean the app is harmful; it means **Apple has not verified it**.
 
-The first time, you will see a warning such as *“"AMAT File Transfer" cannot be opened because Apple
+The first time, you will see a warning such as *“"File Transfer" cannot be opened because Apple
 cannot check it for malicious software”*. You can open it in two ways. You only need to do this
 once.
 
@@ -54,7 +58,7 @@ once.
 
 1. Try to open the app and click **OK** (or **Done**) in the warning.
 2. Open **System Settings → Privacy & Security**.
-3. Scroll down to the **Security** section. You will see *“"AMAT File Transfer" was blocked…”*.
+3. Scroll down to the **Security** section. You will see *“"File Transfer" was blocked…”*.
    Click **Open Anyway**.
 4. Confirm with your password or Touch ID and click **Open** in the last dialog.
 
@@ -81,12 +85,15 @@ available** in ad hoc signed releases. The rest of the app works normally.
 
 ## Verify the download
 
-Every version is published with its SHA-256 checksum, shown above and in the release's
-`SHA256SUMS.txt` file. To check that the `.dmg` has not been tampered with, compute its checksum in
-Terminal and compare them:
+Each version is published with its SHA-256 checksum, shown above and in the release's
+`SHA256SUMS.txt` file. To check that the `.dmg` has not been tampered with:
+
+1. Open **Terminal** and type `shasum -a 256 ` (with a trailing space).
+2. Drag the downloaded `.dmg` onto the Terminal window and press **Return**.
+3. Compare the result with the SHA-256 checksum above: they must be identical.
 
 ```sh
-shasum -a 256 ~/Downloads/AMAT-File-Transfer-*.dmg
+shasum -a 256 ~/Downloads/file-name.dmg
 ```
 
 ## Update
@@ -102,6 +109,7 @@ preferences are kept.
    - `~/Library/Application Support/AmatFileTransfer/`
    - `~/Library/Preferences/es.ivanamat.AmatFileTransfer.plist`
    - `~/Library/Caches/AmatFileTransfer/`
-   - Optionally, the «AMAT File Transfer» items in **Keychain Access**.
+   - Optionally, the "File Transfer" items in **Keychain Access** and, if you installed version
+     0.1.0, the ones named "AMAT File Transfer".
 
 More details in the [user guide](./user_guide).

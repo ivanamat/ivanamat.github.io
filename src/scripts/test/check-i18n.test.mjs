@@ -37,3 +37,14 @@ test('idioma no registrado en la configuración', () => {
   assert.ok(errors.includes('el idioma «fr» no está registrado en .vitepress/locales.mts'))
   assert.ok(errors.includes('falta la plantilla apps/_template/pages/fr/'))
 })
+
+test('nombres de la app: bundle y legacy_names obligatorios', () => {
+  const root = copy()
+  const f = join(root, 'apps/macos-file-transfer-client/app.json')
+  const app = JSON.parse(readFileSync(f, 'utf8'))
+  app.bundle = 'File Transfer'; app.legacy_names = [{ name: 'AMAT File Transfer' }]
+  writeFileSync(f, JSON.stringify(app))
+  const errors = checkI18n(root)
+  assert.ok(errors.some((e) => e.includes('«bundle» debe ser el nombre del archivo .app')))
+  assert.ok(errors.some((e) => e.includes('«legacy_names» debe ser una lista')))
+})

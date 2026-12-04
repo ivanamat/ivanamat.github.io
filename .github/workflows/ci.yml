@@ -49,6 +49,10 @@ jobs:
         working-directory: src
         run: npm run check:i18n
 
+      - name: Nombres de las apps
+        working-directory: src
+        run: npm run check:naming
+
       - name: Compilar el sitio
         working-directory: src
         run: npm run docs:build

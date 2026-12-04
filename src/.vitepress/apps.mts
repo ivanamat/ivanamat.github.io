@@ -14,6 +14,10 @@ export interface AppRelease {
 export interface AppData {
   slug: string
   name: string
+  /** Nombre del archivo .app (lo que se ve en el Terminal), p. ej. AMATFileTransfer.app. */
+  bundle: string
+  /** Nombres visibles anteriores, solo para notas históricas. */
+  legacy_names: { name: string; until: string }[]
   vendor?: string
   summary: Record<string, string>
   requirements: { macos: string; arch: string[] }

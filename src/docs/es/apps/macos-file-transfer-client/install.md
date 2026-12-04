@@ -37,9 +37,12 @@ también el **inglés**.
 3. Expulsa el disco del `.dmg` y ábrela desde **Aplicaciones** o **Launchpad**. Si macOS la bloquea,
    sigue la sección siguiente.
 
-El archivo de la app se llama `AMATFileTransfer.app`, sin espacios, para que las rutas del Terminal
-no necesiten comillas. La versión 0.1.0 se muestra en Finder, el Dock y Launchpad como
-**AMAT File Transfer**.
+::: info Nombre de la app y nombre del archivo
+La app se llama **File Transfer**, y así la verás en Finder, el Dock, Launchpad, Spotlight y la
+barra de menús. El archivo se llama `AMATFileTransfer.app`, sin espacios, para que las rutas del
+Terminal no necesiten comillas; solo lo verás en el Terminal, en «Obtener información» o si Finder
+muestra todas las extensiones. No lo renombres.
+:::
 
 ## Si macOS bloquea la primera apertura {#gatekeeper}
 
@@ -48,7 +51,7 @@ ad hoc** y **sin notarizar**. macOS (Gatekeeper) solo abre directamente las apps
 Internet que Apple ha verificado. El aviso no significa que la app sea dañina, sino que **Apple no la
 ha verificado**.
 
-La primera vez verás un aviso como *«No se puede abrir "AMAT File Transfer" porque Apple no puede
+La primera vez verás un aviso como *«No se puede abrir "File Transfer" porque Apple no puede
 comprobar si contiene software malicioso»*. Puedes abrirla de dos formas. Solo hay que hacerlo una
 vez.
 
@@ -56,7 +59,7 @@ vez.
 
 1. Intenta abrir la app y pulsa **OK** (o **Hecho**) en el aviso.
 2. Abre **Ajustes del Sistema → Privacidad y seguridad**.
-3. Baja hasta la sección **Seguridad**. Verás *«Se ha bloqueado "AMAT File Transfer"…»*. Pulsa
+3. Baja hasta la sección **Seguridad**. Verás *«Se ha bloqueado "File Transfer"…»*. Pulsa
    **Abrir igualmente**.
 4. Confirma con tu contraseña o Touch ID y pulsa **Abrir** en el último aviso.
 
@@ -84,11 +87,14 @@ está disponible** en las versiones firmadas ad hoc. El resto de la app funciona
 ## Comprobar la descarga
 
 Cada versión se publica con su suma SHA-256, que aparece arriba y en el archivo `SHA256SUMS.txt` de
-la release. Para comprobar que el `.dmg` no se ha alterado, calcula su suma en el Terminal y
-compárala:
+la release. Para comprobar que el `.dmg` no se ha alterado:
+
+1. Abre el **Terminal** y escribe `shasum -a 256 ` (con un espacio al final).
+2. Arrastra el `.dmg` descargado a la ventana del Terminal y pulsa **Intro**.
+3. Compara el resultado con la suma SHA-256 de arriba: deben ser idénticas.
 
 ```sh
-shasum -a 256 ~/Downloads/AMAT-File-Transfer-*.dmg
+shasum -a 256 ~/Downloads/nombre-del-archivo.dmg
 ```
 
 ## Actualizar
@@ -104,6 +110,7 @@ preferencias se conservan.
    - `~/Library/Application Support/AmatFileTransfer/`
    - `~/Library/Preferences/es.ivanamat.AmatFileTransfer.plist`
    - `~/Library/Caches/AmatFileTransfer/`
-   - Opcionalmente, los elementos «AMAT File Transfer» de **Acceso a Llaveros**.
+   - Opcionalmente, los elementos «File Transfer» de **Acceso a Llaveros** y, si instalaste la
+     versión 0.1.0, los que se llaman «AMAT File Transfer».
 
 Más detalles en la [guía de uso](./user_guide).

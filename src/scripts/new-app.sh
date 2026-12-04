@@ -37,7 +37,8 @@ for t in "${targets[@]}"; do
   [[ ! -e "$t" ]] || die "ya existe: ${t#"$ROOT"/}"
 done
 
-render() { sed -e "s|__SLUG__|$slug|g" -e "s|__NAME__|$name|g" "$1" > "$2"; }
+bundle="AMAT$(echo "$name" | tr -d ' ').app"
+render() { sed -e "s|__SLUG__|$slug|g" -e "s|__NAME__|$name|g" -e "s|__BUNDLE__|$bundle|g" "$1" > "$2"; }
 
 mkdir -p "$ROOT/apps/$slug"
 render "$TEMPLATE/app.json" "$ROOT/apps/$slug/app.json"

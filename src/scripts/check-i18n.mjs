@@ -57,6 +57,9 @@ export function checkI18n(root) {
     let app
     try { app = JSON.parse(readFileSync(file, 'utf8')) } catch (e) { errors.push(`apps/${slug}/app.json no es JSON válido: ${e.message}`); continue }
     if (app.slug !== slug) errors.push(`apps/${slug}/app.json: slug «${app.slug}» no coincide con la carpeta`)
+    if (typeof app.bundle !== 'string' || !/^[^/\s]+\.app$/.test(app.bundle)) errors.push(`apps/${slug}/app.json: «bundle» debe ser el nombre del archivo .app, sin espacios`)
+    if (!Array.isArray(app.legacy_names) || app.legacy_names.some((l) => typeof l?.name !== 'string' || !/^\d+\.\d+\.\d+/.test(l?.until ?? '')))
+      errors.push(`apps/${slug}/app.json: «legacy_names» debe ser una lista de { name, until } (until en SemVer)`)
     for (const l of langs) {
       if (typeof app.summary?.[l] !== 'string' || !app.summary[l].trim()) errors.push(`apps/${slug}/app.json: falta summary.${l}`)
       for (const p of ['index.md', 'install.md', 'user_guide.md', 'download.md']) {

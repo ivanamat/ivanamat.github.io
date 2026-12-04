@@ -1,13 +1,13 @@
 ---
-title: "AMAT File Transfer user guide"
+title: "File Transfer user guide"
 outline: [2, 3]
 editLink: false
 # Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
-# AMAT File Transfer user guide
+# File Transfer user guide
 
-AMAT File Transfer is a native macOS client for working with **FTP**, **SFTP**, **WebDAV** and
+File Transfer is a native macOS client for working with **FTP**, **SFTP**, **WebDAV** and
 **WebDAVS** servers, and for opening a full **SSH terminal**. It saves all your connections with a
 name, opens them with one click and, if you like, shows them in Finder as if they were a disk.
 
@@ -28,7 +28,7 @@ name, opens them with one click and, if you like, shows them in Finder as if the
 7. [Security: passwords, keys and servers](#_7-security-passwords-keys-and-servers)
 8. [Finder integration](#_8-finder-integration)
 9. [Settings](#_9-settings)
-10. [Keyboard shortcuts](#_10-keyboard-shortcuts)
+10. [Menus and keyboard shortcuts](#_10-menus-and-keyboard-shortcuts)
 11. [Using it from Terminal](#_11-using-it-from-terminal)
 12. [Use cases](#_12-use-cases)
 13. [Where your data is stored](#_13-where-your-data-is-stored)
@@ -45,10 +45,10 @@ name, opens them with one click and, if you like, shows them in Finder as if the
   - [Install an unsigned release](./install#gatekeeper)
 
 The app file is named `AMATFileTransfer.app`, without spaces, so that Terminal paths need no
-quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **AMAT File Transfer**. You
+quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **File Transfer**. You
 will only see the file name in Terminal, in "Get Info" or if "Show all filename extensions" is turned
 on in Finder settings. Do not rename the app: if you do, macOS will show the new name instead of
-"AMAT File Transfer".
+"File Transfer".
 
 ## 2. The main window
 
@@ -68,7 +68,9 @@ on in Finder settings. Do not rename the app: if you do, macOS will show the new
 - **"Conexiones" sidebar** (*Connections*): your saved connections, in alphabetical order. Each one
   shows the protocol, the server and "Finder" if it is visible in Finder. The mark on the right shows
   its state: a green ● when connected, ◌ while connecting and a red ⚠︎ if there was an error.
-- **"+" button** (**Nueva conexión**, *New connection*): in the toolbar.
+- **"+" button** (**Nueva conexión**, *New connection*): at the right end of the toolbar.
+- **Title:** with no connection open, the window shows no title. With a connection open, it shows its
+  name.
 - **Detail:** the file browser (FTP, SFTP, WebDAV and WebDAVS) or the terminal (SSH) of the selected
   connection. While connecting, or if it fails, it shows the state and the connection details.
 - **"Mostrar en Finder" switch** (*Show in Finder*): at the bottom of the sidebar (see
@@ -228,7 +230,7 @@ whether you left it open.
 ## 8. Finder integration
 
 It shows your connections in the Finder sidebar, under **Locations**, in a single location called
-**AMAT File Transfer** that contains **one folder per connection**. Finder treats them like a network
+**File Transfer** that contains **one folder per connection**. Finder treats them like a network
 disk: you can open, copy, create, rename, move and delete files with Finder, and Finder shows the
 progress.
 
@@ -236,13 +238,12 @@ progress.
 
 1. Turn on **Mostrar en Finder** (*Show in Finder*) at the bottom of the app's sidebar.
 2. **The first time only**, macOS asks you to allow the extension. Go to **System Settings → General →
-   Login Items & Extensions**, find **File Providers** and turn on **AMAT File
-   Transfer**. The app offers
+   Login Items & Extensions**, find **File Providers** and turn on **File Transfer**. The app offers
    to open that panel for you.
-3. Open Finder: **AMAT File Transfer** appears under **Locations**. To keep a connection always at hand,
+3. Open Finder: **File Transfer** appears under **Locations**. To keep a connection always at hand,
    drag its folder to **Favorites**.
 4. **The first time you open each connection in Finder**, macOS asks whether
-   "AmatFileTransferFileProvider" may use the confidential information stored in the keychain ("AMAT File
+   "AmatFileTransferFileProvider" may use the confidential information stored in the keychain ("File
    Transfer – integración con Finder"). Click **Always Allow** (it may ask for your Mac's password).
    It will not ask again for that connection.
    - It asks again if you delete the connection and create it again, or if you turn the integration
@@ -272,7 +273,7 @@ certificate (see the README).
 
 ## 9. Settings
 
-Open **AMAT File Transfer → Ajustes…** (*Settings…*, ⌘,).
+Open **File Transfer → Ajustes…** (*Settings…*, ⌘,).
 
 | Setting | Values | Default |
 |---|---|---|
@@ -292,7 +293,12 @@ How parallelism is achieved depends on the protocol:
 Changes apply immediately to what is waiting. If you lower the limit, what is in progress finishes
 normally. The limit is per connection: two open FTP connections can each use their own.
 
-## 10. Keyboard shortcuts
+## 10. Menus and keyboard shortcuts
+
+In addition to the standard macOS menus:
+- **Visualización → Mostrar/Ocultar barra lateral** (*View → Show/Hide Sidebar*).
+- **Ayuda → Acerca de File Transfer** (*Help → About File Transfer*): the installed version and the
+  icon. It is in the Help menu, not in the app menu.
 
 | Shortcut | Action |
 |---|---|
@@ -337,18 +343,19 @@ The command applies the state, prints `finder-integration=on|off` and exits.
 |---|---|
 | Connections (without passwords) | `~/Library/Application Support/AmatFileTransfer/connections.json` |
 | Known server keys | `~/Library/Application Support/AmatFileTransfer/known_hosts.json` |
-| Passwords and passphrases | macOS keychain (Keychain Access), items "AMAT File Transfer – conexión" |
+| Passwords and passphrases | macOS keychain (Keychain Access), items "File Transfer – conexión" (those created with version 0.1.0 are named "AMAT File Transfer – conexión") |
 | Preferences | `~/Library/Preferences/es.ivanamat.AmatFileTransfer.plist` |
 | Files opened with a double-click | `~/Library/Caches/AmatFileTransfer/Abiertos` |
 
 To uninstall completely:
 1. Turn off **Mostrar en Finder** (*Show in Finder*).
 2. Delete the app and the folders above.
-3. Optionally, delete the "AMAT File Transfer" items in Keychain Access.
+3. Optionally, delete the "File Transfer" items in Keychain Access and, if there are any, those of
+   version 0.1.0, "AMAT File Transfer".
 
 ## 14. Migrating from MacFileClient
 
-If you used the development version **MacFileClient** (`MFC.app`), the first time you open AMAT File
+If you used the development version **MacFileClient** (`MFC.app`), the first time you open File
 Transfer the following are copied automatically:
 - your connections and the known server keys;
 - your keychain passwords. macOS may ask you once for each one whether to allow access: click
@@ -358,7 +365,7 @@ Transfer the following are copied automatically:
 The original data **is not deleted**, and the migration only happens once.
 
 If you had the Finder integration turned on in `MFC.app`, turn it off there (or delete `MFC.app`).
-Otherwise, Finder will show two locations: **MFC** and **AMAT File Transfer**. The new extension needs the
+Otherwise, Finder will show two locations: **MFC** and **File Transfer**. The new extension needs the
 first-time authorization (see [§8](#_8-finder-integration)).
 
 ## 15. Troubleshooting
@@ -370,7 +377,7 @@ first-time authorization (see [§8](#_8-finder-integration)).
 | Finder asks for permission to use the keychain | This is normal the first time for each connection: click **Always Allow**. If you clicked **Deny**, Finder will show an error when opening the folder; open it again and choose **Always Allow**. |
 | I turned on Finder but the location does not appear | Allow the extension in System Settings → General → Login Items & Extensions → File Providers. |
 | Finder stays on "Loading…" when opening a connection | Check that the connection has its password saved (edit it in the app) and that you accepted the keychain prompt with **Always Allow**. |
-| The app appears as "AMATFileTransfer" instead of "AMAT File Transfer" | The `.app` has been renamed, or Finder shows all extensions. Rename it back to `AMATFileTransfer.app`. |
+| The app appears as "AMATFileTransfer" instead of "File Transfer" | The `.app` has been renamed, or Finder shows all extensions. Rename it back to `AMATFileTransfer.app`. |
 | "Ya existe una conexión llamada…" (*A connection named… already exists*) | Names must be unique, ignoring case and accents. |
 | SFTP/SSH: server key changed warning | If the server has been reinstalled, click **Confiar en la nueva clave…** (*Trust the new key…*). If you did not expect it, do not continue. |
 | The RSA key does not work | The server rejects `ssh-rsa` (SHA-1). Generate an ed25519 key: `ssh-keygen -t ed25519`. |

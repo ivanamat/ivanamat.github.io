@@ -1,13 +1,13 @@
 ---
-title: "Guía de uso de AMAT File Transfer"
+title: "Guía de uso de File Transfer"
 outline: [2, 3]
 editLink: false
 # Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
-# Guía de uso de AMAT File Transfer
+# Guía de uso de File Transfer
 
-AMAT File Transfer es un cliente nativo de macOS para trabajar con servidores **FTP**, **SFTP**,
+File Transfer es un cliente nativo de macOS para trabajar con servidores **FTP**, **SFTP**,
 **WebDAV** y **WebDAVS**, y para abrir un **terminal SSH** completo. Guarda todas tus conexiones con
 un nombre, las abre con un clic y, si quieres, las muestra en Finder como si fueran un disco.
 
@@ -22,7 +22,7 @@ un nombre, las abre con un clic y, si quieres, las muestra en Finder como si fue
 7. [Seguridad: contraseñas, claves y servidores](#_7-seguridad-contrasenas-claves-y-servidores)
 8. [Integración con Finder](#_8-integracion-con-finder)
 9. [Ajustes](#_9-ajustes)
-10. [Atajos de teclado](#_10-atajos-de-teclado)
+10. [Menús y atajos de teclado](#_10-menus-y-atajos-de-teclado)
 11. [Uso desde el Terminal](#_11-uso-desde-el-terminal)
 12. [Casos de uso](#_12-casos-de-uso)
 13. [Dónde se guardan tus datos](#_13-donde-se-guardan-tus-datos)
@@ -40,9 +40,9 @@ un nombre, las abre con un clic y, si quieres, las muestra en Finder como si fue
 
 El archivo de la app se llama `AMATFileTransfer.app`, sin espacios, para que las rutas del Terminal
 no necesiten comillas. Finder, el Dock, Launchpad, Spotlight y la barra de menús la muestran como
-**AMAT File Transfer**. Solo verás el nombre del archivo en el Terminal, en «Obtener información» o
+**File Transfer**. Solo verás el nombre del archivo en el Terminal, en «Obtener información» o
 si tienes activado «Mostrar todas las extensiones de archivo» en los ajustes de Finder. No
-renombres la app: si lo haces, macOS mostrará el nombre nuevo en lugar de «AMAT File Transfer».
+renombres la app: si lo haces, macOS mostrará el nombre nuevo en lugar de «File Transfer».
 
 ## 2. La ventana principal
 
@@ -62,7 +62,9 @@ renombres la app: si lo haces, macOS mostrará el nombre nuevo en lugar de «AMA
 - **Barra lateral «Conexiones»:** tus conexiones guardadas, por orden alfabético. Cada una muestra
   el protocolo, el servidor y «Finder» si está visible en Finder. La marca de la derecha indica el
   estado: ● verde si está conectada, ◌ si está conectando y ⚠︎ rojo si hubo un error.
-- **Botón «+» (Nueva conexión):** en la barra de herramientas.
+- **Botón «+» (Nueva conexión):** en el extremo derecho de la barra de herramientas.
+- **Título:** sin conexión abierta, la ventana no muestra título. Con una conexión abierta, muestra
+  su nombre.
 - **Detalle:** el explorador de archivos (FTP, SFTP, WebDAV y WebDAVS) o el terminal (SSH) de la
   conexión seleccionada. Mientras conecta o si falla, muestra el estado y los datos de la conexión.
 - **Interruptor «Mostrar en Finder»:** al pie de la barra lateral (ver [§8](#_8-integracion-con-finder)).
@@ -221,7 +223,7 @@ recuerda si lo dejaste abierto.
 ## 8. Integración con Finder
 
 Muestra tus conexiones en la barra lateral de Finder, dentro de **Ubicaciones**, en una única
-ubicación llamada **AMAT File Transfer** que contiene **una carpeta por conexión**. Finder las
+ubicación llamada **File Transfer** que contiene **una carpeta por conexión**. Finder las
 trata como un disco en red: puedes abrir, copiar, crear, renombrar, mover y borrar archivos con
 Finder, y es Finder quien muestra el progreso.
 
@@ -229,13 +231,12 @@ Finder, y es Finder quien muestra el progreso.
 
 1. Activa **Mostrar en Finder** al pie de la barra lateral de la app.
 2. **Solo la primera vez**, macOS pide autorizar la extensión. Ve a **Ajustes del Sistema → General →
-   Ítems de inicio y extensiones**, busca **Proveedores de archivos** y activa **AMAT File
-   Transfer**. La app te ofrece abrir ese panel directamente.
-3. Abre Finder: en **Ubicaciones** aparece **AMAT File Transfer**. Para tener una conexión siempre a
+   Ítems de inicio y extensiones**, busca **Proveedores de archivos** y activa **File Transfer**. La app te ofrece abrir ese panel directamente.
+3. Abre Finder: en **Ubicaciones** aparece **File Transfer**. Para tener una conexión siempre a
    mano, arrastra su carpeta a **Favoritos**.
 4. **La primera vez que abras cada conexión en Finder**, macOS pregunta si
    «AmatFileTransferFileProvider» puede usar la información confidencial guardada en el llavero
-   («AMAT File Transfer – integración con Finder»). Pulsa **Permitir siempre** (puede pedirte la
+   («File Transfer – integración con Finder»). Pulsa **Permitir siempre** (puede pedirte la
    contraseña de tu Mac). Así no vuelve a preguntar por esa conexión.
    - Vuelve a preguntar si eliminas la conexión y la creas de nuevo, o si desactivas y reactivas la
      integración (al desactivarla se borran esos secretos).
@@ -264,7 +265,7 @@ la app con tu propio certificado (ver el README).
 
 ## 9. Ajustes
 
-Abre **AMAT File Transfer → Ajustes…** (⌘,).
+Abre **File Transfer → Ajustes…** (⌘,).
 
 | Ajuste | Valores | Por defecto |
 |---|---|---|
@@ -285,7 +286,12 @@ Los cambios se aplican al momento a lo que está en espera. Si bajas el límite,
 termina con normalidad. El límite es por conexión: dos conexiones FTP abiertas pueden usar cada una
 el suyo.
 
-## 10. Atajos de teclado
+## 10. Menús y atajos de teclado
+
+Además de los menús estándar de macOS:
+- **Visualización → Mostrar/Ocultar barra lateral.**
+- **Ayuda → Acerca de File Transfer:** la versión instalada y el icono. Está en el menú Ayuda, no
+  en el menú de la app.
 
 | Atajo | Acción |
 |---|---|
@@ -330,19 +336,20 @@ El comando aplica el estado, escribe `finder-integration=on|off` y termina.
 |---|---|
 | Conexiones (sin contraseñas) | `~/Library/Application Support/AmatFileTransfer/connections.json` |
 | Claves de servidor conocidas | `~/Library/Application Support/AmatFileTransfer/known_hosts.json` |
-| Contraseñas y frases | Llavero de macOS (Acceso a Llaveros), elementos «AMAT File Transfer – conexión» |
+| Contraseñas y frases | Llavero de macOS (Acceso a Llaveros), elementos «File Transfer – conexión» (los creados con la versión 0.1.0 se llaman «AMAT File Transfer – conexión») |
 | Preferencias | `~/Library/Preferences/es.ivanamat.AmatFileTransfer.plist` |
 | Archivos abiertos con doble clic | `~/Library/Caches/AmatFileTransfer/Abiertos` |
 
 Para desinstalar por completo:
 1. Desactiva **Mostrar en Finder**.
 2. Borra la app y las carpetas anteriores.
-3. Opcionalmente, borra los elementos «AMAT File Transfer» en Acceso a Llaveros.
+3. Opcionalmente, borra en Acceso a Llaveros los elementos «File Transfer» y, si los hay, los de la
+   versión 0.1.0, «AMAT File Transfer».
 
 ## 14. Migración desde MacFileClient
 
-Si usabas la versión de desarrollo **MacFileClient** (`MFC.app`), la primera vez que abras AMAT File
-Transfer se copian automáticamente:
+Si usabas la versión de desarrollo **MacFileClient** (`MFC.app`), la primera vez que abras File Transfer
+se copian automáticamente:
 - tus conexiones y las claves de servidor conocidas;
 - tus contraseñas del llavero. macOS puede preguntarte una vez por cada una si permites el acceso:
   pulsa **Permitir siempre**;
@@ -351,7 +358,7 @@ Transfer se copian automáticamente:
 Los datos originales **no se borran**, y la migración solo se hace una vez.
 
 Si tenías activa la integración con Finder en `MFC.app`, desactívala allí (o borra `MFC.app`). Si no,
-Finder mostrará dos ubicaciones: **MFC** y **AMAT File Transfer**. La extensión nueva necesita la
+Finder mostrará dos ubicaciones: **MFC** y **File Transfer**. La extensión nueva necesita la
 autorización de la primera vez (ver [§8](#_8-integracion-con-finder)).
 
 ## 15. Problemas frecuentes
@@ -363,7 +370,7 @@ autorización de la primera vez (ver [§8](#_8-integracion-con-finder)).
 | Finder pide permiso para usar el llavero | Es normal la primera vez por cada conexión: pulsa **Permitir siempre**. Si pulsaste **Denegar**, Finder mostrará un error al abrir la carpeta; vuelve a abrirla y elige **Permitir siempre**. |
 | Activé Finder pero no aparece la ubicación | Autoriza la extensión en Ajustes del Sistema → General → Ítems de inicio y extensiones → Proveedores de archivos. |
 | Finder se queda en «Cargando…» al abrir una conexión | Comprueba que la conexión tiene guardada la contraseña (edítala en la app) y que aceptaste el aviso del llavero con **Permitir siempre**. |
-| La app aparece como «AMATFileTransfer» y no como «AMAT File Transfer» | Se ha renombrado el `.app`, o Finder muestra todas las extensiones. Devuélvele el nombre `AMATFileTransfer.app`. |
+| La app aparece como «AMATFileTransfer» y no como «File Transfer» | Se ha renombrado el `.app`, o Finder muestra todas las extensiones. Devuélvele el nombre `AMATFileTransfer.app`. |
 | «Ya existe una conexión llamada…» | Los nombres deben ser únicos, sin distinguir mayúsculas ni acentos. |
 | SFTP/SSH: aviso de clave de servidor cambiada | Si el servidor se ha reinstalado, pulsa **Confiar en la nueva clave…**. Si no lo esperabas, no continúes. |
 | La clave RSA no funciona | El servidor rechaza `ssh-rsa` (SHA‑1). Genera una clave ed25519: `ssh-keygen -t ed25519`. |

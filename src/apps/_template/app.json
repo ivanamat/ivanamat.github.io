@@ -1,6 +1,8 @@
 {
   "slug": "__SLUG__",
   "name": "__NAME__",
+  "bundle": "__BUNDLE__",
+  "legacy_names": [],
   "vendor": "AMAT",
   "summary": {
     "es": "Descripción corta en español.",
