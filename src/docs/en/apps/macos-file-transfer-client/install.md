@@ -23,9 +23,9 @@ be released soon.
 <!-- download:start -->
 <!-- Block generated automatically on every release; do not edit it by hand. -->
 
-- **Version:** 0.1.0 (released on 2026-12-04)
-- **Download:** [AMAT-File-Transfer-0.1.0.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.1.0/AMAT-File-Transfer-0.1.0.dmg)
-- **SHA-256:** `126bee19cb074590e17d563327ffc9898b90155a5d54fda6518d585a6c87608a`
+- **Version:** 0.1.1 (released on 2026-12-04)
+- **Download:** [AMAT-File-Transfer-0.1.1.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.1.1/AMAT-File-Transfer-0.1.1.dmg)
+- **SHA-256:** `78675717f838b57ae189b6443cbe09afc283581d5c81896470bb9eb5422de82c`
 - [All releases](https://github.com/ivanamat/macos/releases?q=macos-file-transfer-client-v&expanded=true)
 
 <!-- download:end -->
