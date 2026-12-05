@@ -1,0 +1,24 @@
+{
+  "slug": "macos-sitemap-generator",
+  "name": "Sitemap Generator",
+  "bundle": "AMATSitemapGenerator.app",
+  "legacy_names": [],
+  "vendor": "AMAT",
+  "summary": {
+    "es": "Rastrea tu sitio web y genera su sitemap.xml respetando robots.txt, noindex, canónicas y nofollow.",
+    "en": "Crawls your website and builds its sitemap.xml, respecting robots.txt, noindex, canonicals and nofollow."
+  },
+  "requirements": {
+    "macos": "15.0",
+    "arch": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "languages": [
+    "es"
+  ],
+  "signed": false,
+  "stable": null,
+  "prerelease": null
+}
