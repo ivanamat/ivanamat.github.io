@@ -9,5 +9,5 @@
 
 ## 2. Primera versión
 
-- [ ] 2.1 En el repo de la app: `distribute.yml`, job Hub en `release.yml`, variable `HUB_APP_CLIENT_ID`, secreto `HUB_APP_PRIVATE_KEY` y acceso de la GitHub App del hub al repo.
+- [ ] 2.1 En el repo de la app: `distribute.yml`, job Hub en `release.yml`, variable `HUB_APP_CLIENT_ID` y secreto `HUB_APP_PRIVATE_KEY`.
 - [ ] 2.2 Publicar la 0.1.0 con `scripts/release.sh 0.1.0` en el repo de la app. Verificar la release `macos-sitemap-generator-v0.1.0` con `.dmg` y `SHA256SUMS.txt`, el commit del bot (descarga y guías importadas) y el sitio desplegado.

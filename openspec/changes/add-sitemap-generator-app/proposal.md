@@ -17,8 +17,8 @@ automáticamente (regla obligatoria H-19).
   - Iconos claros y oscuros de 16 a 1024 px y captura de la ventana principal.
 - **Integración del repo de la app** (en ese repo, no aquí): `distribute.yml` con el publicador
   `publish-app.yml@publisher-v1`, llamado por el job Hub de su `release.yml`, más la variable
-  `HUB_APP_CLIENT_ID` y el secreto `HUB_APP_PRIVATE_KEY`. La GitHub App del hub debe tener acceso de
-  lectura al repo privado de la app.
+  `HUB_APP_CLIENT_ID` y el secreto `HUB_APP_PRIVATE_KEY`. La GitHub App sigue instalada solo en el
+  hub: el publicador lee la release con el `GITHUB_TOKEN` del repo de la app.
 - **Primera versión:** la 0.1.0 se publica en el hub como `macos-sitemap-generator-v0.1.0`.
 
 Fuera de alcance: cambios en el sitio, en los workflows del hub o en la plantilla.

@@ -19,6 +19,7 @@ the bilingual website (English and Spanish) and the automation that keeps everyt
 | App | Install | User guide |
 |---|---|---|
 | **File Transfer**: FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal | [Install](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/user_guide) |
+| **Sitemap Generator**: crawls your website and builds its sitemap.xml | [Install](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/user_guide) |
 
 Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.1`) and ships the
 `.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/macos/issues).
@@ -37,6 +38,7 @@ Este repositorio solo contiene:
 | App | Instalación | Guía de uso |
 |---|---|---|
 | **File Transfer**: cliente FTP, SFTP, WebDAV y WebDAVS con terminal SSH | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/user_guide) |
+| **Sitemap Generator**: rastrea tu sitio web y genera su sitemap.xml | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/user_guide) |
 
 ### Estructura
 
