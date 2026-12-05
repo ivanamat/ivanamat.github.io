@@ -98,9 +98,17 @@ sesiones, así que no hay nada que migrar.
 
 ## Desinstalar
 
-1. Borra `AMATSitemapGenerator.app` de **Aplicaciones**.
-2. Opcionalmente, elimina su contenedor del sandbox:
-   `~/Library/Containers/es.ivanamat.AmatSitemapGenerator/`.
+1. Cierra la app y borra `AMATSitemapGenerator.app` de **Aplicaciones**.
+2. Opcionalmente, borra su contenedor del sandbox. La app no guarda nada en él y ocupa muy poco:
+   1. En Finder, pulsa **⇧⌘G**, escribe `~/Library/Containers/` y pulsa **Intro**.
+   2. Arrastra la carpeta `es.ivanamat.AmatSitemapGenerator` a la **Papelera** y confirma con tu
+      contraseña o Touch ID.
+
+::: info El Terminal no puede borrar el contenedor
+macOS protege los contenedores de las apps, incluso frente a `sudo`: `rm` responde *Operation not
+permitted*. Bórralo desde Finder o, si prefieres el Terminal, dale antes **Acceso total al disco** en
+**Ajustes del Sistema → Privacidad y seguridad**.
+:::
 
 Los sitemaps y los informes que hayas guardado son tuyos y no se borran.
 

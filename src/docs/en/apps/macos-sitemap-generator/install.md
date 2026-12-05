@@ -96,9 +96,18 @@ between sessions, so there's nothing to migrate.
 
 ## Uninstall
 
-1. Delete `AMATSitemapGenerator.app` from **Applications**.
-2. Optionally, delete its sandbox container:
-   `~/Library/Containers/es.ivanamat.AmatSitemapGenerator/`.
+1. Quit the app and delete `AMATSitemapGenerator.app` from **Applications**.
+2. Optionally, delete its sandbox container. The app doesn't store anything in it and it takes up
+   very little space:
+   1. In Finder, press **⇧⌘G**, type `~/Library/Containers/` and press **Return**.
+   2. Drag the `es.ivanamat.AmatSitemapGenerator` folder to the **Trash** and confirm with your
+      password or Touch ID.
+
+::: info Terminal can't delete the container
+macOS protects app containers, even from `sudo`: `rm` replies *Operation not permitted*. Delete it
+from Finder or, if you prefer Terminal, first give it **Full Disk Access** in **System Settings →
+Privacy & Security**.
+:::
 
 The sitemaps and reports you've saved are yours and aren't deleted.
 
