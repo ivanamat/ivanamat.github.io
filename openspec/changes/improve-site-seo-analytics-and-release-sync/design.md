@@ -81,8 +81,9 @@
   - en `ivanamat.github.io/macos/`, un `robots.txt` no tendría efecto, porque los buscadores solo lo
     leen en la raíz del dominio;
   - el sitemap se registra en Search Console como propiedad de prefijo de URL
-    (`https://ivanamat.github.io/macos/`), verificada con el método «Google Tag Manager», que no
-    requiere archivos.
+    (`https://ivanamat.github.io/macos/`), verificada con el método «Etiqueta HTML»
+    (`google-site-verification` en el `head` de todas las páginas). El método «Google Tag Manager»
+    falla porque exige el `<noscript>` de GTM, que el sitio no incluye (H-23).
 - Recomendación, no incluida en este cambio: un dominio propio (por ejemplo,
   `macos.ivanamat.es`):
   - daría control de `robots.txt` y de la autoridad del dominio;

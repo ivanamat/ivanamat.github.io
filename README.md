@@ -113,8 +113,10 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
 - El sitemap (`/macos/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
   descarga y la 404.
-- **Search Console:** añade la propiedad de prefijo de URL `https://ivanamat.github.io/macos/`,
-  verifícala con el método **Google Tag Manager** y envía `sitemap.xml`. Un `robots.txt` no tiene
+- **Search Console:** propiedad de prefijo de URL `https://ivanamat.github.io/macos/`, verificada con
+  el método **Etiqueta HTML** (`google-site-verification` en `src/.vitepress/config.mts`; no se debe
+  quitar). El método de Tag Manager no sirve porque el sitio no incluye el `<noscript>` de GTM.
+  Sitemap enviado: `sitemap.xml`. Un `robots.txt` no tiene
   efecto en una subcarpeta de `github.io`; con un dominio propio sí.
 
 ### Analítica y cookies

@@ -23,6 +23,8 @@ export default defineConfig({
   head: [
     // Primero: consentimiento denegado por defecto y Tag Manager (analytics.mts).
     ['script', {}, analyticsHeadScript()],
+    // Verificación de Search Console (propiedad de prefijo de URL https://ivanamat.github.io/macos/).
+    ['meta', { name: 'google-site-verification', content: 'SQhih8L5sY3FvMBVHW6-svnjlMQzN71O0R48t2C7kVw' }],
     ['link', { rel: 'icon', sizes: '48x48', href: asset('brand/favicon/favicon.ico') }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: asset('brand/favicon/favicon-32.png') }],
     ['link', { rel: 'apple-touch-icon', href: asset('brand/favicon/apple-touch-icon.png') }],
