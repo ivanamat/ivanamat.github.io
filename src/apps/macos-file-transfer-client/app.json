@@ -25,11 +25,11 @@
   ],
   "signed": false,
   "stable": {
-    "version": "0.1.1",
-    "tag": "macos-file-transfer-client-v0.1.1",
-    "asset": "AMAT-File-Transfer-0.1.1.dmg",
-    "sha256": "78675717f838b57ae189b6443cbe09afc283581d5c81896470bb9eb5422de82c",
-    "published_at": "2026-12-04T21:17:24Z"
+    "version": "0.2.0",
+    "tag": "macos-file-transfer-client-v0.2.0",
+    "asset": "AMAT-File-Transfer-0.2.0.dmg",
+    "sha256": "6adeea25861d7eeaa2df3383bfe45a3a9540c3dca43886f481202840f4b27178",
+    "published_at": "2026-12-07T12:55:09Z"
   },
   "prerelease": null
 }

@@ -23,9 +23,9 @@ también el **inglés**.
 <!-- download:start -->
 <!-- Bloque generado automáticamente en cada versión; no lo edites a mano. -->
 
-- **Versión:** 0.1.1 (publicada el 2026-12-04)
-- **Descarga:** [AMAT-File-Transfer-0.1.1.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.1.1/AMAT-File-Transfer-0.1.1.dmg)
-- **SHA-256:** `78675717f838b57ae189b6443cbe09afc283581d5c81896470bb9eb5422de82c`
+- **Versión:** 0.2.0 (publicada el 2026-12-07)
+- **Descarga:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
+- **SHA-256:** `6adeea25861d7eeaa2df3383bfe45a3a9540c3dca43886f481202840f4b27178`
 - [Todas las versiones](https://github.com/ivanamat/macos/releases?q=macos-file-transfer-client-v&expanded=true)
 
 <!-- download:end -->
