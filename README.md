@@ -137,15 +137,20 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).
 - La decisión se guarda en `localStorage` (`hub-consent`) y se puede cambiar desde «Preferencias de
   cookies», en el pie de cada página. Detalles en la página de privacidad (`docs/<idioma>/privacy.md`).
-- **Configuración en Tag Manager**, para medir bien la navegación interna del sitio:
-  1. Activador **Evento personalizado** con nombre `hub_page_view`.
-  2. En la etiqueta de GA4 (Etiqueta de Google `G-BHR8VBQD0J`): desactiva el envío automático de
-     `page_view` (`send_page_view: false`) y añade una etiqueta **Evento de GA4** `page_view` con ese
-     activador y los parámetros `page_location`, `page_title`, `language` y `site` (variables de la
-     capa de datos; `site` vale `macos` en el hub y `home` en la portada).
-  3. En **Consentimiento**, deja las etiquetas de Google con la comprobación integrada (no hace falta
-     consentimiento adicional).
-  4. Publica el contenedor.
+- **Configuración en Tag Manager** (publicada el 7 de diciembre de 2026):
+  1. Variables de capa de datos `DLV - page_location`, `DLV - page_title`, `DLV - language` y `DLV - site`.
+  2. Activador **Evento personalizado** `CE - hub_page_view` (evento `hub_page_view`).
+  3. Etiqueta de Google `G-BHR8VBQD0J` con `send_page_view` en `false`.
+  4. Etiqueta **Evento de GA4** `GA4 - page_view` (evento `page_view`) con ese activador y los parámetros
+     `page_location`, `page_title`, `page_language` (valor `{{DLV - language}}`) y `site` (`macos` en el
+     hub, `home` en la portada). **No** se usa el nombre `language`: GA4 lo reserva y lo convierte en el
+     idioma del navegador (`ul`), que dejaría de ser el del visitante.
+  5. En **Consentimiento**, las etiquetas de Google usan la comprobación integrada.
+- **Configuración en GA4:**
+  - en **Medición mejorada › Vistas de página**, desactivado «Cambios de página basados en eventos del
+    historial del navegador» (la navegación interna ya la mide `hub_page_view`);
+  - recogida de datos proporcionados por los usuarios desactivada;
+  - dimensiones personalizadas de evento «Web» (`site`) e «Idioma de la página» (`page_language`).
 
 ### Dar de alta una app
 
