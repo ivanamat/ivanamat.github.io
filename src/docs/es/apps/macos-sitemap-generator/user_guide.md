@@ -3,7 +3,7 @@ title: "Guía de uso de Sitemap Generator"
 description: "Guía de uso de Sitemap Generator: Rastrea tu sitio web y genera su sitemap.xml respetando robots.txt, noindex, canónicas y nofollow."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la aplicación; los cambios se hacen en su repo.
 ---
 
 # Guía de uso de Sitemap Generator
@@ -35,7 +35,7 @@ Tools.
   [página de instalación](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install),
   que también explica cómo abrirla la primera vez si macOS la bloquea.
 
-El archivo de la app se llama `AMATSitemapGenerator.app`, sin espacios, para que las rutas del
+El archivo de la aplicación se llama `AMATSitemapGenerator.app`, sin espacios, para que las rutas del
 Terminal no necesiten comillas. Finder, el Dock, Launchpad, Spotlight y la barra de menús la
 muestran como **Sitemap Generator**.
 
@@ -50,7 +50,7 @@ muestran como **Sitemap Generator**.
 | **Barra de estado** | Peticiones activas y en cola, o «Listo · N URLs en el sitemap», y el tiempo transcurrido. |
 | **Barra de herramientas** | Copiar XML, Exportar informe CSV y Guardar sitemap.xml. |
 
-La app usa los colores del sistema: sigue el modo claro u oscuro y tu color de acento. Solo las
+La aplicación usa los colores del sistema: sigue el modo claro u oscuro y tu color de acento. Solo las
 métricas, las insignias de estado y los niveles del registro llevan colores propios (verde, naranja,
 rojo…) para distinguirlos de un vistazo.
 
@@ -62,7 +62,7 @@ rojo…) para distinguirlos de un vistazo.
 3. Las páginas aparecen en la tabla a medida que se descubren. Puedes detener el rastreo en cualquier
    momento con **Detener** o ⌘.; el sitemap se genera con lo rastreado hasta entonces.
 
-Qué hace la app en cada rastreo:
+Qué hace la aplicación en cada rastreo:
 - Lee `/robots.txt` (si está activado «Respetar robots.txt» o «Usar sitemaps existentes»).
 - Empieza por la URL inicial (profundidad 0) y, si está activado, por las URLs de los sitemaps que ya
   tenga el sitio (profundidad 1).
@@ -78,7 +78,7 @@ Cada URL termina en uno de estos estados:
 | Estado | Significado | ¿En el sitemap? |
 |---|---|---|
 | **OK 200** | Página HTML o PDF correcta. | Sí |
-| **Redirección 301/302…** | Redirige a otra URL; la app rastrea el destino. | No |
+| **Redirección 301/302…** | Redirige a otra URL; la aplicación rastrea el destino. | No |
 | **Excluida** | `noindex`, canónica distinta o contenido que no es HTML. La nota dice el motivo. | No |
 | **Bloqueada** | robots.txt la prohíbe; no se llega a solicitar. | No |
 | **Error 404/500…** | Error del cliente, del servidor o de red. | No |
@@ -203,7 +203,7 @@ Guardar y exportar están desactivados mientras se rastrea.
 
 ## 10. Privacidad y datos
 
-- La app funciona en **App Sandbox**: solo puede conectarse a Internet y escribir en los archivos que
+- La aplicación funciona en **App Sandbox**: solo puede conectarse a Internet y escribir en los archivos que
   tú eliges al guardar.
 - No guarda ajustes, historial ni resultados: al cerrarla, todo se descarta.
 - El rastreador solo visita el sitio que indicas (y sus subdominios, si lo activas).
@@ -219,5 +219,5 @@ Guardar y exportar están desactivados mientras se rastrea.
 | El rastreo va lento | Hay un `Crawl-delay` en robots.txt (lo indica el registro) o el servidor responde despacio. Sube las peticiones simultáneas si el servidor lo aguanta. |
 | «Se alcanzó el límite de N páginas» | Sube «Máx. páginas» y vuelve a rastrear. |
 | Errores de tiempo de espera | Sube «Tiempo de espera» o baja las peticiones simultáneas. |
-| macOS no deja abrir la app | Es una versión sin firma de Apple: ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**, o sigue la [página de instalación](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install). |
+| macOS no deja abrir la aplicación | Es una versión sin firma de Apple: ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**, o sigue la [página de instalación](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install). |
 | Los sitemaps `.gz` del sitio no se leen | Los sitemaps comprimidos no se admiten como semilla; las páginas se descubren igualmente siguiendo enlaces. |

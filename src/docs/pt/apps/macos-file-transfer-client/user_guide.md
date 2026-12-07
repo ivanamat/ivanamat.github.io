@@ -3,7 +3,7 @@ title: "Guia de uso do File Transfer"
 description: "Guia de uso do File Transfer: Cliente nativo de FTP, SFTP, WebDAV, WebDAVS e S3, com terminal SSH, celulares Android e integração com o Finder."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la aplicativo; los cambios se hacen en su repo.
 ---
 
 # Guia de uso do File Transfer
@@ -41,10 +41,10 @@ fossem um disco.
   - [Instalar uma versão publicada](./install)
   - [Instalar uma versão sem assinatura](./install#gatekeeper)
 
-O arquivo do app se chama `AMATFileTransfer.app`, sem espaços, para que os caminhos no Terminal não
+O arquivo do aplicativo se chama `AMATFileTransfer.app`, sem espaços, para que os caminhos no Terminal não
 precisem de aspas. O Finder, o Dock, o Launchpad, o Spotlight e a barra de menus o mostram como
 **File Transfer**. Você só verá o nome do arquivo no Terminal, em “Obter Informações” ou se tiver
-ativado “Mostrar todas as extensões de nomes de arquivo” nos ajustes do Finder. Não renomeie o app:
+ativado “Mostrar todas as extensões de nomes de arquivo” nos ajustes do Finder. Não renomeie o aplicativo:
 se fizer isso, o macOS mostrará o nome novo em vez de “File Transfer”.
 
 ### Idioma
@@ -52,17 +52,17 @@ se fizer isso, o macOS mostrará o nome novo em vez de “File Transfer”.
 O File Transfer está disponível em **alemão** (Deutsch), **chinês simplificado** (简体中文),
 **espanhol** (Español), **francês** (Français), **inglês** (English) e **português do Brasil**.
 
-- **Na primeira vez que você abre o app**, ele usa o idioma do macOS (o primeiro de Ajustes do
+- **Na primeira vez que você abre o aplicativo**, ele usa o idioma do macOS (o primeiro de Ajustes do
   Sistema → Geral → Idioma e Região), sem perguntar nada. Enquanto você não escolher outro nos ajustes
-  do app, o File Transfer segue o macOS: se você mudar o idioma do sistema, o app passa a usá-lo na
+  do aplicativo, o File Transfer segue o macOS: se você mudar o idioma do sistema, o aplicativo passa a usá-lo na
   próxima vez que for aberto.
-- **Se o macOS estiver em um idioma que o app não tem** (por exemplo, catalão, italiano ou chinês
+- **Se o macOS estiver em um idioma que o aplicativo não tem** (por exemplo, catalão, italiano ou chinês
   tradicional), aparece uma janela para escolher. Os idiomas aparecem em ordem alfabética, cada um
   escrito na própria língua, e o espanhol já vem selecionado, destacado e marcado com ✓. Escolha um e
-  clique em **Continuar**; se não for o espanhol, o app reinicia sozinho para aplicá-lo.
+  clique em **Continuar**; se não for o espanhol, o aplicativo reinicia sozinho para aplicá-lo.
 - Para mudar quando quiser: **Ajustes → Idioma** (veja a [§9](#_9-ajustes)). Um idioma
   escolhido ali fica salvo e deixa de seguir o do macOS.
-- O idioma vale para o app inteiro: menus, janelas, mensagens de erro, o manual do usuário e as
+- O idioma vale para o aplicativo inteiro: menus, janelas, mensagens de erro, o manual do usuário e as
   mensagens da integração com o Finder.
 
 ## 2. A janela principal
@@ -171,11 +171,11 @@ configurar nada:
 | Nova pasta | ⇧⌘N, o botão 📁+ ou o menu de contexto |
 | Renomear | ↩︎ sobre o item, ou menu de contexto → **Renomear…** |
 | Apagar | ⌘⌫ ou ⌦, o botão 🗑 ou o menu de contexto. Pede confirmação e não pode ser desfeito. |
-| Enviar | Arraste arquivos ou pastas do Finder, use o botão **Enviar…** ou o menu de contexto → **Enviar arquivos…**, ou ⌘C no Finder e ⌘V no app |
+| Enviar | Arraste arquivos ou pastas do Finder, use o botão **Enviar…** ou o menu de contexto → **Enviar arquivos…**, ou ⌘C no Finder e ⌘V no aplicativo |
 | Baixar | Arraste para o Finder ou para a Mesa, use o botão **Baixar…** ou o menu de contexto → **Baixar em…** |
 | Mover | Arraste dentro do explorador para outra pasta da mesma conexão |
 | Copiar e colar | ⌘C e ⌘V dentro de uma conexão ou **entre duas conexões abertas** |
-| Abrir um arquivo | Clique duas vezes. Uma cópia temporária é baixada e aberta com o app padrão. |
+| Abrir um arquivo | Clique duas vezes. Uma cópia temporária é baixada e aberta com o aplicativo padrão. |
 
 **Regras importantes:**
 - **Nada é substituído em silêncio.** Se no destino já existe um item com o mesmo nome, o novo é
@@ -183,7 +183,7 @@ configurar nada:
   que já existe dá erro.
 - **As alterações em um arquivo aberto com clique duplo não são enviadas sozinhas:** é uma cópia
   local. Para enviá-la, arraste-a de novo para o explorador.
-- **Não é possível colar no Finder o que foi copiado no app,** porque o Finder não aceita arquivos
+- **Não é possível colar no Finder o que foi copiado no aplicativo,** porque o Finder não aceita arquivos
   remotos pela área de transferência. Use arrastar e soltar ou **Baixar em…**.
 - **WebDAV** e **S3** copiam direto no servidor. Nos demais protocolos, uma cópia passa por uma pasta
   temporária do Mac.
@@ -198,7 +198,7 @@ configurar nada:
   nas Chaves.
 - **S3:**
   - **Pastas.** O S3 não tem pastas de verdade: são prefixos dos nomes (`fotos/2026/praia.jpg`). O
-    app as mostra como pastas normais. Ao criar uma pasta vazia, ele grava um objeto marcador
+    aplicativo as mostra como pastas normais. Ao criar uma pasta vazia, ele grava um objeto marcador
     (`fotos/2026/`) para que ela apareça mesmo vazia.
   - **Renomear ou mover uma pasta** copia cada objeto com o nome novo e depois apaga os originais.
     Com muitos objetos, pode demorar.
@@ -206,7 +206,7 @@ configurar nada:
   - **Arquivos grandes.** A partir de 64 MB são enviados em partes, com progresso contínuo. Se o
     envio falhar ou você cancelar, as partes enviadas são descartadas.
   - **Limites:**
-    - não é possível criar, renomear nem apagar buckets pelo app;
+    - não é possível criar, renomear nem apagar buckets pelo aplicativo;
     - não é possível enviar arquivos para a raiz dos buckets;
     - objetos com mais de 5 GB não podem ser renomeados, movidos nem copiados dentro do servidor
       (é possível baixá-los e enviá-los de novo).
@@ -217,13 +217,13 @@ configurar nada:
   - Os arquivos são transferidos **um de cada vez**: o protocolo do celular (MTP) não aceita vários
     ao mesmo tempo. Enquanto isso, você pode continuar navegando.
   - **Mover** para outra pasta: muitos celulares (Samsung, por exemplo) não sabem mover sozinhos,
-    então o app copia e depois apaga o original. Com pastas grandes, pode demorar.
+    então o aplicativo copia e depois apaga o original. Com pastas grandes, pode demorar.
   - Não é possível enviar arquivos de **4 GB ou mais**.
   - Não é possível criar arquivos nem pastas na raiz, fora de um armazenamento.
 
 ## 5. Transferências: paralelismo, progresso e listas
 
-Isto vale para o que você faz **dentro do app**. O que você faz pelo Finder é gerenciado pelo Finder.
+Isto vale para o que você faz **dentro do aplicativo**. O que você faz pelo Finder é gerenciado pelo Finder.
 
 ### Transferências em paralelo
 
@@ -248,7 +248,7 @@ em andamento e aguardando. O que já foi transferido fica no destino.
 
 ### Painel “Transferências”
 
-Abra-o com **⌥⌘L**, com o botão ⇅ da barra de ferramentas ou pela barra de estado. O app lembra se
+Abra-o com **⌥⌘L**, com o botão ⇅ da barra de ferramentas ou pela barra de estado. O aplicativo lembra se
 você o deixou aberto.
 
 - **Pendentes:** primeiro os arquivos em andamento, com o progresso, e depois os que aguardam a vez.
@@ -269,7 +269,7 @@ você o deixou aberto.
 - Ao abrir uma conexão **SSH**, aparece um terminal completo (xterm, 256 cores). Você pode executar
   **qualquer comando ou programa** que as permissões do seu usuário remoto permitam: `top`, `vim`,
   `sudo`, `tmux`, Control‑C…
-- O app não filtra nem bloqueia nada.
+- O aplicativo não filtra nem bloqueia nada.
 - A janela pode ser redimensionada: o servidor recebe o novo tamanho.
 - A tecla **Option** funciona como *Meta*.
 - Um programa remoto pode **copiar** texto para a sua área de transferência (OSC 52), mas **não
@@ -308,7 +308,7 @@ que mostra o progresso.
 1. Ative **Mostrar no Finder** no pé da barra lateral do app.
 2. **Só na primeira vez**, o macOS pede para autorizar a extensão. Vá em **Ajustes do Sistema →
    Geral → Itens de Início e Extensões**, procure **Provedores de Arquivos** e ative o **File
-   Transfer**. O app oferece abrir esse painel diretamente.
+   Transfer**. O aplicativo oferece abrir esse painel diretamente.
 3. Abra o Finder: em **Localizações** aparece **File Transfer**. Para ter uma conexão sempre à mão,
    arraste a pasta dela para **Favoritos**.
 4. **Na primeira vez que você abrir cada conexão no Finder**, o macOS pergunta se
@@ -317,7 +317,7 @@ que mostra o progresso.
    seu Mac). Assim, não pergunta de novo para essa conexão.
    - Pergunta de novo se você apagar a conexão e criá-la outra vez, ou se desativar e reativar a
      integração (ao desativá-la, esses segredos são apagados).
-   - Também pergunta depois de instalar uma versão nova do app que não esteja assinada com Developer
+   - Também pergunta depois de instalar uma versão nova do aplicativo que não esteja assinada com Developer
      ID.
    - Mudar a senha de uma conexão **não** faz perguntar de novo.
 
@@ -336,10 +336,10 @@ com a extensão são apagados.
 
 ### Requisito de assinatura
 
-A integração com o Finder só funciona se o app estiver **assinado com um certificado da Apple**
+A integração com o Finder só funciona se o aplicativo estiver **assinado com um certificado da Apple**
 (Apple Development ou Developer ID). Nas versões publicadas sem assinatura, o botão aparece
-desativado e a ajuda dele explica o motivo; o restante do app funciona normalmente. Para tê-la,
-compile o app com o seu próprio certificado (veja o README).
+desativado e a ajuda dele explica o motivo; o restante do aplicativo funciona normalmente. Para tê-la,
+compile o aplicativo com o seu próprio certificado (veja o README).
 
 ## 9. Ajustes
 
@@ -358,11 +358,11 @@ língua. O que está em uso tem uma ✓.
 
 Para mudar o idioma:
 1. Clique no menu **Idioma** e escolha o novo.
-2. O app pergunta **“Reiniciar o app agora?”**:
+2. O aplicativo pergunta **“Reiniciar o app agora?”**:
    - **Reiniciar agora:** o File Transfer fecha e abre de novo no novo idioma, com as suas conexões.
      As transferências em andamento são canceladas; espere que terminem se não quiser interrompê-las.
    - **Mais tarde:** você continua trabalhando no idioma atual. Abaixo do idioma aparece o aviso “O novo idioma
-     será aplicado quando o app reiniciar” com um botão **Reiniciar agora**. Se você fechar o app e abri-lo
+     será aplicado quando o aplicativo reiniciar” com um botão **Reiniciar agora**. Se você fechar o aplicativo e abri-lo
      de novo, ele já estará no novo idioma.
 3. Se você escolher de novo o idioma em uso antes de reiniciar, o aviso desaparece e não é preciso
    reiniciar.
@@ -411,7 +411,7 @@ Além disso:
 
 ### Outros ajustes salvos automaticamente
 
-Fora desta janela, o app lembra:
+Fora desta janela, o aplicativo lembra:
 - se o painel **Transferências** estava aberto (⌥⌘L);
 - se a **integração com o Finder** está ativa (botão no pé da barra lateral);
 - o tamanho e a posição das janelas.
@@ -423,7 +423,7 @@ Além dos menus padrão do macOS:
 - **Arquivo → Nova aba (⌘T):** abre outra aba na mesma janela, como no Finder ou no navegador,
   para manter várias conexões abertas. A barra de abas aparece sozinha; ⌘W fecha a aba e ⌃⇥ vai
   para a próxima. Arraste uma aba para fora para transformá-la em janela.
-- **Ajuda → Manual do usuário (⌘?):** abre este guia dentro do app, no idioma que você escolheu. O
+- **Ajuda → Manual do usuário (⌘?):** abre este guia dentro do aplicativo, no idioma que você escolheu. O
   índice leva a cada seção e os links externos abrem no navegador.
 - **Ajuda → Sobre o File Transfer:** a versão instalada e o logotipo AMAT. Fica no menu Ajuda,
   depois do manual, e não no menu do app.
@@ -463,12 +463,12 @@ O comando aplica o estado, escreve `finder-integration=on|off` e termina.
 - **Backups no S3 ou no MinIO:** crie uma conexão S3 com o bucket de backups, envie pastas inteiras
   arrastando-as e suba o limite do S3 nos Ajustes para 8–16 para ir mais rápido.
 - **Trabalhar pelo Finder com a sua nuvem WebDAV:** ative “Mostrar no Finder”, arraste a pasta da
-  conexão para Favoritos e use o Finder, a Visualização Rápida ou qualquer app com os arquivos
+  conexão para Favoritos e use o Finder, a Visualização Rápida ou qualquer aplicativo com os arquivos
   remotos.
 - **Administrar um servidor:** abra a conexão SSH “Roteador” e trabalhe com `sudo`, `vim` ou `htop`
-  como no Terminal. Se o servidor for reinstalado, o app avisará da mudança de chave.
+  como no Terminal. Se o servidor for reinstalado, o aplicativo avisará da mudança de chave.
 - **Baixar backups grandes por FTP:** suba o limite do FTP para 4. Se o servidor só aceitar 2
-  conexões, o app usa 2 e o restante aguarda, sem erros.
+  conexões, o aplicativo usa 2 e o restante aguarda, sem erros.
 
 ## 13. Onde seus dados ficam guardados
 
@@ -482,7 +482,7 @@ O comando aplica o estado, escreve `finder-integration=on|off` e termina.
 
 Para desinstalar por completo:
 1. Desative **Mostrar no Finder**.
-2. Apague o app e as pastas acima.
+2. Apague o aplicativo e as pastas acima.
 3. Se quiser, apague no Acesso às Chaves os itens “File Transfer” e, se houver, os da versão 0.1.0,
    “AMAT File Transfer”.
 
@@ -505,12 +505,12 @@ da autorização da primeira vez (veja a [§8](#_8-integracao-com-o-finder)).
 
 | Problema | Solução |
 |---|---|
-| “Não é possível abri-lo porque a Apple não pode verificar…” ao abrir o app | A versão não está assinada com um certificado Apple Developer. Veja [Instalar uma versão sem assinatura](./install#gatekeeper). |
-| O botão “Mostrar no Finder” está desativado | O app não está assinado com um certificado da Apple (ou está sendo executado com `swift run`). Passe o mouse por cima para ver o motivo. |
+| “Não é possível abri-lo porque a Apple não pode verificar…” ao abrir o aplicativo | A versão não está assinada com um certificado Apple Developer. Veja [Instalar uma versão sem assinatura](./install#gatekeeper). |
+| O botão “Mostrar no Finder” está desativado | O aplicativo não está assinado com um certificado da Apple (ou está sendo executado com `swift run`). Passe o mouse por cima para ver o motivo. |
 | O Finder pede permissão para usar as Chaves | É normal na primeira vez de cada conexão: clique em **Permitir Sempre**. Se você clicou em **Negar**, o Finder mostrará um erro ao abrir a pasta; abra-a de novo e escolha **Permitir Sempre**. |
 | Ativei o Finder, mas a localização não aparece | Autorize a extensão em Ajustes do Sistema → Geral → Itens de Início e Extensões → Provedores de Arquivos. |
-| O Finder fica em “Carregando…” ao abrir uma conexão | Verifique se a conexão tem a senha salva (edite-a no app) e se você aceitou o aviso das Chaves com **Permitir Sempre**. |
-| O app aparece como “AMATFileTransfer” e não como “File Transfer” | O `.app` foi renomeado, ou o Finder mostra todas as extensões. Devolva o nome `AMATFileTransfer.app`. |
+| O Finder fica em “Carregando…” ao abrir uma conexão | Verifique se a conexão tem a senha salva (edite-a no aplicativo) e se você aceitou o aviso das Chaves com **Permitir Sempre**. |
+| O aplicativo aparece como “AMATFileTransfer” e não como “File Transfer” | O `.app` foi renomeado, ou o Finder mostra todas as extensões. Devolva o nome `AMATFileTransfer.app`. |
 | “Já existe uma conexão chamada…” | Os nomes devem ser únicos, sem diferenciar maiúsculas nem acentos. |
 | SFTP/SSH: aviso de chave de servidor alterada | Se o servidor foi reinstalado, clique em **Confiar na nova chave…**. Se você não esperava por isso, não continue. |
 | A chave RSA não funciona | O servidor recusa `ssh-rsa` (SHA‑1). Gere uma chave ed25519: `ssh-keygen -t ed25519`. |
@@ -526,5 +526,5 @@ da autorização da primeira vez (veja a [§8](#_8-integracao-com-o-finder)).
 | Android: você tem o Samsung Smart Switch | As extensões dele ficam com o celular mesmo que você apague o app. Desative-as em Ajustes do Sistema → Geral → Itens de Início e Extensões → Extensões → Extensões de Driver (as da Samsung, da DevGuru). |
 | Android: “O celular não mostra os arquivos” | O celular está bloqueado ou em modo só de carga. Desbloqueie-o, escolha **Transferência de arquivos** e clique em Atualizar (⌘R). |
 | O Finder continua no idioma anterior | A extensão do Finder adota o idioma novo quando volta a iniciar: desative e ative “Mostrar no Finder” ou reinicie o Mac. |
-| FTP: as transferências em paralelo vão uma de cada vez | O servidor limita as conexões por IP. É normal: o app usa as que ele permite. |
+| FTP: as transferências em paralelo vão uma de cada vez | O servidor limita as conexões por IP. É normal: o aplicativo usa as que ele permite. |
 | As alterações em um arquivo aberto com clique duplo não chegam ao servidor | É uma cópia local. Envie-a de novo arrastando-a para o explorador. |

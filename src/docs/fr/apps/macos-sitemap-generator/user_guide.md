@@ -3,7 +3,7 @@ title: "Sitemap Generator user guide"
 description: "Guide d’utilisation de Sitemap Generator : Explore votre site web et génère son sitemap.xml en respectant robots.txt, noindex, les URL canoniques et nofollow."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la application; los cambios se hacen en su repo.
 ---
 
 # Sitemap Generator user guide
@@ -39,7 +39,7 @@ Tools.
   [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install),
   which also explains how to open it the first time if macOS blocks it.
 
-The app file is called `AMATSitemapGenerator.app`, with no spaces, so Terminal paths don't need
+The application file is called `AMATSitemapGenerator.app`, with no spaces, so Terminal paths don't need
 quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **Sitemap Generator**.
 
 ## 2. The main window
@@ -53,11 +53,11 @@ quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **Sit
 | **Status bar** | Active and queued requests, or «Done · N URLs in the sitemap», and the elapsed time. |
 | **Toolbar** | Copy XML, Export CSV report and Save sitemap.xml. |
 
-The app uses the system colours: it follows light or dark mode and your accent colour. Only the
+The application uses the system colours: it follows light or dark mode and your accent colour. Only the
 metrics, the status badges and the log levels use their own colours (green, orange, red…) so you can
 tell them apart at a glance.
 
-> The app's interface is in Spanish. This guide uses the Spanish labels where it helps you find them
+> The application's interface is in Spanish. This guide uses the Spanish labels where it helps you find them
 > (for example, **Rastrear** is Crawl and **Detener** is Stop).
 
 ## 3. Crawling a site
@@ -68,7 +68,7 @@ tell them apart at a glance.
 3. Pages appear in the table as they are discovered. You can stop the crawl at any time with
    **Detener** (Stop) or ⌘.; the sitemap is built from what has been crawled so far.
 
-What the app does on each crawl:
+What the application does on each crawl:
 - Reads `/robots.txt` (if «Respect robots.txt» or «Use existing sitemaps» is on).
 - Starts from the start URL (depth 0) and, if enabled, from the URLs in the site's existing sitemaps
   (depth 1).
@@ -84,7 +84,7 @@ Each URL ends up in one of these states:
 | State | Meaning | In the sitemap? |
 |---|---|---|
 | **OK 200** | A valid HTML page or PDF. | Yes |
-| **Redirect 301/302…** | Redirects to another URL; the app crawls the target. | No |
+| **Redirect 301/302…** | Redirects to another URL; the application crawls the target. | No |
 | **Excluded** | `noindex`, a different canonical or non‑HTML content. The note gives the reason. | No |
 | **Blocked** | Disallowed by robots.txt; it is never requested. | No |
 | **Error 404/500…** | Client, server or network error. | No |
@@ -208,7 +208,7 @@ Saving and exporting are disabled while a crawl is running.
 
 ## 10. Privacy and data
 
-- The app runs in the **App Sandbox**: it can only connect to the internet and write to the files you
+- The application runs in the **App Sandbox**: it can only connect to the internet and write to the files you
   choose when saving.
 - It doesn't keep settings, history or results: when you quit, everything is discarded.
 - The crawler only visits the site you enter (and its subdomains, if you enable them).
@@ -224,5 +224,5 @@ Saving and exporting are disabled while a crawl is running.
 | The crawl is slow | robots.txt sets a `Crawl-delay` (the log says so) or the server responds slowly. Raise concurrent requests if the server can handle it. |
 | «The limit of N pages was reached» | Raise «Max. pages» and crawl again. |
 | Timeout errors | Raise «Timeout» or lower concurrent requests. |
-| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install). |
+| macOS won't open the application | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install). |
 | The site's `.gz` sitemaps aren't read | Compressed sitemaps aren't supported as seeds; pages are still discovered by following links. |
