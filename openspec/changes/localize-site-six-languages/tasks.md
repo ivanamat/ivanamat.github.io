@@ -17,6 +17,6 @@
 ## 3. Verificación y publicación
 - [x] 3.1 `npm test`, `check:i18n`, `check:naming`, `check:seo`, `docs:build` y `openspec validate --all --strict`
 - [x] 3.2 Revisión visual en local de las páginas en los seis idiomas (captura)
-- [ ] 3.3 Push, etiqueta `publisher-v1.2.0`; File Transfer a `publisher-v1.2.0` y Distribute sobre `v0.2.0`
-- [ ] 3.4 Comprobación en la web: selector, redirección, `hreflang`, sitemap y guías con capturas en los seis idiomas
+- [x] 3.3 Push, etiqueta `publisher-v1.2.0`; File Transfer a `publisher-v1.2.0` y Distribute sobre `v0.2.0`
+- [x] 3.4 Comprobación en la web: selector, redirección, `hreflang`, sitemap y guías con capturas en los seis idiomas
 - [x] 3.5 `README.md` y `AGENTS.md` del hub: seis idiomas
