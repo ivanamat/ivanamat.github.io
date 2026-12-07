@@ -20,7 +20,8 @@ head:
           var first = String(prefs[0] || '').toLowerCase().slice(0, 2)
           lang = supported.indexOf(first) >= 0 ? first : 'en'
         }
-        location.replace(lang + '/')
+        // Conserva la consulta y el ancla (utm_*, gtm_debug de Tag Assistant…).
+        location.replace(lang + '/' + location.search + location.hash)
       })()
 ---
 

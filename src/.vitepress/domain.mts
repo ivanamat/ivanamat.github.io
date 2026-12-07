@@ -38,5 +38,5 @@ export const STORAGE = { consent: 'hub-consent', lang: 'hub-lang' } as const
 export function languageRedirectScript(): string {
   return `(function(){var s=${JSON.stringify(LANG_CODES)},l;try{l=localStorage.getItem('${STORAGE.lang}')}catch(e){}` +
     `if(s.indexOf(l)<0){var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],` +
-    `f=String(p[0]||'').toLowerCase().slice(0,2);l=s.indexOf(f)>=0?f:'${DEFAULT_LANG}'}location.replace(l+'/')})()`
+    `f=String(p[0]||'').toLowerCase().slice(0,2);l=s.indexOf(f)>=0?f:'${DEFAULT_LANG}'}location.replace(l+'/'+location.search+location.hash)})()`
 }
