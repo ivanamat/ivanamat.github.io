@@ -192,9 +192,12 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
        contents: read
      jobs:
        publish:
-         uses: ivanamat/macos/.github/workflows/publish-app.yml@publisher-v1
+         # Versión exacta del publicador, en `uses` y en `publisher-ref` (las dos iguales). El alias
+         # publisher-v1 sigue en la 1.0.0, sin seis idiomas ni capturas en las guías.
+         uses: ivanamat/macos/.github/workflows/publish-app.yml@publisher-v1.2.0
          with:
            tag: ${{ inputs.tag || github.event.release.tag_name }}
+           publisher-ref: publisher-v1.2.0
            app-name: Otra App
            hub-app-client-id: ${{ vars.HUB_APP_CLIENT_ID }}
          secrets:

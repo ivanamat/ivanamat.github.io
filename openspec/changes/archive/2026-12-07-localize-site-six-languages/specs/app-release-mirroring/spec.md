@@ -10,10 +10,10 @@ La guía de cada idioma DEBE (MUST) proceder de `docs/<idioma>/USER_GUIDE.md` de
 - **WHEN** se publica la versión
 - **THEN** `src/docs/{es,en,fr,de,pt,zh}/apps/<slug>/user_guide.md` del hub reflejan esas guías
 
-#### Scenario: Guía sin traducir
+#### Scenario: Guías en los dos idiomas
 - **GIVEN** la etiqueta solo contiene `docs/es/USER_GUIDE.md` y `docs/en/USER_GUIDE.md`
 - **WHEN** se publica la versión
-- **THEN** la guía francesa del hub es la inglesa con un aviso en francés de que aún no está traducida
+- **THEN** las guías es y en del hub reflejan esas guías, y la francesa (como la de los demás idiomas sin guía) es la inglesa con un aviso en francés de que aún no está traducida
 
 #### Scenario: Estructura antigua del repo de la app
 - **GIVEN** la etiqueta solo contiene `docs/USER_GUIDE.md` (sin carpetas por idioma)

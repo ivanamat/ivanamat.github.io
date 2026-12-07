@@ -57,7 +57,7 @@
 
 ## 10. GitHub App (requiere un clic del usuario)
 
-- [ ] 10.1 Crear la App «Iván Amat - macOS» (nombre elegido por el usuario) con el *manifest flow* (Contents: lectura y escritura, Metadata: lectura, sin webhook) e instalarla solo en `ivanamat/macos`. Verificar con `gh api /repos/ivanamat/macos/installation`.
+- [x] 10.1 Crear la App «Iván Amat - macOS» (nombre elegido por el usuario) con el *manifest flow* (Contents: lectura y escritura, Metadata: lectura, sin webhook) e instalarla solo en `ivanamat/macos`. Verificar con `gh api /repos/ivanamat/macos/installation`.
 - [x] 10.2 Guardar `HUB_APP_CLIENT_ID` (variable) y `HUB_APP_PRIVATE_KEY` (secreto) en `ivanamat/macos-file-transfer-client` y borrar la clave local. Verificar con `gh variable list` y `gh secret list`.
 
 ## Workflow follow-up
@@ -65,3 +65,8 @@
 - Cambio OpenSpec `publish-to-public-hub` en `ivanamat/macos-file-transfer-client`, que el usuario aprueba aparte: `docs/es` y `docs/en` (con la traducción de `handoff/`), `distribute.yml`, job `publish` en `release.yml`, spec `release-distribution`, `config.yaml`, `AGENTS.md`, README y CHANGELOG.
 - Prueba de extremo a extremo: `workflow_dispatch` de `distribute.yml` con `v0.1.0` y comprobación de la release del hub, del commit del bot, del despliegue y de la descarga (200 y SHA correcto).
 - Archivar `bootstrap-distribution-hub` después de la prueba de extremo a extremo y validar con `--strict`.
+
+> 10.1, verificado el 7 de diciembre de 2026: la App está instalada solo en `ivanamat/macos` y las
+> releases de File Transfer (0.1.1, 0.2.0) y Sitemap Generator (0.1.0) llegaron al hub con su token
+> (`App released` en verde). `GET /repos/ivanamat/macos/installation` exige autenticarse como la App,
+> no con el token de usuario de `gh`.

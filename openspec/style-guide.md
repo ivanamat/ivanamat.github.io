@@ -8,7 +8,7 @@ se reproducen los mismos tokens y componentes.
 Implementación de referencia:
 - `src/.vitepress/theme/custom.css` (tokens);
 - `src/.vitepress/theme/components/` (componentes);
-- `src/.vitepress/theme/strings.ts` y `src/.vitepress/locales.mts` (textos bilingües).
+- `src/.vitepress/theme/strings.ts` y `src/.vitepress/locales.mts` (textos en los seis idiomas).
 
 ## 1. Principios
 
