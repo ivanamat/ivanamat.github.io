@@ -138,6 +138,18 @@ jobs:
             lang="$(basename "$(dirname "$guide")")"
             [[ "$lang" =~ ^[a-z]{2}$ ]] && cp "$guide" "$WORK/out/USER_GUIDE.$lang.md"
           done
+          # Capturas de las guías (docs/images/<idioma>/<nombre>.png), solo de los idiomas del hub y con
+          # nombres seguros: se adjuntan como guide-image.<idioma>.<nombre>.png (H-26).
+          for image in "$docs"/images/*/*.png; do
+            [[ -f "$image" && ! -L "$image" ]] || continue
+            lang="$(basename "$(dirname "$image")")"
+            name="$(basename "$image")"
+            [[ "$lang" =~ ^[a-z]{2}$ && "$name" =~ ^[a-z0-9][a-z0-9-]*\.png$ ]] || continue
+            [[ -e "$WORK/out/USER_GUIDE.$lang.md" ]] || continue
+            [[ "$(head -c 8 "$image" | od -An -tx1 | tr -d ' \n')" == "89504e470d0a1a0a" ]] \
+              || { echo "::warning::$image no es un PNG: no se publica"; continue; }
+            cp "$image" "$WORK/out/guide-image.$lang.$name"
+          done
           # Estructura anterior (solo docs/USER_GUIDE.md, en español).
           if [[ ! -e "$WORK/out/USER_GUIDE.es.md" && -f "$docs/USER_GUIDE.md" ]]; then
             cp "$docs/USER_GUIDE.md" "$WORK/out/USER_GUIDE.es.md"

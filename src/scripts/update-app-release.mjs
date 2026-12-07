@@ -8,12 +8,12 @@
 //   node scripts/update-app-release.mjs --sums <SHA256SUMS.txt> [--guides <carpeta con USER_GUIDE.<idioma>.md>]
 //
 // Escribe changed=true|false y kind=stable|prerelease|ignored en $GITHUB_OUTPUT si existe.
-import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compareSemver, isSemver, isPrereleaseVersion } from './lib/semver.mjs'
 import { renderBlock, replaceBlock } from './lib/release-block.mjs'
-import { guideDescription, importGuide, mainWindowShot } from './import-guide.mjs'
+import { GUIDE_IMAGE_NAME, guideDescription, guideImages, importGuide, mainWindowShot } from './import-guide.mjs'
 import { isMain } from './lib/is-main.mjs'
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -75,6 +75,26 @@ function writeIfChanged(file, content, changed) {
   changed.push(file)
 }
 
+/**
+ * Copia las capturas de la guía de un idioma (`guide-image.<idioma>.<nombre>.png`, adjuntas a la
+ * release del hub) a assets/apps/<slug>/guide/<idioma>/ (H-26).
+ */
+function copyGuideImages(root, slug, lang, guidesDir, changed) {
+  const prefix = `guide-image.${lang}.`
+  for (const file of readdirSync(guidesDir)) {
+    if (!file.startsWith(prefix)) continue
+    const name = file.slice(prefix.length)
+    if (!GUIDE_IMAGE_NAME.test(name)) continue
+    const dir = join(root, 'assets', 'apps', slug, 'guide', lang)
+    const out = join(dir, name)
+    const data = readFileSync(join(guidesDir, file))
+    if (existsSync(out) && readFileSync(out).equals(data)) continue
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(out, data)
+    changed.push(out)
+  }
+}
+
 /** Aplica el aviso ya validado. Devuelve { kind, changed: [archivos], warnings }. */
 export function applyRelease(root, payload, { guidesDir } = {}) {
   const appFile = join(root, 'apps', payload.app, 'app.json')
@@ -93,8 +113,12 @@ export function applyRelease(root, payload, { guidesDir } = {}) {
     if (kind === 'stable' && guidesDir) {
       const guide = join(guidesDir, `USER_GUIDE.${lang}.md`)
       if (existsSync(guide)) {
+        copyGuideImages(root, payload.app, lang, guidesDir, changed)
         const out = join(root, 'docs', lang, 'apps', payload.app, 'user_guide.md')
-        writeIfChanged(out, importGuide(readFileSync(guide, 'utf8'), { slug: payload.app, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang) }), changed)
+        writeIfChanged(out, importGuide(readFileSync(guide, 'utf8'), {
+          slug: payload.app, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang),
+          images: guideImages(root, payload.app, lang),
+        }), changed)
       } else {
         warnings.push(`la versión ${payload.release.version} no trae la guía en «${lang}»; se conserva la actual`)
       }

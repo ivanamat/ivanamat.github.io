@@ -135,3 +135,21 @@ test('CLI: datos por entorno, salida para GitHub Actions y error claro', () => {
   assert.equal(bad.status, 1)
   assert.match(bad.stderr, /::error::aviso rechazado: «app» no es un slug válido/)
 })
+
+test('las capturas de la guía se copian a assets y la guía las enlaza (H-26)', () => {
+  const root = hub()
+  const guides = mkdtempSync(join(tmpdir(), 'guides-'))
+  writeFileSync(join(guides, 'USER_GUIDE.es.md'), '# Guía\n\n## 9. Ajustes\n\n![](../images/es/settings.png)\n')
+  writeFileSync(join(guides, 'USER_GUIDE.en.md'), '# Guide\n\n## 9. Settings\n\n![](../images/en/settings.png)\n')
+  writeFileSync(join(guides, 'guide-image.es.settings.png'), 'png-es')
+  writeFileSync(join(guides, 'guide-image.en.settings.png'), 'png-en')
+  writeFileSync(join(guides, 'guide-image.es.Mal Nombre.png'), 'x')
+  applyRelease(root, validatePayload(payload(), root), { guidesDir: guides })
+  for (const l of ['es', 'en']) {
+    assert.equal(readFileSync(join(root, 'assets/apps', slug, 'guide', l, 'settings.png'), 'utf8'), `png-${l}`)
+    const page = readFileSync(join(root, 'docs', l, 'apps', slug, 'user_guide.md'), 'utf8')
+    assert.ok(page.includes(`src="/assets/apps/${slug}/guide/${l}/settings.png"`))
+  }
+  const again = applyRelease(root, validatePayload(payload({ version: '1.2.1' }), root), { guidesDir: guides })
+  assert.ok(!again.changed.some((f) => f.endsWith('.png')))
+})

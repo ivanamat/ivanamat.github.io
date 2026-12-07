@@ -84,7 +84,7 @@ jobs:
             || { echo "::error::aviso rechazado: la release $TAG no contiene $ASSET"; exit 1; }
           mkdir -p "$RUNNER_TEMP/release"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release" \
-            --pattern SHA256SUMS.txt --pattern 'USER_GUIDE.*.md'
+            --pattern SHA256SUMS.txt --pattern 'USER_GUIDE.*.md' --pattern 'guide-image.*.png'
 
       - name: Aplicar la versión
         id: apply
@@ -98,7 +98,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/apps src/docs
+          git add src/apps src/docs src/assets/apps
           git commit -m "chore(release): $APP $VERSION"
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

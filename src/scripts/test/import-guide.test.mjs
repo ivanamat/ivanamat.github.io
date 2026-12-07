@@ -117,3 +117,12 @@ test('los diagramas ASCII de ventanas se sustituyen por la captura; el resto del
   assert.ok(out.includes('xattr -cr /Applications/X.app'))
   assert.ok(importGuide(md, { slug: 'x' }).includes('┌'))
 })
+
+test('capturas de la guía: se muestran desde la copia del hub y el resto se quita (H-26)', () => {
+  const md = '# Guía\n\n## 9. Ajustes\n\n![](../images/es/settings.png)\n\n![Otra](../images/es/missing.png)\n\n![](../images/en/settings.png)\n'
+  const images = (url) => (url === '../images/es/settings.png' ? `/assets/apps/${slug}/guide/es/settings.png` : null)
+  const out = importGuide(md, { slug, images })
+  assert.match(out, new RegExp(`<img class="screenshot" src="/assets/apps/${slug}/guide/es/settings\\.png" alt="" />`))
+  assert.ok(out.includes('*Otra*'))
+  assert.ok(!out.includes('../images/'))
+})

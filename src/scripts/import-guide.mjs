@@ -10,8 +10,9 @@
 //   «documento vivo».
 // - Enlaces a la instalación del README → página de instalación del hub (#gatekeeper si es la de
 //   versiones sin firmar). Elementos de lista que solo enlazan a «compilar» → se eliminan (el código
-//   es privado). Cualquier otro enlace relativo, o al repo privado, → su texto. Imágenes relativas → se
-//   quitan (las imágenes de las guías van en assets/apps/<slug>/ del hub).
+//   es privado). Cualquier otro enlace relativo, o al repo privado, → su texto. Imágenes relativas: las
+//   de la guía (`../images/<idioma>/<nombre>.png`) que el publicador ha copiado a
+//   assets/apps/<slug>/guide/<idioma>/ → esa copia del hub (H-26); el resto → se quitan.
 // - Anclas internas (#…) del formato de GitHub → ids de VitePress.
 // - Los bloques de código no se tocan.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -78,15 +79,20 @@ const isGuidePath = (url, slug) => {
  * Transforma los enlaces de un fragmento de texto.
  * @param installHref destino de la instalación (relativo en la guía, absoluto en las notas)
  */
-function rewriteLinks(text, { slug, installHref, guideHref, anchors }) {
+function rewriteLinks(text, { slug, installHref, guideHref, anchors, images = () => null }) {
   // 1. Elementos de lista que solo contienen un enlace a «compilar» del README → fuera.
   text = text.replace(/^[ \t]*[-*+][ \t]+\[[^\]]*\]\(([^)\s]+)\)[ \t]*\n/gm, (line, url) => {
     const t = readmeTarget(url, slug)
     return t !== null && /compil|build/.test(t) ? '' : line
   })
   // 2. Imágenes relativas o del repo privado → fuera (con su texto alternativo, si lo hay).
-  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (all, alt, url) =>
-    isRelative(url) || isPrivateRepoUrl(url, slug) ? (alt ? `*${alt}*` : '') : all)
+  //    Las capturas de la guía que tiene el hub se muestran desde su copia (H-26).
+  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (all, alt, url) => {
+    if (!isRelative(url) && !isPrivateRepoUrl(url, slug)) return all
+    const src = isRelative(url) ? images(url) : null
+    if (src) return `<img class="screenshot" src="${src}" alt="${alt.replace(/"/g, '&quot;')}" />`
+    return alt ? `*${alt}*` : ''
+  })
   // 3. Enlaces.
   return text.replace(/(?<!!)\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (all, label, url) => {
     if (url.startsWith('#')) {
@@ -148,6 +154,22 @@ export function mainWindowShot(root, app, lang) {
   return null
 }
 
+/** Nombre de archivo admitido para una captura de la guía: minúsculas, cifras y guiones, `.png`. */
+export const GUIDE_IMAGE_NAME = /^[a-z0-9][a-z0-9-]*\.png$/
+
+/**
+ * Resuelve las capturas de una guía (`../images/<idioma>/<nombre>.png`) a su copia en el hub
+ * (`/assets/apps/<slug>/guide/<idioma>/<nombre>.png`), si existe. null si no está.
+ */
+export function guideImages(root, slug, lang) {
+  return (url) => {
+    const m = url.match(/^(?:\.\.?\/)*images\/([A-Za-z-]+)\/([^/]+)$/)
+    if (!m || m[1] !== lang || !GUIDE_IMAGE_NAME.test(m[2])) return null
+    const rel = `apps/${slug}/guide/${lang}/${m[2]}`
+    return existsSync(resolve(root, 'assets', rel)) ? `/assets/${rel}` : null
+  }
+}
+
 /** Sustituye los diagramas ASCII de ventanas (bloques de código con ┌ … └) por la captura real. */
 export function replaceWindowDiagrams(md, shot) {
   if (!shot) return md
@@ -155,7 +177,7 @@ export function replaceWindowDiagrams(md, shot) {
   return md.replace(/^```[a-z]*\n([\s\S]*?)^```[ \t]*$/gm, (block, code) => (/[┌╭]/.test(code) && /[└╰]/.test(code) ? img : block))
 }
 
-export function importGuide(md, { slug, description, shot = null }) {
+export function importGuide(md, { slug, description, shot = null, images = () => null }) {
   md = md.replace(/\r\n/g, '\n').replace(/^﻿/, '')
   const h1 = md.match(/^#[ \t]+(.+)$/m)
   const title = h1 ? plainHeading(h1[1]) : slug
@@ -164,7 +186,7 @@ export function importGuide(md, { slug, description, shot = null }) {
   const head = firstH2 < 0 ? md : md.slice(0, firstH2)
   md = head.replace(LIVING_DOC, '') + (firstH2 < 0 ? '' : md.slice(firstH2))
   md = replaceWindowDiagrams(md, shot)
-  const body = transform(md, { slug, installHref: './install', guideHref: './user_guide' }).replace(/\n{3,}/g, '\n\n').trim()
+  const body = transform(md, { slug, installHref: './install', guideHref: './user_guide', images }).replace(/\n{3,}/g, '\n\n').trim()
   const fm = ['---', `title: ${JSON.stringify(title)}`, ...(description ? [`description: ${JSON.stringify(description)}`] : []),
     'outline: [2, 3]', 'editLink: false',
     `# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.`, '---', '']
@@ -187,7 +209,7 @@ if (isMain(import.meta.url)) {
     const [lang, input, output] = rest
     const root = resolve(fileURLToPath(import.meta.url), '../..')
     const app = JSON.parse(readFileSync(resolve(root, 'apps', slug, 'app.json'), 'utf8'))
-    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang) }))
+    writeFileSync(output, importGuide(readFileSync(input, 'utf8'), { slug, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang), images: guideImages(root, slug, lang) }))
   } else if (mode === 'notes' && (rest.length === 2 || rest.length === 3)) {
     const [input, output, lang = 'es'] = rest
     writeFileSync(output, sanitizeNotes(readFileSync(input, 'utf8'), { slug, lang }))
