@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Iván Amat · Software für macOS"
+title: "Iván Amat · GitHub"
 titleTemplate: false
 description: "Iván Amat entwickelt native macOS-Anwendungen und teilt sie: offizielle Downloads, Schritt-für-Schritt-Installation und Benutzerhandbücher in sechs Sprachen."
 hero:

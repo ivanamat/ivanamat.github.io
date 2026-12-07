@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Iván Amat · macOS 软件"
+title: "Iván Amat · GitHub"
 titleTemplate: false
 description: "Iván Amat 开发原生 macOS 应用并免费分享：提供官方下载、分步安装说明和完整的使用指南，支持六种语言，并随每个新版本持续更新。"
 hero:

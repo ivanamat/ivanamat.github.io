@@ -1,7 +1,7 @@
 ---
-title: Iván Amat · Software for macOS · Software para macOS
+title: Iván Amat · GitHub
 titleTemplate: false
-description: Iván Amat builds native macOS apps and shares them · Iván Amat desarrolla apps nativas para macOS. Downloads, installation and user guides in six languages.
+description: Iván Amat builds native macOS apps and shares them · Iván Amat desarrolla aplicaciones nativas para macOS. Downloads, installation and user guides in six languages.
 layout: page
 sidebar: false
 aside: false
