@@ -14,7 +14,7 @@ description: Kurze Beschreibung von __NAME__.
 </div>
 </div>
 
-Übersicht der App: was sie macht und für wen sie gedacht ist.
+Übersicht der Anwendung: was sie macht und für wen sie gedacht ist.
 
 [Laden und installieren](./install) · [Benutzerhandbuch](./user_guide)
 

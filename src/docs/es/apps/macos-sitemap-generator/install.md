@@ -13,8 +13,8 @@ description: Requisitos, descarga de la última versión e instalación de Sitem
 - Un Mac con **Apple Silicon** o **Intel**.
 - Unos 20 MB de espacio libre.
 
-::: info Idioma de la app
-La app está disponible en **español**.
+::: info Idioma de la aplicación
+La aplicación está disponible en **español**.
 :::
 
 ## Última versión
@@ -32,12 +32,12 @@ La app está disponible en **español**.
 ## Instalación
 
 1. Descarga el archivo `.dmg` de la última versión.
-2. Ábrelo y arrastra la app a la carpeta **Aplicaciones**.
+2. Ábrelo y arrastra la aplicación a la carpeta **Aplicaciones**.
 3. Expulsa el disco del `.dmg` y ábrela desde **Aplicaciones** o **Launchpad**. Si macOS la bloquea,
    sigue la sección siguiente.
 
-::: info Nombre de la app y nombre del archivo
-La app se llama **Sitemap Generator**, y así la verás en Finder, el Dock, Launchpad, Spotlight y la
+::: info Nombre de la aplicación y nombre del archivo
+La aplicación se llama **Sitemap Generator**, y así la verás en Finder, el Dock, Launchpad, Spotlight y la
 barra de menús. El archivo se llama `AMATSitemapGenerator.app`, sin espacios, para que las rutas del
 Terminal no necesiten comillas; solo lo verás en el Terminal, en «Obtener información» o si Finder
 muestra todas las extensiones. No lo renombres.
@@ -45,9 +45,9 @@ muestra todas las extensiones. No lo renombres.
 
 ## Si macOS bloquea la primera apertura {#gatekeeper}
 
-Mientras la app no tenga un certificado **Apple Developer ID**, las versiones se publican **firmadas
+Mientras la aplicación no tenga un certificado **Apple Developer ID**, las versiones se publican **firmadas
 ad hoc** y **sin notarizar**. macOS (Gatekeeper) solo abre directamente las aplicaciones descargadas de
-Internet que Apple ha verificado. El aviso no significa que la app sea dañina, sino que **Apple no la
+Internet que Apple ha verificado. El aviso no significa que la aplicación sea dañina, sino que **Apple no la
 ha verificado**.
 
 La primera vez verás un aviso como *«No se puede abrir "Sitemap Generator" porque Apple no puede
@@ -56,7 +56,7 @@ vez.
 
 ### Opción A: desde Ajustes del Sistema (recomendada)
 
-1. Intenta abrir la app y pulsa **OK** (o **Hecho**) en el aviso.
+1. Intenta abrir la aplicación y pulsa **OK** (o **Hecho**) en el aviso.
 2. Abre **Ajustes del Sistema → Privacidad y seguridad**.
 3. Baja hasta la sección **Seguridad**. Verás *«Se ha bloqueado "Sitemap Generator"…»*. Pulsa
    **Abrir igualmente**.
@@ -69,13 +69,13 @@ Sistema o la opción B.
 
 ### Opción B: desde el Terminal
 
-Quita el atributo de cuarentena que macOS añade a lo descargado y abre la app con normalidad:
+Quita el atributo de cuarentena que macOS añade a lo descargado y abre la aplicación con normalidad:
 
 ```sh
 xattr -cr /Applications/AMATSitemapGenerator.app
 ```
 
-`xattr -cr` solo borra los atributos extendidos de esa app (entre ellos `com.apple.quarantine`). No
+`xattr -cr` solo borra los atributos extendidos de esa aplicación (entre ellos `com.apple.quarantine`). No
 desactiva Gatekeeper para nada más. Hazlo solo con aplicaciones de origen conocido.
 
 ## Comprobar la descarga
@@ -93,13 +93,13 @@ shasum -a 256 ~/Downloads/nombre-del-archivo.dmg
 
 ## Actualizar
 
-Descarga la nueva versión y reemplaza la app en **Aplicaciones**. La app no guarda datos entre
+Descarga la nueva versión y reemplaza la aplicación en **Aplicaciones**. La aplicación no guarda datos entre
 sesiones, así que no hay nada que migrar.
 
 ## Desinstalar
 
-1. Cierra la app y borra `AMATSitemapGenerator.app` de **Aplicaciones**.
-2. Opcionalmente, borra su contenedor del sandbox. La app no guarda nada en él y ocupa muy poco:
+1. Cierra la aplicación y borra `AMATSitemapGenerator.app` de **Aplicaciones**.
+2. Opcionalmente, borra su contenedor del sandbox. La aplicación no guarda nada en él y ocupa muy poco:
    1. En Finder, pulsa **⇧⌘G**, escribe `~/Library/Containers/` y pulsa **Intro**.
    2. Arrastra la carpeta `es.ivanamat.AmatSitemapGenerator` a la **Papelera** y confirma con tu
       contraseña o Touch ID.

@@ -33,7 +33,7 @@ wären sie ein Laufwerk.
 - **Vollständiges SSH-Terminal.** Jeder Befehl und jedes interaktive Programm, das die Rechte des
   entfernten Benutzers erlauben, mit Passwort oder ed25519/RSA-Schlüssel.
 - **Serversicherheit.** Der Schlüssel jedes SFTP- oder SSH-Servers wird beim ersten Mal gespeichert,
-  und die App warnt dich, wenn er sich ändert.
+  und die Anwendung warnt dich, wenn er sich ändert.
 - **Parallele Übertragungen**, pro Protokoll einstellbar, mit Fortschritt, Geschwindigkeit, verstrichener
   und verbleibender Zeit und einem Bereich mit den ausstehenden und übertragenen Dateien.
 - **S3 und kompatible Dienste.** Amazon S3, MinIO und andere kompatible Dienste, mit ihren Buckets
@@ -43,8 +43,8 @@ wären sie ein Laufwerk.
 - **Finder-Integration.** Deine Verbindungen erscheinen im Finder unter „Orte“, mit einem Ordner pro
   Verbindung. Ein Schalter aktiviert und deaktiviert sie.
 
-::: info Sprache der App
-Seit Version 0.2.0 gibt es die App auf **Spanisch**, **Englisch**, **Französisch**, **Deutsch**,
+::: info Sprache der Anwendung
+Seit Version 0.2.0 gibt es die Anwendung auf **Spanisch**, **Englisch**, **Französisch**, **Deutsch**,
 **brasilianischem Portugiesisch** und **vereinfachtem Chinesisch**. Sie folgt der Sprache von macOS,
 und du kannst sie in den Einstellungen ändern.
 :::

@@ -77,7 +77,7 @@ Por decisión del usuario (8 de diciembre de 2026):
   la antigua página `/macos/<idioma>/apps/`.
 - En español, el plural «apps» pasa a «aplicaciones» en los textos del sitio; en francés,
   «applications»; en alemán, «Anwendungen»; en portugués, «aplicativos». El inglés y el chino no
-  cambian. No se toca el singular «app» ni las guías de uso, que vienen de los repos de las apps.
+  cambian. Después, también el singular «app» («aplicación», «application», «Anwendung», «aplicativo»), salvo nombres propios como App Sandbox. No se tocan las guías de uso, que vienen de los repos de las apps.
 
 ## Corte
 1. Todo se prepara en una rama y se comprueba en local, incluidas todas las redirecciones.

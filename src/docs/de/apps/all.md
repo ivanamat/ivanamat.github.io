@@ -5,7 +5,7 @@ description: Katalog der nativen macOS-Anwendungen von Iván Amat, mit der neues
 
 # Alle Anwendungen
 
-Alle verfügbaren macOS-Anwendungen. Öffne eine App, um ihre Übersicht, die Installation und ihr
+Alle verfügbaren macOS-Anwendungen. Öffne eine Anwendung, um ihre Übersicht, die Installation und ihr
 Benutzerhandbuch zu sehen.
 
 <AppCatalog />

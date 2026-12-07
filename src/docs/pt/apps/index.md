@@ -6,7 +6,7 @@ description: Aplicativos nativos para macOS de Iván Amat. Download oficial da v
 hero:
   name: Aplicativos para macOS
   text: Software nativo para o seu Mac
-  tagline: Baixe a versão mais recente de cada app, instale em poucos minutos e aprenda a aproveitá-lo ao máximo com o guia de uso.
+  tagline: Baixe a versão mais recente de cada aplicativo, instale em poucos minutos e aprenda a aproveitá-lo ao máximo com o guia de uso.
   image:
     src: /assets/brand/png/logo-512.png
     alt: AMAT
@@ -40,8 +40,8 @@ O código-fonte dos aplicativos é privado; aqui são publicados os instaladores
 documentação para o usuário.
 
 - Os instaladores ficam no [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases), com uma
-  tag por app e versão (por exemplo, `macos-file-transfer-client-v0.1.0`).
-- Cada app tem uma página de **instalação**, com os requisitos e o download da versão mais recente,
+  tag por aplicativo e versão (por exemplo, `macos-file-transfer-client-v0.1.0`).
+- Cada aplicativo tem uma página de **instalação**, com os requisitos e o download da versão mais recente,
   e um **guia de uso**.
 - Encontrou um erro ou tem uma sugestão? Abra uma
   [issue](https://github.com/ivanamat/ivanamat.github.io/issues).

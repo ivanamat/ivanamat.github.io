@@ -33,7 +33,7 @@ um disco.
 - **Terminal SSH completo.** Qualquer comando ou programa interativo que as permissões do usuário
   remoto permitam, com senha ou chave ed25519/RSA.
 - **Segurança dos servidores.** A chave de cada servidor SFTP ou SSH é registrada na primeira vez, e
-  o app avisa se ela mudar.
+  o aplicativo avisa se ela mudar.
 - **Transferências em paralelo**, configuráveis por protocolo, com progresso, velocidade, tempo
   decorrido e tempo restante, e um painel com as listas de pendentes e transferidos.
 - **S3 e compatíveis.** Amazon S3, MinIO e outros serviços compatíveis, com seus buckets como pastas.
@@ -42,8 +42,8 @@ um disco.
 - **Integração com o Finder.** Suas conexões aparecem na seção “Locais” do Finder, com uma pasta por
   conexão. Ela é ativada e desativada com um botão.
 
-::: info Idioma do app
-Desde a versão 0.2.0, o app está em **espanhol**, **inglês**, **francês**, **alemão**, **português do
+::: info Idioma do aplicativo
+Desde a versão 0.2.0, o aplicativo está em **espanhol**, **inglês**, **francês**, **alemão**, **português do
 Brasil** e **chinês simplificado**. Ele usa o idioma do macOS, e você pode mudá-lo nos Ajustes.
 :::
 

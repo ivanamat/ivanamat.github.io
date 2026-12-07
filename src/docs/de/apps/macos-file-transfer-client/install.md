@@ -13,8 +13,8 @@ description: Voraussetzungen, Download der neuesten Version und Installation von
 - Ein Mac mit **Apple Silicon** oder **Intel**.
 - Etwa 50 MB freier Speicherplatz.
 
-::: info Sprache der App
-Seit Version 0.2.0 gibt es die App auf **Spanisch**, **Englisch**, **Französisch**, **Deutsch**,
+::: info Sprache der Anwendung
+Seit Version 0.2.0 gibt es die Anwendung auf **Spanisch**, **Englisch**, **Französisch**, **Deutsch**,
 **brasilianischem Portugiesisch** und **vereinfachtem Chinesisch**. Sie folgt der Sprache von macOS,
 und du kannst sie in den Einstellungen ändern.
 :::
@@ -34,12 +34,12 @@ und du kannst sie in den Einstellungen ändern.
 ## Installation
 
 1. Lade die `.dmg`-Datei der neuesten Version.
-2. Öffne sie und zieh die App in den Ordner **Programme**.
-3. Wirf das `.dmg`-Volume aus und öffne die App über **Programme** oder das **Launchpad**. Falls
+2. Öffne sie und zieh die Anwendung in den Ordner **Programme**.
+3. Wirf das `.dmg`-Volume aus und öffne die Anwendung über **Programme** oder das **Launchpad**. Falls
    macOS sie blockiert, folge dem nächsten Abschnitt.
 
-::: info Name der App und Dateiname
-Die App heißt **File Transfer**, und so siehst du sie im Finder, im Dock, im Launchpad, in Spotlight
+::: info Name der Anwendung und Dateiname
+Die Anwendung heißt **File Transfer**, und so siehst du sie im Finder, im Dock, im Launchpad, in Spotlight
 und in der Menüleiste. Die Datei heißt `AMATFileTransfer.app`, ohne Leerzeichen, damit Pfade im
 Terminal keine Anführungszeichen brauchen; du siehst sie nur im Terminal, unter „Informationen“ oder
 wenn der Finder alle Dateierweiterungen anzeigt. Benenne sie nicht um.
@@ -47,9 +47,9 @@ wenn der Finder alle Dateierweiterungen anzeigt. Benenne sie nicht um.
 
 ## Wenn macOS das erste Öffnen blockiert {#gatekeeper}
 
-Solange die App kein **Apple Developer ID**-Zertifikat hat, sind die Versionen **ad hoc signiert**
+Solange die Anwendung kein **Apple Developer ID**-Zertifikat hat, sind die Versionen **ad hoc signiert**
 und **nicht notarisiert**. macOS (Gatekeeper) öffnet aus dem Internet geladene Anwendungen nur dann direkt,
-wenn Apple sie geprüft hat. Die Warnung bedeutet nicht, dass die App schädlich ist, sondern dass
+wenn Apple sie geprüft hat. Die Warnung bedeutet nicht, dass die Anwendung schädlich ist, sondern dass
 **Apple sie nicht geprüft hat**.
 
 Beim ersten Mal siehst du eine Warnung wie *„„File Transfer“ kann nicht geöffnet werden, da Apple
@@ -58,7 +58,7 @@ einmal tun.
 
 ### Option A: über die Systemeinstellungen (empfohlen)
 
-1. Versuche, die App zu öffnen, und klicke in der Warnung auf **OK** (oder **Fertig**).
+1. Versuche, die Anwendung zu öffnen, und klicke in der Warnung auf **OK** (oder **Fertig**).
 2. Öffne **Systemeinstellungen → Datenschutz & Sicherheit**.
 3. Scrolle zum Abschnitt **Sicherheit**. Dort steht *„„File Transfer“ wurde blockiert …“*. Klicke
    auf **Dennoch öffnen**.
@@ -71,20 +71,20 @@ Systemeinstellungen oder Option B.
 
 ### Option B: über das Terminal
 
-Entferne das Quarantäne-Attribut, das macOS geladenen Dateien hinzufügt, und öffne die App dann wie
+Entferne das Quarantäne-Attribut, das macOS geladenen Dateien hinzufügt, und öffne die Anwendung dann wie
 gewohnt:
 
 ```sh
 xattr -cr /Applications/AMATFileTransfer.app
 ```
 
-`xattr -cr` entfernt nur die erweiterten Attribute dieser App (einschließlich
+`xattr -cr` entfernt nur die erweiterten Attribute dieser Anwendung (einschließlich
 `com.apple.quarantine`). Gatekeeper wird für nichts anderes deaktiviert. Mach das nur mit Anwendungen aus
 einer vertrauenswürdigen Quelle.
 
 ::: warning Finder-Integration
-Die Finder-Integration setzt voraus, dass die App mit einem Apple-Zertifikat signiert ist, daher ist
-sie in ad hoc signierten Versionen **nicht verfügbar**. Der Rest der App funktioniert normal.
+Die Finder-Integration setzt voraus, dass die Anwendung mit einem Apple-Zertifikat signiert ist, daher ist
+sie in ad hoc signierten Versionen **nicht verfügbar**. Der Rest der Anwendung funktioniert normal.
 :::
 
 ## Download prüfen
@@ -102,12 +102,12 @@ shasum -a 256 ~/Downloads/dateiname.dmg
 
 ## Aktualisieren
 
-Lade die neue Version und ersetze die App im Ordner **Programme**. Deine Verbindungen, Passwörter und
+Lade die neue Version und ersetze die Anwendung im Ordner **Programme**. Deine Verbindungen, Passwörter und
 Einstellungen bleiben erhalten.
 
 ## Deinstallieren
 
-1. Falls du sie nutzt, deaktiviere in der App **Im Finder anzeigen**.
+1. Falls du sie nutzt, deaktiviere in der Anwendung **Im Finder anzeigen**.
 2. Lösche `AMATFileTransfer.app` aus dem Ordner **Programme**.
 3. Um auch deine Daten zu löschen, entferne:
    - `~/Library/Application Support/AmatFileTransfer/`

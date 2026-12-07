@@ -1,6 +1,6 @@
 ---
 title: Sitemap Generator
-description: App nativo para macOS que rastreia seu site e gera o sitemap.xml, respeitando robots.txt, noindex, URLs canônicas e nofollow.
+description: Aplicativo nativo para macOS que rastreia seu site e gera o sitemap.xml, respeitando robots.txt, noindex, URLs canônicas e nofollow.
 ---
 
 <div class="app-header">
@@ -14,7 +14,7 @@ description: App nativo para macOS que rastreia seu site e gera o sitemap.xml, r
 </div>
 </div>
 
-App nativo para macOS que rastreia seu site a partir da página inicial, como faria um buscador, e
+Aplicativo nativo para macOS que rastreia seu site a partir da página inicial, como faria um buscador, e
 gera um **`sitemap.xml`** pronto para enviar ao seu servidor e ao Google Search Console ou ao Bing
 Webmaster Tools.
 
@@ -37,8 +37,8 @@ Webmaster Tools.
 - **Privado.** Funciona no App Sandbox: só se conecta ao site que você indicar e só grava os arquivos
   que você escolher ao salvar.
 
-::: info Idioma do app
-Por enquanto, o app está disponível apenas em **espanhol**.
+::: info Idioma do aplicativo
+Por enquanto, o aplicativo está disponível apenas em **espanhol**.
 :::
 
 ## Requisitos

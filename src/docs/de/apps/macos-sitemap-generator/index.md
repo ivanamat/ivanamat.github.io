@@ -37,11 +37,11 @@ oder den Bing Webmaster Tools einreichen kannst.
   sofort.
 - **Ausschlüsse** per Muster (`*`) oder regulärem Ausdruck.
 - **Export.** Sitemap speichern, XML kopieren oder einen Crawl-Bericht als CSV exportieren.
-- **Privat.** Die App läuft in der App Sandbox: Sie verbindet sich nur mit der angegebenen Website und
+- **Privat.** Die Anwendung läuft in der App Sandbox: Sie verbindet sich nur mit der angegebenen Website und
   schreibt nur die Dateien, die du beim Speichern wählst.
 
-::: info Sprache der App
-Die App gibt es derzeit nur auf **Spanisch**.
+::: info Sprache der Anwendung
+Die Anwendung gibt es derzeit nur auf **Spanisch**.
 :::
 
 ## Voraussetzungen

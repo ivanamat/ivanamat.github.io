@@ -1,6 +1,6 @@
 ---
 title: Sitemap Generator
-description: App native pour macOS qui explore votre site web et génère son sitemap.xml, en respectant robots.txt, noindex, les URL canoniques et nofollow.
+description: Application native pour macOS qui explore votre site web et génère son sitemap.xml, en respectant robots.txt, noindex, les URL canoniques et nofollow.
 ---
 
 <div class="app-header">
@@ -14,7 +14,7 @@ description: App native pour macOS qui explore votre site web et génère son si
 </div>
 </div>
 
-App native pour macOS qui explore votre site web depuis la page d’accueil, comme le ferait un moteur
+Application native pour macOS qui explore votre site web depuis la page d’accueil, comme le ferait un moteur
 de recherche, et génère un **`sitemap.xml`** prêt à être envoyé sur votre serveur et soumis à Google
 Search Console ou Bing Webmaster Tools.
 
@@ -38,8 +38,8 @@ Search Console ou Bing Webmaster Tools.
 - **Privée.** Elle fonctionne dans l’App Sandbox : elle ne se connecte qu’au site que vous indiquez et
   n’écrit que les fichiers que vous choisissez d’enregistrer.
 
-::: info Langue de l’app
-L’app est pour l’instant disponible uniquement en **espagnol**.
+::: info Langue de l’application
+L’application est pour l’instant disponible uniquement en **espagnol**.
 :::
 
 ## Configuration requise

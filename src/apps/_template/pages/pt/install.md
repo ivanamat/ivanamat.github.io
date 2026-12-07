@@ -25,5 +25,5 @@ description: Requisitos, download da versão mais recente e instalação do __NA
 ## Instalação
 
 1. Baixe o arquivo `.dmg` da versão mais recente.
-2. Abra-o e arraste o app para a pasta **Aplicativos**.
+2. Abra-o e arraste o aplicativo para a pasta **Aplicativos**.
 3. Abra-o em **Aplicativos** ou no **Launchpad**.

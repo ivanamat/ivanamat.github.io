@@ -25,5 +25,5 @@ description: Requisitos, descarga de la última versión e instalación de __NAM
 ## Instalación
 
 1. Descarga el archivo `.dmg` de la última versión.
-2. Ábrelo y arrastra la app a la carpeta **Aplicaciones**.
+2. Ábrelo y arrastra la aplicación a la carpeta **Aplicaciones**.
 3. Ábrela desde **Aplicaciones** o **Launchpad**.

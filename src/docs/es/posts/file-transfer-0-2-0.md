@@ -1,6 +1,6 @@
 ---
 title: "File Transfer 0.2.0: S3, móviles Android y seis idiomas"
-description: "La nueva versión de File Transfer para macOS añade conexiones S3, acceso a móviles Android por USB y la app completa en seis idiomas."
+description: "La nueva versión de File Transfer para macOS añade conexiones S3, acceso a móviles Android por USB y la aplicación completa en seis idiomas."
 date: "2026-12-07"
 image: /assets/posts/file-transfer-0-2-0/og.png
 ---
@@ -9,7 +9,7 @@ image: /assets/posts/file-transfer-0-2-0/og.png
 
 <PostMeta />
 
-**File Transfer** es mi cliente de transferencia de archivos para macOS. Reúne en una sola app nativa
+**File Transfer** es mi cliente de transferencia de archivos para macOS. Reúne en una sola aplicación nativa
 FTP, SFTP, WebDAV y WebDAVS, un terminal SSH y la integración con Finder. La versión 0.2.0 es la más
 grande hasta ahora: añade **conexiones S3**, abre **móviles Android por USB** y está disponible en
 **seis idiomas**.
@@ -46,12 +46,12 @@ Finder.
 
 ## En seis idiomas
 
-La app completa está en **español, inglés, francés, alemán, portugués de Brasil y chino
+La aplicación completa está en **español, inglés, francés, alemán, portugués de Brasil y chino
 simplificado**: menús, ventanas, errores, avisos y los mensajes de la integración con Finder.
 
 - Arranca en el idioma de macOS si es uno de los seis; si no, te pide elegirlo.
 - Puedes cambiarlo cuando quieras en Ajustes.
-- El manual de usuario está dentro de la app, en **Ayuda › Manual de usuario** (⌘?), en el idioma que
+- El manual de usuario está dentro de la aplicación, en **Ayuda › Manual de usuario** (⌘?), en el idioma que
   elijas. También está en la web.
 
 ## Y además

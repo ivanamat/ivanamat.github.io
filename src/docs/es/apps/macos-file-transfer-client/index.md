@@ -32,7 +32,7 @@ quieres, muéstralas en Finder como si fueran un disco.
 - **Terminal SSH completo.** Cualquier comando o programa interactivo que permitan los permisos del
   usuario remoto, con contraseña o clave ed25519/RSA.
 - **Seguridad de servidores.** La clave de cada servidor SFTP o SSH se registra la primera vez y la
-  app avisa si cambia.
+  aplicación avisa si cambia.
 - **Transferencias en paralelo** configurables por protocolo, con progreso, velocidad, tiempo
   transcurrido y tiempo restante, y un panel con las listas de pendientes y transferidos.
 - **S3 y compatibles.** Amazon S3, MinIO y otros servicios compatibles, con sus
@@ -42,8 +42,8 @@ quieres, muéstralas en Finder como si fueran un disco.
 - **Integración con Finder.** Tus conexiones aparecen en la sección «Ubicaciones» de Finder, con una
   carpeta por conexión. Se activa y desactiva con un interruptor.
 
-::: info Idioma de la app
-Desde la versión 0.2.0, la app está en **español**, **inglés**, **francés**, **alemán**, **portugués
+::: info Idioma de la aplicación
+Desde la versión 0.2.0, la aplicación está en **español**, **inglés**, **francés**, **alemán**, **portugués
 de Brasil** y **chino simplificado**. Usa el idioma de macOS y se puede cambiar en Ajustes.
 :::
 

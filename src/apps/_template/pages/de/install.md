@@ -25,5 +25,5 @@ description: Voraussetzungen, Download der neuesten Version und Installation von
 ## Installation
 
 1. Lade die `.dmg`-Datei der neuesten Version.
-2. Öffne sie und zieh die App in den Ordner **Programme**.
+2. Öffne sie und zieh die Anwendung in den Ordner **Programme**.
 3. Öffne sie über **Programme** oder das **Launchpad**.

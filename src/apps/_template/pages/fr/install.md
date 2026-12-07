@@ -25,5 +25,5 @@ description: Configuration requise, téléchargement de la dernière version et 
 ## Installation
 
 1. Téléchargez le fichier `.dmg` de la dernière version.
-2. Ouvrez-le et faites glisser l’app dans le dossier **Applications**.
+2. Ouvrez-le et faites glisser l’application dans le dossier **Applications**.
 3. Ouvrez-la depuis **Applications** ou le **Launchpad**.

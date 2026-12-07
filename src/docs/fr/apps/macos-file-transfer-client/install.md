@@ -13,8 +13,8 @@ description: Configuration requise, téléchargement de la dernière version et 
 - Un Mac avec **Apple Silicon** ou **Intel**.
 - Environ 50 Mo d’espace libre.
 
-::: info Langue de l’app
-Depuis la version 0.2.0, l’app est disponible en **espagnol**, **anglais**, **français**,
+::: info Langue de l’application
+Depuis la version 0.2.0, l’application est disponible en **espagnol**, **anglais**, **français**,
 **allemand**, **portugais du Brésil** et **chinois simplifié**. Elle suit la langue de macOS, et vous
 pouvez la changer dans les Réglages.
 :::
@@ -34,12 +34,12 @@ pouvez la changer dans les Réglages.
 ## Installation
 
 1. Téléchargez le fichier `.dmg` de la dernière version.
-2. Ouvrez-le et faites glisser l’app dans le dossier **Applications**.
-3. Éjectez le disque `.dmg` et ouvrez l’app depuis **Applications** ou le **Launchpad**. Si macOS la
+2. Ouvrez-le et faites glisser l’application dans le dossier **Applications**.
+3. Éjectez le disque `.dmg` et ouvrez l’application depuis **Applications** ou le **Launchpad**. Si macOS la
    bloque, suivez la section suivante.
 
-::: info Nom de l’app et nom du fichier
-L’app s’appelle **File Transfer**, et c’est ainsi que vous la verrez dans le Finder, le Dock, le
+::: info Nom de l’application et nom du fichier
+L’application s’appelle **File Transfer**, et c’est ainsi que vous la verrez dans le Finder, le Dock, le
 Launchpad, Spotlight et la barre des menus. Le fichier s’appelle `AMATFileTransfer.app`, sans espaces,
 pour que les chemins du Terminal n’aient pas besoin de guillemets ; vous ne le verrez que dans le
 Terminal, dans « Lire les informations » ou si le Finder affiche toutes les extensions. Ne le
@@ -48,9 +48,9 @@ renommez pas.
 
 ## Si macOS bloque la première ouverture {#gatekeeper}
 
-Tant que l’app n’a pas de certificat **Apple Developer ID**, les versions sont **signées ad hoc** et
+Tant que l’application n’a pas de certificat **Apple Developer ID**, les versions sont **signées ad hoc** et
 **non notarisées**. macOS (Gatekeeper) n’ouvre directement les applications téléchargées sur Internet que si
-Apple les a vérifiées. L’avertissement ne signifie pas que l’app est dangereuse, mais qu’**Apple ne
+Apple les a vérifiées. L’avertissement ne signifie pas que l’application est dangereuse, mais qu’**Apple ne
 l’a pas vérifiée**.
 
 La première fois, vous verrez un avertissement du type *« Impossible d’ouvrir “File Transfer”, car
@@ -59,7 +59,7 @@ deux façons. Il suffit de le faire une fois.
 
 ### Option A : depuis les Réglages Système (recommandé)
 
-1. Essayez d’ouvrir l’app et cliquez sur **OK** (ou **Terminé**) dans l’avertissement.
+1. Essayez d’ouvrir l’application et cliquez sur **OK** (ou **Terminé**) dans l’avertissement.
 2. Ouvrez **Réglages Système → Confidentialité et sécurité**.
 3. Faites défiler jusqu’à la section **Sécurité**. Vous verrez *« “File Transfer” a été bloqué… »*.
    Cliquez sur **Ouvrir quand même**.
@@ -72,19 +72,19 @@ utilisez les Réglages Système ou l’option B.
 
 ### Option B : depuis le Terminal
 
-Supprimez l’attribut de quarantaine que macOS ajoute aux fichiers téléchargés, puis ouvrez l’app
+Supprimez l’attribut de quarantaine que macOS ajoute aux fichiers téléchargés, puis ouvrez l’application
 normalement :
 
 ```sh
 xattr -cr /Applications/AMATFileTransfer.app
 ```
 
-`xattr -cr` ne supprime que les attributs étendus de cette app (dont `com.apple.quarantine`). Il ne
+`xattr -cr` ne supprime que les attributs étendus de cette application (dont `com.apple.quarantine`). Il ne
 désactive Gatekeeper pour rien d’autre. Ne le faites qu’avec des applications d’une source de confiance.
 
 ::: warning Intégration au Finder
-L’intégration au Finder exige que l’app soit signée avec un certificat Apple : elle n’est donc **pas
-disponible** dans les versions signées ad hoc. Le reste de l’app fonctionne normalement.
+L’intégration au Finder exige que l’application soit signée avec un certificat Apple : elle n’est donc **pas
+disponible** dans les versions signées ad hoc. Le reste de l’application fonctionne normalement.
 :::
 
 ## Vérifier le téléchargement
@@ -102,7 +102,7 @@ shasum -a 256 ~/Downloads/nom-du-fichier.dmg
 
 ## Mettre à jour
 
-Téléchargez la nouvelle version et remplacez l’app dans **Applications**. Vos connexions, mots de
+Téléchargez la nouvelle version et remplacez l’application dans **Applications**. Vos connexions, mots de
 passe et préférences sont conservés.
 
 ## Désinstaller

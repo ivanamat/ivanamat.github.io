@@ -5,4 +5,4 @@ description: Benutzerhandbuch von __NAME__ für macOS. Es wird mit der ersten ve
 
 # __NAME__-Benutzerhandbuch
 
-Das Handbuch wird mit der ersten Version der App veröffentlicht.
+Das Handbuch wird mit der ersten Version der Anwendung veröffentlicht.

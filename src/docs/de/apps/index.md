@@ -6,7 +6,7 @@ description: Native macOS-Anwendungen von Iván Amat. Offizieller Download der n
 hero:
   name: Anwendungen für macOS
   text: Native Software für deinen Mac
-  tagline: Lade die neueste Version jeder App, installiere sie in wenigen Minuten und hol mit dem Benutzerhandbuch das Beste aus ihr heraus.
+  tagline: Lade die neueste Version jeder Anwendung, installiere sie in wenigen Minuten und hol mit dem Benutzerhandbuch das Beste aus ihr heraus.
   image:
     src: /assets/brand/png/logo-512.png
     alt: AMAT
@@ -40,8 +40,8 @@ Diese Website ist die offizielle Download- und Dokumentationsseite der macOS-Anw
 Prüfsummen und die Dokumentation für die Nutzer veröffentlicht.
 
 - Die Installationsprogramme liegen auf [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases),
-  mit einem Tag pro App und Version (zum Beispiel `macos-file-transfer-client-v0.1.0`).
-- Jede App hat eine **Installationsseite** mit den Voraussetzungen und dem Download der neuesten
+  mit einem Tag pro Anwendung und Version (zum Beispiel `macos-file-transfer-client-v0.1.0`).
+- Jede Anwendung hat eine **Installationsseite** mit den Voraussetzungen und dem Download der neuesten
   Version sowie ein **Benutzerhandbuch**.
 - Einen Fehler gefunden oder einen Vorschlag? Eröffne ein
   [Issue](https://github.com/ivanamat/ivanamat.github.io/issues).

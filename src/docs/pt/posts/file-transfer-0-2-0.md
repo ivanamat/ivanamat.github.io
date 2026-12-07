@@ -1,6 +1,6 @@
 ---
 title: "File Transfer 0.2.0: S3, celulares Android e seis idiomas"
-description: "A nova versão do File Transfer para macOS traz conexões S3, acesso a celulares Android por USB e o app inteiro em seis idiomas."
+description: "A nova versão do File Transfer para macOS traz conexões S3, acesso a celulares Android por USB e o aplicativo inteiro em seis idiomas."
 date: "2026-12-07"
 image: /assets/posts/file-transfer-0-2-0/og.png
 ---
@@ -9,7 +9,7 @@ image: /assets/posts/file-transfer-0-2-0/og.png
 
 <PostMeta />
 
-O **File Transfer** é o meu cliente de transferência de arquivos para macOS. Ele reúne em um único app
+O **File Transfer** é o meu cliente de transferência de arquivos para macOS. Ele reúne em um único aplicativo
 nativo FTP, SFTP, WebDAV e WebDAVS, um terminal SSH e a integração com o Finder. A versão 0.2.0 é a
 maior até agora: traz **conexões S3**, abre **celulares Android por USB** e está disponível em **seis
 idiomas**.
@@ -44,12 +44,12 @@ conexão. Nesta versão, os celulares não são salvos como conexões nem aparec
 
 ## Em seis idiomas
 
-O app inteiro está disponível em **espanhol, inglês, francês, alemão, português do Brasil e chinês
+O aplicativo inteiro está disponível em **espanhol, inglês, francês, alemão, português do Brasil e chinês
 simplificado**: menus, janelas, erros, avisos e as mensagens da integração com o Finder.
 
 - Ele abre no idioma do macOS se for um dos seis; caso contrário, pede para você escolher.
 - Você pode mudar o idioma quando quiser nos Ajustes.
-- O manual do usuário está dentro do app, em **Ajuda › Manual do usuário** (⌘?), no idioma escolhido.
+- O manual do usuário está dentro do aplicativo, em **Ajuda › Manual do usuário** (⌘?), no idioma escolhido.
   Também está disponível na web.
 
 ## E mais
@@ -74,7 +74,7 @@ simplificado**: menus, janelas, erros, avisos e as mensagens da integração com
   mudar.
 - **Integração com o Finder:** suas conexões em **Localizações**, como se fossem um disco de rede.
 
-## Baixe o app
+## Baixe o aplicativo
 
 O File Transfer requer o macOS 15 Sequoia ou posterior, em um Mac com Apple Silicon ou Intel.
 

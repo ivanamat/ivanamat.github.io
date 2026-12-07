@@ -13,8 +13,8 @@ description: Requisitos, download da versão mais recente e instalação do File
 - Um Mac com **Apple Silicon** ou **Intel**.
 - Cerca de 50 MB de espaço livre.
 
-::: info Idioma do app
-Desde a versão 0.2.0, o app está em **espanhol**, **inglês**, **francês**, **alemão**, **português do
+::: info Idioma do aplicativo
+Desde a versão 0.2.0, o aplicativo está em **espanhol**, **inglês**, **francês**, **alemão**, **português do
 Brasil** e **chinês simplificado**. Ele usa o idioma do macOS, e você pode mudá-lo nos Ajustes.
 :::
 
@@ -33,12 +33,12 @@ Brasil** e **chinês simplificado**. Ele usa o idioma do macOS, e você pode mud
 ## Instalação
 
 1. Baixe o arquivo `.dmg` da versão mais recente.
-2. Abra-o e arraste o app para a pasta **Aplicativos**.
-3. Ejete o disco `.dmg` e abra o app em **Aplicativos** ou no **Launchpad**. Se o macOS bloquear,
+2. Abra-o e arraste o aplicativo para a pasta **Aplicativos**.
+3. Ejete o disco `.dmg` e abra o aplicativo em **Aplicativos** ou no **Launchpad**. Se o macOS bloquear,
    siga a próxima seção.
 
-::: info Nome do app e nome do arquivo
-O app se chama **File Transfer**, e é assim que você o verá no Finder, no Dock, no Launchpad, no
+::: info Nome do aplicativo e nome do arquivo
+O aplicativo se chama **File Transfer**, e é assim que você o verá no Finder, no Dock, no Launchpad, no
 Spotlight e na barra de menus. O arquivo se chama `AMATFileTransfer.app`, sem espaços, para que os
 caminhos no Terminal não precisem de aspas; você só o verá no Terminal, em “Obter Informações” ou se o
 Finder mostrar todas as extensões. Não o renomeie.
@@ -46,9 +46,9 @@ Finder mostrar todas as extensões. Não o renomeie.
 
 ## Se o macOS bloquear a primeira abertura {#gatekeeper}
 
-Enquanto o app não tiver um certificado **Apple Developer ID**, as versões são **assinadas ad hoc** e
+Enquanto o aplicativo não tiver um certificado **Apple Developer ID**, as versões são **assinadas ad hoc** e
 **não notarizadas**. O macOS (Gatekeeper) só abre diretamente os aplicativos baixados da internet que a
-Apple verificou. O aviso não significa que o app seja perigoso, e sim que **a Apple não o
+Apple verificou. O aviso não significa que o aplicativo seja perigoso, e sim que **a Apple não o
 verificou**.
 
 Na primeira vez você verá um aviso como *“Não é possível abrir “File Transfer” porque a Apple não
@@ -57,7 +57,7 @@ fazer isso uma vez.
 
 ### Opção A: pelos Ajustes do Sistema (recomendado)
 
-1. Tente abrir o app e clique em **OK** (ou **Concluído**) no aviso.
+1. Tente abrir o aplicativo e clique em **OK** (ou **Concluído**) no aviso.
 2. Abra **Ajustes do Sistema → Privacidade e Segurança**.
 3. Role até a seção **Segurança**. Você verá *““File Transfer” foi bloqueado…”*. Clique em **Abrir
    Mesmo Assim**.
@@ -70,18 +70,18 @@ Ajustes do Sistema ou a opção B.
 
 ### Opção B: pelo Terminal
 
-Remova o atributo de quarentena que o macOS adiciona aos arquivos baixados e abra o app normalmente:
+Remova o atributo de quarentena que o macOS adiciona aos arquivos baixados e abra o aplicativo normalmente:
 
 ```sh
 xattr -cr /Applications/AMATFileTransfer.app
 ```
 
-`xattr -cr` remove apenas os atributos estendidos desse app (incluindo `com.apple.quarantine`). Não
+`xattr -cr` remove apenas os atributos estendidos desse aplicativo (incluindo `com.apple.quarantine`). Não
 desativa o Gatekeeper para mais nada. Faça isso só com aplicativos de uma fonte confiável.
 
 ::: warning Integração com o Finder
-A integração com o Finder exige que o app seja assinado com um certificado da Apple, por isso **não
-está disponível** nas versões assinadas ad hoc. O resto do app funciona normalmente.
+A integração com o Finder exige que o aplicativo seja assinado com um certificado da Apple, por isso **não
+está disponível** nas versões assinadas ad hoc. O resto do aplicativo funciona normalmente.
 :::
 
 ## Verificar o download
@@ -99,7 +99,7 @@ shasum -a 256 ~/Downloads/nome-do-arquivo.dmg
 
 ## Atualizar
 
-Baixe a nova versão e substitua o app em **Aplicativos**. Suas conexões, senhas e preferências são
+Baixe a nova versão e substitua o aplicativo em **Aplicativos**. Suas conexões, senhas e preferências são
 mantidas.
 
 ## Desinstalar

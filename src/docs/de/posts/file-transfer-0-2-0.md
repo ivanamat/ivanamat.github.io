@@ -1,6 +1,6 @@
 ---
 title: "File Transfer 0.2.0: S3, Android-Smartphones und sechs Sprachen"
-description: "Die neue Version von File Transfer für macOS bringt S3-Verbindungen, Zugriff auf Android-Smartphones per USB und die ganze App in sechs Sprachen."
+description: "Die neue Version von File Transfer für macOS bringt S3-Verbindungen, Zugriff auf Android-Smartphones per USB und die ganze Anwendung in sechs Sprachen."
 date: "2026-12-07"
 image: /assets/posts/file-transfer-0-2-0/og.png
 ---
@@ -47,13 +47,13 @@ Smartphones nicht als Verbindungen gespeichert und erscheinen nicht im Finder.
 
 ## In sechs Sprachen
 
-Die ganze App ist auf **Spanisch, Englisch, Französisch, Deutsch, brasilianischem Portugiesisch und
+Die ganze Anwendung ist auf **Spanisch, Englisch, Französisch, Deutsch, brasilianischem Portugiesisch und
 vereinfachtem Chinesisch** verfügbar: Menüs, Fenster, Fehler, Hinweise und die Meldungen der
 Finder-Integration.
 
 - Sie startet in der Sprache von macOS, wenn es eine der sechs ist; andernfalls fragt sie nach.
 - Du kannst sie jederzeit in den Einstellungen ändern.
-- Das Benutzerhandbuch ist in die App integriert, unter **Hilfe › Benutzerhandbuch** (⌘?), in der
+- Das Benutzerhandbuch ist in die Anwendung integriert, unter **Hilfe › Benutzerhandbuch** (⌘?), in der
   gewählten Sprache. Es ist auch im Web verfügbar.
 
 ## Außerdem

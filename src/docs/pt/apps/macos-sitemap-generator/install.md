@@ -13,8 +13,8 @@ description: Requisitos, download da versão mais recente e instalação do Site
 - Um Mac com **Apple Silicon** ou **Intel**.
 - Cerca de 20 MB de espaço livre.
 
-::: info Idioma do app
-Por enquanto, o app está disponível apenas em **espanhol**.
+::: info Idioma do aplicativo
+Por enquanto, o aplicativo está disponível apenas em **espanhol**.
 :::
 
 ## Versão mais recente
@@ -32,12 +32,12 @@ Por enquanto, o app está disponível apenas em **espanhol**.
 ## Instalação
 
 1. Baixe o arquivo `.dmg` da versão mais recente.
-2. Abra-o e arraste o app para a pasta **Aplicativos**.
-3. Ejete o disco `.dmg` e abra o app em **Aplicativos** ou no **Launchpad**. Se o macOS bloquear,
+2. Abra-o e arraste o aplicativo para a pasta **Aplicativos**.
+3. Ejete o disco `.dmg` e abra o aplicativo em **Aplicativos** ou no **Launchpad**. Se o macOS bloquear,
    siga a próxima seção.
 
-::: info Nome do app e nome do arquivo
-O app se chama **Sitemap Generator**, e é assim que você o verá no Finder, no Dock, no Launchpad, no
+::: info Nome do aplicativo e nome do arquivo
+O aplicativo se chama **Sitemap Generator**, e é assim que você o verá no Finder, no Dock, no Launchpad, no
 Spotlight e na barra de menus. O arquivo se chama `AMATSitemapGenerator.app`, sem espaços, para que os
 caminhos no Terminal não precisem de aspas; você só o verá no Terminal, em “Obter Informações” ou se o
 Finder mostrar todas as extensões. Não o renomeie.
@@ -45,9 +45,9 @@ Finder mostrar todas as extensões. Não o renomeie.
 
 ## Se o macOS bloquear a primeira abertura {#gatekeeper}
 
-Enquanto o app não tiver um certificado **Apple Developer ID**, as versões são **assinadas ad hoc** e
+Enquanto o aplicativo não tiver um certificado **Apple Developer ID**, as versões são **assinadas ad hoc** e
 **não notarizadas**. O macOS (Gatekeeper) só abre diretamente os aplicativos baixados da internet que a
-Apple verificou. O aviso não significa que o app seja perigoso, e sim que **a Apple não o
+Apple verificou. O aviso não significa que o aplicativo seja perigoso, e sim que **a Apple não o
 verificou**.
 
 Na primeira vez você verá um aviso como *“Não é possível abrir “Sitemap Generator” porque a Apple não
@@ -56,7 +56,7 @@ fazer isso uma vez.
 
 ### Opção A: pelos Ajustes do Sistema (recomendado)
 
-1. Tente abrir o app e clique em **OK** (ou **Concluído**) no aviso.
+1. Tente abrir o aplicativo e clique em **OK** (ou **Concluído**) no aviso.
 2. Abra **Ajustes do Sistema → Privacidade e Segurança**.
 3. Role até a seção **Segurança**. Você verá *““Sitemap Generator” foi bloqueado…”*. Clique em **Abrir
    Mesmo Assim**.
@@ -69,13 +69,13 @@ Ajustes do Sistema ou a opção B.
 
 ### Opção B: pelo Terminal
 
-Remova o atributo de quarentena que o macOS adiciona aos arquivos baixados e abra o app normalmente:
+Remova o atributo de quarentena que o macOS adiciona aos arquivos baixados e abra o aplicativo normalmente:
 
 ```sh
 xattr -cr /Applications/AMATSitemapGenerator.app
 ```
 
-`xattr -cr` remove apenas os atributos estendidos desse app (incluindo `com.apple.quarantine`). Não
+`xattr -cr` remove apenas os atributos estendidos desse aplicativo (incluindo `com.apple.quarantine`). Não
 desativa o Gatekeeper para mais nada. Faça isso só com aplicativos de uma fonte confiável.
 
 ## Verificar o download
@@ -93,13 +93,13 @@ shasum -a 256 ~/Downloads/nome-do-arquivo.dmg
 
 ## Atualizar
 
-Baixe a nova versão e substitua o app em **Aplicativos**. O app não guarda dados entre as sessões,
+Baixe a nova versão e substitua o aplicativo em **Aplicativos**. O aplicativo não guarda dados entre as sessões,
 então não há nada para migrar.
 
 ## Desinstalar
 
-1. Encerre o app e apague `AMATSitemapGenerator.app` da pasta **Aplicativos**.
-2. Se quiser, apague o contêiner do sandbox. O app não guarda nada nele e ele ocupa muito pouco
+1. Encerre o aplicativo e apague `AMATSitemapGenerator.app` da pasta **Aplicativos**.
+2. Se quiser, apague o contêiner do sandbox. O aplicativo não guarda nada nele e ele ocupa muito pouco
    espaço:
    1. No Finder, pressione **⇧⌘G**, digite `~/Library/Containers/` e pressione **Return**.
    2. Arraste a pasta `es.ivanamat.AmatSitemapGenerator` para o **Lixo** e confirme com sua senha ou
