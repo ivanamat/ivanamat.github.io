@@ -27,3 +27,8 @@ test('nombre antiguo fuera de una nota histórica: archivo y línea', () => {
 test('nota histórica con la versión: se admite', () => {
   assert.deepEqual(checkNaming(fixture('Hasta la versión 0.1.0 se llamaba «AMAT Demo».\n')), [])
 })
+
+test('nota histórica partida en dos líneas del mismo párrafo: se admite', () => {
+  assert.deepEqual(checkNaming(fixture('Borra los elementos de la versión 0.1.0,\n«AMAT Demo».\n')), [])
+  assert.equal(checkNaming(fixture('Versión 0.1.0.\n\nAbre «AMAT Demo».\n')).length, 1)
+})

@@ -23,9 +23,17 @@ export function checkNaming(root) {
       if (!existsSync(dir)) continue
       for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
         const lines = readFileSync(join(dir, file), 'utf8').split('\n')
+        // Párrafo de cada línea (líneas seguidas sin una en blanco): la versión puede estar en otra línea
+        // del mismo párrafo cuando el texto está partido.
+        const paragraph = (i) => {
+          let a = i, b = i
+          while (a > 0 && lines[a - 1].trim()) a--
+          while (b < lines.length - 1 && lines[b + 1].trim()) b++
+          return lines.slice(a, b + 1).join(' ')
+        }
         lines.forEach((line, i) => {
           for (const { name, until } of legacy) {
-            if (line.includes(name) && !line.includes(until))
+            if (line.includes(name) && !paragraph(i).includes(until))
               errors.push(`docs/${lang}/apps/${d.name}/${file}:${i + 1}: usa el nombre antiguo «${name}»; la app se llama «${app.name}» (solo se admite en una nota histórica que cite la versión ${until})`)
           }
         })

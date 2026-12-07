@@ -18,7 +18,7 @@ the bilingual website (English and Spanish) and the automation that keeps everyt
 
 | App | Install | User guide |
 |---|---|---|
-| **File Transfer**: FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal | [Install](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/user_guide) |
+| **File Transfer**: FTP, SFTP, WebDAV, WebDAVS and S3 client with an SSH terminal and Android phones | [Install](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/user_guide) |
 | **Sitemap Generator**: crawls your website and builds its sitemap.xml | [Install](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/user_guide) |
 
 Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.1`) and ships the
@@ -32,12 +32,12 @@ flow) is written in Spanish below.
 Hub oficial de distribución y documentación de mis apps para macOS. El código de las apps es privado.
 Este repositorio solo contiene:
 - los instaladores, en [Releases](https://github.com/ivanamat/macos/releases);
-- el sitio web bilingüe (español e inglés);
+- el sitio web en seis idiomas (español, inglés, francés, alemán, portugués de Brasil y chino simplificado);
 - la automatización que lo mantiene al día.
 
 | App | Instalación | Guía de uso |
 |---|---|---|
-| **File Transfer**: cliente FTP, SFTP, WebDAV y WebDAVS con terminal SSH | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/user_guide) |
+| **File Transfer**: cliente FTP, SFTP, WebDAV, WebDAVS y S3 con terminal SSH y móviles Android | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/user_guide) |
 | **Sitemap Generator**: rastrea tu sitio web y genera su sitemap.xml | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/user_guide) |
 
 ### Estructura
@@ -47,7 +47,7 @@ openspec/                      Todo lo de OpenSpec: especificaciones, cambios y 
 src/                           Todo el código y el contenido del sitio (proyecto npm)
   apps/<slug>/app.json         Datos de cada app: versión publicada, requisitos, textos por idioma (fuente de verdad)
   apps/_template/              Plantilla para dar de alta una app (app.json y páginas por idioma)
-  docs/<idioma>/               Páginas del sitio: es/ y en/, con los mismos nombres de archivo
+  docs/<idioma>/               Páginas del sitio: es/, en/, fr/, de/, pt/ y zh/, con los mismos nombres
   docs/index.md                Raíz: redirige al idioma del navegador (o al último elegido)
   assets/                      Logotipos, favicons, iconos y capturas (ver src/assets/README.md)
   .vitepress/                  Configuración (idiomas en locales.mts) y tema del sitio
@@ -147,13 +147,15 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
    ```
 
    - Completa `src/apps/macos-otra-app/app.json` (resumen en cada idioma, requisitos, idiomas de la app).
-   - Completa las páginas de `src/docs/es/apps/macos-otra-app/` y `src/docs/en/apps/macos-otra-app/`.
+   - Completa las páginas de `src/docs/<idioma>/apps/macos-otra-app/` en los seis idiomas (`es`, `en`,
+     `fr`, `de`, `pt` y `zh`).
    - Añade el icono en `src/assets/apps/macos-otra-app/icon/` (`icon-1024.png` y los demás tamaños; ver
      [`src/assets/README.md`](src/assets/README.md)).
 
    Hasta su primera versión, la app aparece en el catálogo como «Próximamente».
 2. **En el repo privado** `ivanamat/macos-otra-app`:
-   - Guías de uso en `docs/es/USER_GUIDE.md` y `docs/en/USER_GUIDE.md`.
+   - Guías de uso en `docs/<idioma>/USER_GUIDE.md`: como mínimo `es` y `en`; también `fr`, `de`,
+     `pt-BR` y `zh-Hans`. Los idiomas sin guía muestran la inglesa con un aviso (H-29).
    - La release `vX.Y.Z` debe tener **un único `.dmg`** y su `SHA256SUMS.txt`.
    - Instala la GitHub App en el hub (ya lo está) y configura en el repo privado:
 

@@ -13,7 +13,7 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compareSemver, isSemver, isPrereleaseVersion } from './lib/semver.mjs'
 import { renderBlock, replaceBlock } from './lib/release-block.mjs'
-import { GUIDE_IMAGE_NAME, guideDescription, guideImages, importGuide, mainWindowShot } from './import-guide.mjs'
+import { GUIDE_IMAGE_NAME, UNTRANSLATED_NOTICE, guideDescription, guideImages, importGuide, mainWindowShot } from './import-guide.mjs'
 import { isMain } from './lib/is-main.mjs'
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -111,13 +111,17 @@ export function applyRelease(root, payload, { guidesDir } = {}) {
     if (!existsSync(install)) { warnings.push(`no existe docs/${lang}/apps/${payload.app}/install.md`); continue }
     writeIfChanged(install, replaceBlock(readFileSync(install, 'utf8'), renderBlock(app, lang)), changed)
     if (kind === 'stable' && guidesDir) {
-      const guide = join(guidesDir, `USER_GUIDE.${lang}.md`)
-      if (existsSync(guide)) {
-        copyGuideImages(root, payload.app, lang, guidesDir, changed)
+      const own = join(guidesDir, `USER_GUIDE.${lang}.md`)
+      const english = join(guidesDir, 'USER_GUIDE.en.md')
+      // Sin guía en este idioma: la inglesa con un aviso (H-29); sin inglesa, se conserva la actual.
+      const source = existsSync(own) ? lang : lang !== 'en' && existsSync(english) && UNTRANSLATED_NOTICE[lang] ? 'en' : null
+      if (source) {
+        if (source !== lang) warnings.push(`la versión ${payload.release.version} no trae la guía en «${lang}»; se publica la inglesa con un aviso`)
+        copyGuideImages(root, payload.app, source, guidesDir, changed)
         const out = join(root, 'docs', lang, 'apps', payload.app, 'user_guide.md')
-        writeIfChanged(out, importGuide(readFileSync(guide, 'utf8'), {
+        writeIfChanged(out, importGuide(readFileSync(source === lang ? own : english, 'utf8'), {
           slug: payload.app, description: guideDescription(app, lang), shot: mainWindowShot(root, app, lang),
-          images: guideImages(root, payload.app, lang),
+          images: guideImages(root, payload.app, source), notice: source === lang ? null : UNTRANSLATED_NOTICE[lang],
         }), changed)
       } else {
         warnings.push(`la versión ${payload.release.version} no trae la guía en «${lang}»; se conserva la actual`)

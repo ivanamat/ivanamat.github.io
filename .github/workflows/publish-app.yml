@@ -133,18 +133,27 @@ jobs:
           SLUG: ${{ steps.meta.outputs.slug }}
         run: |
           docs="$WORK/app-docs/docs"
+          # Código del sitio para la carpeta de idioma de la app (H-28): dos letras, o pt-BR → pt y
+          # zh-Hans → zh. Cualquier otro código con región no se publica.
+          site_lang() {
+            case "$1" in
+              pt-BR) echo pt ;;
+              zh-Hans) echo zh ;;
+              *) [[ "$1" =~ ^[a-z]{2}$ ]] && echo "$1" ;;
+            esac
+          }
           for guide in "$docs"/*/USER_GUIDE.md; do
-            [[ -e "$guide" ]] || continue
-            lang="$(basename "$(dirname "$guide")")"
-            [[ "$lang" =~ ^[a-z]{2}$ ]] && cp "$guide" "$WORK/out/USER_GUIDE.$lang.md"
+            [[ -f "$guide" && ! -L "$guide" ]] || continue
+            lang="$(site_lang "$(basename "$(dirname "$guide")")")" || continue
+            [[ -n "$lang" ]] && cp "$guide" "$WORK/out/USER_GUIDE.$lang.md"
           done
           # Capturas de las guías (docs/images/<idioma>/<nombre>.png), solo de los idiomas del hub y con
-          # nombres seguros: se adjuntan como guide-image.<idioma>.<nombre>.png (H-26).
+          # nombres seguros: se adjuntan como guide-image.<idioma>.<nombre>.png (H-26, H-28).
           for image in "$docs"/images/*/*.png; do
             [[ -f "$image" && ! -L "$image" ]] || continue
-            lang="$(basename "$(dirname "$image")")"
+            lang="$(site_lang "$(basename "$(dirname "$image")")")" || continue
             name="$(basename "$image")"
-            [[ "$lang" =~ ^[a-z]{2}$ && "$name" =~ ^[a-z0-9][a-z0-9-]*\.png$ ]] || continue
+            [[ -n "$lang" && "$name" =~ ^[a-z0-9][a-z0-9-]*\.png$ ]] || continue
             [[ -e "$WORK/out/USER_GUIDE.$lang.md" ]] || continue
             [[ "$(head -c 8 "$image" | od -An -tx1 | tr -d ' \n')" == "89504e470d0a1a0a" ]] \
               || { echo "::warning::$image no es un PNG: no se publica"; continue; }

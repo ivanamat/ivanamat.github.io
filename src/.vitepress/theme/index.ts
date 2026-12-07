@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { inBrowser, useData, type Theme } from 'vitepress'
 import { h, watchEffect } from 'vue'
+import { languageCodes } from './strings'
 import AppCatalog from './components/AppCatalog.vue'
 import AppIcon from './components/AppIcon.vue'
 import ConsentBanner from './components/ConsentBanner.vue'
@@ -13,7 +14,7 @@ declare global { interface Window { dataLayer?: unknown[] } }
 
 /** Vista de página para Tag Manager en cada navegación interna (spec site-analytics). */
 function pushPageView() {
-  const language = location.pathname.match(/\/(es|en)(\/|$)/)?.[1] ?? 'x-default'
+  const language = location.pathname.match(/\/macos\/([a-z]{2})(\/|$)/)?.[1] ?? 'x-default'
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event: 'hub_page_view', page_location: location.href, page_path: location.pathname, page_title: document.title, language })
 }
@@ -26,7 +27,7 @@ export default {
     // Recuerda el último idioma visitado (selector de idioma incluido) para la redirección de la raíz.
     const { localeIndex } = useData()
     watchEffect(() => {
-      if (inBrowser && ['es', 'en'].includes(localeIndex.value)) {
+      if (inBrowser && languageCodes.includes(localeIndex.value)) {
         try { localStorage.setItem('hub-lang', localeIndex.value) } catch {}
       }
     })

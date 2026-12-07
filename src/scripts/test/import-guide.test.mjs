@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { importGuide, sanitizeNotes, vitepressSlug, githubSlug } from '../import-guide.mjs'
+import { resolve } from 'node:path'
+import { guideImages, importGuide, sanitizeNotes, siteLanguage, vitepressSlug, githubSlug } from '../import-guide.mjs'
 
 const slug = 'macos-file-transfer-client'
 
@@ -125,4 +126,23 @@ test('capturas de la guía: se muestran desde la copia del hub y el resto se qui
   assert.match(out, new RegExp(`<img class="screenshot" src="/assets/apps/${slug}/guide/es/settings\\.png" alt="" />`))
   assert.ok(out.includes('*Otra*'))
   assert.ok(!out.includes('../images/'))
+})
+
+test('códigos de idioma de las apps → códigos del sitio (H-28)', () => {
+  assert.equal(siteLanguage('fr'), 'fr')
+  assert.equal(siteLanguage('pt-BR'), 'pt')
+  assert.equal(siteLanguage('zh-Hans'), 'zh')
+  assert.equal(siteLanguage('es-MX'), null)
+  assert.equal(siteLanguage('zh-Hant'), null)
+})
+
+test('capturas de una guía con carpeta regional (pt-BR) en la página pt', () => {
+  const resolveImage = guideImages(resolve(import.meta.dirname, '../..'), 'macos-file-transfer-client', 'pt')
+  assert.equal(resolveImage('../images/pt-BR/settings.png'), '/assets/apps/macos-file-transfer-client/guide/pt/settings.png')
+  assert.equal(resolveImage('../images/es/settings.png'), null)
+})
+
+test('notas: enlaces de instalación en los seis idiomas', () => {
+  const out = sanitizeNotes('Notas.', { slug: 'macos-x' })
+  for (const l of ['es', 'en', 'fr', 'de', 'pt', 'zh']) assert.ok(out.includes(`/macos/${l}/apps/macos-x/install)`), l)
 })

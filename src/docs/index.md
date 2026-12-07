@@ -1,7 +1,7 @@
 ---
 title: macOS apps · Apps para macOS · Iván Amat
 titleTemplate: false
-description: Native macOS apps by Iván Amat · Apps nativas para macOS de Iván Amat. Downloads, installation and user guides in English and Spanish.
+description: Native macOS apps by Iván Amat · Apps nativas para macOS de Iván Amat. Downloads, installation and user guides in six languages.
 layout: page
 sidebar: false
 aside: false
@@ -10,14 +10,15 @@ head:
   - - script
     - {}
     - |
-      // Redirección inicial por idioma (H-03): idioma guardado por el usuario > idioma del navegador
-      // (es* → es) > inglés. Ruta relativa para funcionar con cualquier `base`.
+      // Redirección inicial por idioma (H-03, H-30): idioma guardado por el usuario > idioma del navegador
+      // (es, en, fr, de, pt*, zh*) > inglés. Ruta relativa para funcionar con cualquier `base`.
       (function () {
-        var supported = ['es', 'en'], lang
+        var supported = ['es', 'en', 'fr', 'de', 'pt', 'zh'], lang
         try { lang = localStorage.getItem('hub-lang') } catch (e) {}
         if (supported.indexOf(lang) < 0) {
           var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
-          lang = String(prefs[0] || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'
+          var first = String(prefs[0] || '').toLowerCase().slice(0, 2)
+          lang = supported.indexOf(first) >= 0 ? first : 'en'
         }
         location.replace(lang + '/')
       })()
@@ -27,7 +28,7 @@ head:
 
 # Apps para macOS · macOS apps
 
-[Español](./es/) · [English](./en/)
+[Español](./es/) · [English](./en/) · [Français](./fr/) · [Deutsch](./de/) · [Português](./pt/) · [简体中文](./zh/)
 
 </div>
 

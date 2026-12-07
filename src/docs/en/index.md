@@ -26,7 +26,7 @@ features:
     details: Every version is published here with its SHA-256 checksum, so you can check that the installer has not been tampered with.
   - icon: 📖
     title: Up-to-date documentation
-    details: Installation instructions and a complete user guide, updated with every version, in English and Spanish.
+    details: Installation instructions and a complete user guide, updated with every version, in six languages.
 ---
 
 ## Apps {#apps}

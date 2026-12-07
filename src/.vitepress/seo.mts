@@ -14,12 +14,20 @@ export const author = { '@type': 'Person', name: 'Iván Amat', url: 'https://git
 export const LOCALES: Record<string, { hreflang: string; og: string; name: string }> = {
   es: { hreflang: 'es', og: 'es_ES', name: 'Apps para macOS · Iván Amat' },
   en: { hreflang: 'en', og: 'en_US', name: 'macOS apps · Iván Amat' },
+  fr: { hreflang: 'fr', og: 'fr_FR', name: 'Apps pour macOS · Iván Amat' },
+  de: { hreflang: 'de', og: 'de_DE', name: 'Apps für macOS · Iván Amat' },
+  pt: { hreflang: 'pt-BR', og: 'pt_BR', name: 'Apps para macOS · Iván Amat' },
+  zh: { hreflang: 'zh-Hans', og: 'zh_CN', name: 'macOS 应用 · Iván Amat' },
 }
 const DEFAULT_LANG = 'en'
 
 const T: Record<string, Record<string, string>> = {
   es: { home: 'Inicio', apps: 'Apps', install: 'Instalación', user_guide: 'Guía de uso', os: 'o posterior' },
   en: { home: 'Home', apps: 'Apps', install: 'Installation', user_guide: 'User guide', os: 'or later' },
+  fr: { home: 'Accueil', apps: 'Apps', install: 'Installation', user_guide: 'Guide d’utilisation', os: 'ou version ultérieure' },
+  de: { home: 'Startseite', apps: 'Apps', install: 'Installation', user_guide: 'Benutzerhandbuch', os: 'oder neuer' },
+  pt: { home: 'Início', apps: 'Apps', install: 'Instalação', user_guide: 'Guia de uso', os: 'ou posterior' },
+  zh: { home: '首页', apps: '应用', install: '安装', user_guide: '使用指南', os: '或更高版本' },
 }
 
 /** «es/apps/x/install.md» → «es/apps/x/install»; «es/index.md» → «es/»; «index.md» → «». */

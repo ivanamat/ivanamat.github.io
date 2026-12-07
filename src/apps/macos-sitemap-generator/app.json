@@ -6,7 +6,11 @@
   "vendor": "AMAT",
   "summary": {
     "es": "Rastrea tu sitio web y genera su sitemap.xml respetando robots.txt, noindex, canónicas y nofollow.",
-    "en": "Crawls your website and builds its sitemap.xml, respecting robots.txt, noindex, canonicals and nofollow."
+    "en": "Crawls your website and builds its sitemap.xml, respecting robots.txt, noindex, canonicals and nofollow.",
+    "fr": "Explore votre site web et génère son sitemap.xml en respectant robots.txt, noindex, les URL canoniques et nofollow.",
+    "de": "Durchsucht deine Website und erstellt die sitemap.xml unter Beachtung von robots.txt, noindex, Canonicals und nofollow.",
+    "pt": "Rastreia seu site e gera o sitemap.xml respeitando robots.txt, noindex, URLs canônicas e nofollow.",
+    "zh": "抓取你的网站并生成 sitemap.xml，遵守 robots.txt、noindex、规范网址和 nofollow。"
   },
   "requirements": {
     "macos": "15.0",

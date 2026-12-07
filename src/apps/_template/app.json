@@ -6,7 +6,11 @@
   "vendor": "AMAT",
   "summary": {
     "es": "Descripción corta en español.",
-    "en": "Short description in English."
+    "en": "Short description in English.",
+    "fr": "Description courte en français.",
+    "de": "Kurze Beschreibung auf Deutsch.",
+    "pt": "Descrição curta em português.",
+    "zh": "简体中文简短说明。"
   },
   "requirements": {
     "macos": "15.0",

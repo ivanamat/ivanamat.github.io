@@ -12,7 +12,7 @@ const sha = (c) => c.repeat(64)
 
 function hub() {
   const root = mkdtempSync(join(tmpdir(), 'hub-release-'))
-  for (const p of ['apps', 'docs/es', 'docs/en']) cpSync(join(repo, p), join(root, p), { recursive: true })
+  for (const p of ['apps', 'docs']) cpSync(join(repo, p), join(root, p), { recursive: true })
   return root
 }
 const payload = (over = {}) => {
@@ -40,8 +40,9 @@ test('nueva versión estable: app.json, bloques de descarga y guías', () => {
   const guideEs = readFileSync(join(root, 'docs/es/apps', slug, 'user_guide.md'), 'utf8')
   assert.ok(guideEs.includes('# Guía 1.2') && !guideEs.includes('Documento vivo'))
   assert.match(guideEs, /^description: "Guía de uso de File Transfer: .+"$/m)
-  assert.equal(r.changed.length, 5)
-  assert.deepEqual(r.warnings, [])
+  // app.json, seis bloques de descarga y seis guías (fr, de, pt y zh: la inglesa con aviso, H-29).
+  assert.equal(r.changed.length, 13)
+  assert.deepEqual(r.warnings.length, 4)
 })
 
 test('aviso repetido: sin cambios', () => {
@@ -87,14 +88,28 @@ test('prerelease no más reciente que la estable: se ignora', () => {
   assert.equal(nextState({ stable: { version: '1.0.0' }, prerelease: null }, { prerelease: true, release: { version: '1.0.0-rc.1' } }).kind, 'ignored')
 })
 
-test('guía ausente en un idioma: se conserva y se avisa', () => {
+test('guía ausente en un idioma: se publica la inglesa con un aviso en ese idioma (H-29)', () => {
+  const root = hub()
+  const guides = mkdtempSync(join(tmpdir(), 'guides-'))
+  writeFileSync(join(guides, 'USER_GUIDE.es.md'), '# Guía\n')
+  writeFileSync(join(guides, 'USER_GUIDE.en.md'), '# Guide\n\n![](../images/en/settings.png)\n')
+  writeFileSync(join(guides, 'guide-image.en.settings.png'), 'png-en')
+  const r = applyRelease(root, validatePayload(payload(), root), { guidesDir: guides })
+  const fr = readFileSync(join(root, 'docs/fr/apps', slug, 'user_guide.md'), 'utf8')
+  assert.match(fr, /^# Guide\n\n::: info Guide en anglais\n/m)
+  assert.ok(fr.includes(`src="/assets/apps/${slug}/guide/en/settings.png"`))
+  assert.ok(r.warnings.includes('la versión 1.2.0 no trae la guía en «zh»; se publica la inglesa con un aviso'))
+})
+
+test('sin guía inglesa: se conserva la vigente y se avisa', () => {
   const root = hub()
   const before = readFileSync(join(root, 'docs/en/apps', slug, 'user_guide.md'), 'utf8')
   const guides = mkdtempSync(join(tmpdir(), 'guides-'))
   writeFileSync(join(guides, 'USER_GUIDE.es.md'), '# Guía\n')
   const r = applyRelease(root, validatePayload(payload(), root), { guidesDir: guides })
   assert.equal(readFileSync(join(root, 'docs/en/apps', slug, 'user_guide.md'), 'utf8'), before)
-  assert.deepEqual(r.warnings, ['la versión 1.2.0 no trae la guía en «en»; se conserva la actual'])
+  assert.ok(r.warnings.includes('la versión 1.2.0 no trae la guía en «en»; se conserva la actual'))
+  assert.ok(r.warnings.includes('la versión 1.2.0 no trae la guía en «fr»; se conserva la actual'))
 })
 
 const rejects = (name, over, re) => test(`rechazo: ${name}`, () => {

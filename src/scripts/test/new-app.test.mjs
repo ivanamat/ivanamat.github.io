@@ -11,7 +11,7 @@ const script = join(repo, 'scripts/new-app.sh')
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'hub-newapp-'))
   cpSync(join(repo, 'apps/_template'), join(root, 'apps/_template'), { recursive: true })
-  for (const l of ['es', 'en']) mkdirSync(join(root, 'docs', l), { recursive: true })
+  for (const l of ['es', 'en', 'fr', 'de', 'pt', 'zh']) mkdirSync(join(root, 'docs', l), { recursive: true })
   return root
 }
 const run = (root, ...args) => spawnSync('bash', [script, ...args], { env: { ...process.env, HUB_ROOT: root }, encoding: 'utf8' })

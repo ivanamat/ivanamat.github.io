@@ -19,6 +19,10 @@ test('hreflang: traducciones y x-default', () => {
   assert.deepEqual(alternates('es/apps/macos-file-transfer-client/user_guide.md', srcDir), [
     { lang: 'es', url: `${U}es/apps/macos-file-transfer-client/user_guide` },
     { lang: 'en', url: `${U}en/apps/macos-file-transfer-client/user_guide` },
+    { lang: 'fr', url: `${U}fr/apps/macos-file-transfer-client/user_guide` },
+    { lang: 'de', url: `${U}de/apps/macos-file-transfer-client/user_guide` },
+    { lang: 'pt-BR', url: `${U}pt/apps/macos-file-transfer-client/user_guide` },
+    { lang: 'zh-Hans', url: `${U}zh/apps/macos-file-transfer-client/user_guide` },
     { lang: 'x-default', url: `${U}en/apps/macos-file-transfer-client/user_guide` },
   ])
   assert.deepEqual(alternates('en/index.md', srcDir).at(-1), { lang: 'x-default', url: U })
@@ -55,5 +59,5 @@ test('sitemap: excluye redirecciones y 404 y añade alternativas', () => {
     [{ url: 'es/apps/macos-file-transfer-client/install' }, { url: 'es/apps/macos-file-transfer-client/download' }, { url: '404' }],
     srcDir, new Set(['es/apps/macos-file-transfer-client/download']))
   assert.equal(items.length, 1)
-  assert.deepEqual(items[0].links.map((l) => l.lang), ['es', 'en', 'x-default'])
+  assert.deepEqual(items[0].links.map((l) => l.lang), ['es', 'en', 'fr', 'de', 'pt-BR', 'zh-Hans', 'x-default'])
 })

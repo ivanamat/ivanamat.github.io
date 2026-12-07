@@ -10,8 +10,12 @@
   ],
   "vendor": "AMAT",
   "summary": {
-    "es": "Cliente nativo de FTP, SFTP, WebDAV y WebDAVS con terminal SSH e integración con Finder.",
-    "en": "Native FTP, SFTP, WebDAV and WebDAVS client with an SSH terminal and Finder integration."
+    "es": "Cliente nativo de FTP, SFTP, WebDAV, WebDAVS y S3, con terminal SSH, móviles Android e integración con Finder.",
+    "en": "Native FTP, SFTP, WebDAV, WebDAVS and S3 client with an SSH terminal, Android phones and Finder integration.",
+    "fr": "Client natif FTP, SFTP, WebDAV, WebDAVS et S3, avec terminal SSH, téléphones Android et intégration au Finder.",
+    "de": "Nativer FTP-, SFTP-, WebDAV-, WebDAVS- und S3-Client mit SSH-Terminal, Android-Handys und Finder-Integration.",
+    "pt": "Cliente nativo de FTP, SFTP, WebDAV, WebDAVS e S3, com terminal SSH, celulares Android e integração com o Finder.",
+    "zh": "原生 FTP、SFTP、WebDAV、WebDAVS 和 S3 客户端，支持 SSH 终端、Android 手机和“访达”集成。"
   },
   "requirements": {
     "macos": "15.0",
@@ -21,7 +25,12 @@
     ]
   },
   "languages": [
-    "es"
+    "es",
+    "en",
+    "fr",
+    "de",
+    "pt-BR",
+    "zh-Hans"
   ],
   "signed": false,
   "stable": {

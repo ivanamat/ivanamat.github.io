@@ -14,8 +14,9 @@ description: Requirements, latest version download and installation of File Tran
 - About 50 MB of free space.
 
 ::: info App language
-The app is currently available in **Spanish** only. A version that lets you choose **English** will
-be released soon.
+Since version 0.2.0, the app is available in **Spanish**, **English**, **French**, **German**,
+**Brazilian Portuguese** and **Simplified Chinese**. It follows the macOS language, and you can change
+it in Settings.
 :::
 
 ## Latest version
@@ -103,7 +104,7 @@ preferences are kept.
 
 ## Uninstall
 
-1. If you use it, turn off **Show in Finder** («Mostrar en Finder») in the app.
+1. If you use it, turn off **Show in Finder** in the app.
 2. Delete `AMATFileTransfer.app` from **Applications**.
 3. To also delete your data, remove:
    - `~/Library/Application Support/AmatFileTransfer/`

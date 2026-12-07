@@ -26,7 +26,7 @@ features:
     details: Cada versión se publica aquí con su suma SHA-256 para que puedas comprobar que el instalador no se ha alterado.
   - icon: 📖
     title: Documentación al día
-    details: Instrucciones de instalación y una guía de uso completa que se actualiza con cada versión, en español y en inglés.
+    details: Instrucciones de instalación y una guía de uso completa que se actualiza con cada versión, en seis idiomas.
 ---
 
 ## Apps {#apps}

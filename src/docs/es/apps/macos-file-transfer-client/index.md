@@ -1,6 +1,6 @@
 ---
 title: File Transfer
-description: Cliente nativo de macOS para FTP, SFTP, WebDAV y WebDAVS, con terminal SSH e integración con Finder.
+description: Cliente nativo de macOS para FTP, SFTP, WebDAV, WebDAVS y S3, con terminal SSH, móviles Android e integración con Finder.
 ---
 
 <div class="app-header">
@@ -14,8 +14,8 @@ description: Cliente nativo de macOS para FTP, SFTP, WebDAV y WebDAVS, con termi
 </div>
 </div>
 
-Cliente nativo de macOS para trabajar con servidores **FTP**, **SFTP**, **WebDAV** y **WebDAVS**, con
-un **terminal SSH** completo. Guarda todas tus conexiones con un nombre, ábrelas con un clic y, si
+Cliente nativo de macOS para trabajar con servidores **FTP**, **SFTP**, **WebDAV**, **WebDAVS** y
+**S3**, y con **móviles Android** conectados por USB, con un **terminal SSH** completo. Guarda todas tus conexiones con un nombre, ábrelas con un clic y, si
 quieres, muéstralas en Finder como si fueran un disco.
 
 [Descargar e instalar](./install) · [Guía de uso](./user_guide)
@@ -35,12 +35,16 @@ quieres, muéstralas en Finder como si fueran un disco.
   app avisa si cambia.
 - **Transferencias en paralelo** configurables por protocolo, con progreso, velocidad, tiempo
   transcurrido y tiempo restante, y un panel con las listas de pendientes y transferidos.
+- **S3 y compatibles.** Amazon S3, MinIO y otros servicios compatibles, con sus
+  buckets como carpetas.
+- **Móviles Android.** Explora y copia archivos de la memoria interna y la tarjeta SD de un móvil
+  conectado por USB.
 - **Integración con Finder.** Tus conexiones aparecen en la sección «Ubicaciones» de Finder, con una
   carpeta por conexión. Se activa y desactiva con un interruptor.
 
 ::: info Idioma de la app
-La app está disponible en **español**. En breve se publicará una versión en la que podrás elegir
-también el **inglés**.
+Desde la versión 0.2.0, la app está en **español**, **inglés**, **francés**, **alemán**, **portugués
+de Brasil** y **chino simplificado**. Usa el idioma de macOS y se puede cambiar en Ajustes.
 :::
 
 ## Requisitos

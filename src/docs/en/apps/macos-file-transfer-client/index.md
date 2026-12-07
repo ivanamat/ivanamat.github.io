@@ -1,6 +1,6 @@
 ---
 title: File Transfer
-description: Native macOS client for FTP, SFTP, WebDAV and WebDAVS, with an SSH terminal and Finder integration.
+description: Native macOS client for FTP, SFTP, WebDAV, WebDAVS and S3, with an SSH terminal, Android phones and Finder integration.
 ---
 
 <div class="app-header">
@@ -14,8 +14,8 @@ description: Native macOS client for FTP, SFTP, WebDAV and WebDAVS, with an SSH 
 </div>
 </div>
 
-Native macOS client for **FTP**, **SFTP**, **WebDAV** and **WebDAVS** servers, with a full **SSH
-terminal**. Save all your connections with a name, open them with one click and, if you like, show
+Native macOS client for **FTP**, **SFTP**, **WebDAV**, **WebDAVS** and **S3** servers, and for
+**Android phones** connected over USB, with a full **SSH terminal**. Save all your connections with a name, open them with one click and, if you like, show
 them in Finder as if they were a disk.
 
 [Download and install](./install) · [User guide](./user_guide)
@@ -35,12 +35,17 @@ them in Finder as if they were a disk.
   warns you if it changes.
 - **Parallel transfers**, configurable per protocol, with progress, speed, elapsed and remaining
   time, and a panel with the pending and transferred lists.
+- **S3 and compatible services.** Amazon S3, MinIO and other compatible services,
+  with their buckets as folders.
+- **Android phones.** Browse and copy files on the internal storage and SD card of a phone connected
+  over USB.
 - **Finder integration.** Your connections appear under «Locations» in Finder, with one folder per
   connection. Turn it on and off with a switch.
 
 ::: info App language
-The app is currently available in **Spanish** only. A version that lets you choose **English** will
-be released soon.
+Since version 0.2.0, the app is available in **Spanish**, **English**, **French**, **German**,
+**Brazilian Portuguese** and **Simplified Chinese**. It follows the macOS language, and you can change
+it in Settings.
 :::
 
 ## Requirements

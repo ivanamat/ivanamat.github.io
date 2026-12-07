@@ -8,7 +8,7 @@ import { checkI18n } from '../check-i18n.mjs'
 const repo = resolve(import.meta.dirname, '../..')
 function copy() {
   const root = mkdtempSync(join(tmpdir(), 'hub-i18n-'))
-  for (const p of ['docs/es', 'docs/en', 'apps', '.vitepress/locales.mts']) cpSync(join(repo, p), join(root, p), { recursive: true })
+  for (const p of ['docs', 'apps', '.vitepress/locales.mts']) cpSync(join(repo, p), join(root, p), { recursive: true })
   return root
 }
 
@@ -32,10 +32,10 @@ test('resumen de app sin un idioma', () => {
 
 test('idioma no registrado en la configuración', () => {
   const root = copy()
-  cpSync(join(root, 'docs/en'), join(root, 'docs/fr'), { recursive: true })
+  cpSync(join(root, 'docs/en'), join(root, 'docs/it'), { recursive: true })
   const errors = checkI18n(root)
-  assert.ok(errors.includes('el idioma «fr» no está registrado en .vitepress/locales.mts'))
-  assert.ok(errors.includes('falta la plantilla apps/_template/pages/fr/'))
+  assert.ok(errors.includes('el idioma «it» no está registrado en .vitepress/locales.mts'))
+  assert.ok(errors.includes('falta la plantilla apps/_template/pages/it/'))
 })
 
 test('nombres de la app: bundle y legacy_names obligatorios', () => {

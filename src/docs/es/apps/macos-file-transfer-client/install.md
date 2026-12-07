@@ -14,8 +14,8 @@ description: Requisitos, descarga de la última versión e instalación de File 
 - Unos 50 MB de espacio libre.
 
 ::: info Idioma de la app
-La app está disponible en **español**. En breve se publicará una versión en la que podrás elegir
-también el **inglés**.
+Desde la versión 0.2.0, la app está en **español**, **inglés**, **francés**, **alemán**, **portugués
+de Brasil** y **chino simplificado**. Usa el idioma de macOS y se puede cambiar en Ajustes.
 :::
 
 ## Última versión

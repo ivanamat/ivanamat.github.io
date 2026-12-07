@@ -9,7 +9,7 @@ Repositorio **público** que actúa como hub de **distribución** y **documentac
 macOS de Iván Amat:
 
 - **GitHub Releases** alojan los instaladores (`.dmg`) y sus sumas `SHA256SUMS.txt`.
-- **GitHub Pages** publica un sitio estático bilingüe con el catálogo de apps y, por cada app, la
+- **GitHub Pages** publica un sitio estático en seis idiomas con el catálogo de apps y, por cada app, la
   ficha, la instalación (con el enlace a la última versión) y la guía de uso.
 
 **Fuera de alcance:** el código fuente de las apps. Cada app vive en un repo privado
