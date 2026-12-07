@@ -10,7 +10,7 @@ image: /assets/posts/file-transfer-0-2-0/og.png
 <PostMeta />
 
 **File Transfer** ist mein Client für Dateiübertragungen unter macOS. Er vereint FTP, SFTP, WebDAV
-und WebDAVS, ein SSH-Terminal und die Finder-Integration in einer einzigen nativen App. Version 0.2.0
+und WebDAVS, ein SSH-Terminal und die Finder-Integration in einer einzigen nativen Anwendung. Version 0.2.0
 ist das bisher größte Update: Sie bringt **S3-Verbindungen**, öffnet **Android-Smartphones per USB**
 und ist in **sechs Sprachen** verfügbar.
 

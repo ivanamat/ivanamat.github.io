@@ -1,4 +1,5 @@
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { loadApps } from './apps.mts'
 import { buildLocales, searchLocales, ui } from './locales.mts'
@@ -64,6 +65,21 @@ export default defineConfig({
     siteTitle: 'Iván Amat',
     socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat' }],
     search: { provider: 'local', options: { locales: searchLocales } },
+  },
+  vite: {
+    resolve: {
+      // Menús de idioma y apariencia con ✓ (H-41): sustituyen a los componentes de VitePress.
+      alias: [
+        ['VPNavBarTranslations', 'DomainNavBarLanguages'],
+        ['VPNavScreenTranslations', 'DomainNavScreenLanguages'],
+        ['VPNavBarAppearance', 'DomainNavBarAppearance'],
+        ['VPNavScreenAppearance', 'DomainNavScreenAppearance'],
+        ['VPNavBarExtra', 'DomainNavBarExtra'],
+      ].map(([from, to]) => ({
+        find: new RegExp(`^.*\\/${from}\\.vue$`),
+        replacement: fileURLToPath(new URL(`./theme/components/menus/${to}.vue`, import.meta.url)),
+      })),
+    },
   },
   sitemap: {
     hostname: siteUrl,

@@ -23,7 +23,7 @@ saber:
 - desde qué país, idioma y tipo de dispositivo;
 - cómo se llega al sitio (buscadores, enlaces).
 
-Sirve solo para mejorar la documentación y las apps. No se usa para publicidad, no se combina con
+Sirve solo para mejorar la documentación y las aplicaciones. No se usa para publicidad, no se combina con
 otros datos y no identifica a nadie personalmente: Google Analytics 4 no guarda direcciones IP
 completas.
 

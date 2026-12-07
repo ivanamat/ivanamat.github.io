@@ -4,6 +4,9 @@ import { computed } from 'vue'
 
 const strings = {
   es: {
+    appearanceAuto: 'Automático',
+    appearanceLight: 'Claro',
+    appearanceDark: 'Oscuro',
     postPublished: 'Publicado el',
     postBy: 'Por',
     postRead: 'Leer',
@@ -33,6 +36,9 @@ const strings = {
     consentReject: 'Rechazar',
   },
   en: {
+    appearanceAuto: 'Automatic',
+    appearanceLight: 'Light',
+    appearanceDark: 'Dark',
     postPublished: 'Published on',
     postBy: 'By',
     postRead: 'Read',
@@ -62,6 +68,9 @@ const strings = {
     consentReject: 'Reject',
   },
   fr: {
+    appearanceAuto: 'Automatique',
+    appearanceLight: 'Clair',
+    appearanceDark: 'Sombre',
     postPublished: 'Publié le',
     postBy: 'Par',
     postRead: 'Lire',
@@ -91,6 +100,9 @@ const strings = {
     consentReject: 'Refuser',
   },
   de: {
+    appearanceAuto: 'Automatisch',
+    appearanceLight: 'Hell',
+    appearanceDark: 'Dunkel',
     postPublished: 'Veröffentlicht am',
     postBy: 'Von',
     postRead: 'Lesen',
@@ -120,6 +132,9 @@ const strings = {
     consentReject: 'Ablehnen',
   },
   pt: {
+    appearanceAuto: 'Automático',
+    appearanceLight: 'Claro',
+    appearanceDark: 'Escuro',
     postPublished: 'Publicado em',
     postBy: 'Por',
     postRead: 'Ler',
@@ -149,6 +164,9 @@ const strings = {
     consentReject: 'Recusar',
   },
   zh: {
+    appearanceAuto: '自动',
+    appearanceLight: '浅色',
+    appearanceDark: '深色',
     postPublished: '发布于',
     postBy: '作者',
     postRead: '阅读',

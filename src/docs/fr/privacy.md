@@ -23,7 +23,7 @@ savoir :
 - depuis quel pays, dans quelle langue et avec quel type d’appareil ;
 - comment les visiteurs arrivent sur le site (moteurs de recherche, liens).
 
-Ces données servent uniquement à améliorer la documentation et les apps. Elles ne sont pas utilisées
+Ces données servent uniquement à améliorer la documentation et les applications. Elles ne sont pas utilisées
 à des fins publicitaires, ne sont pas combinées avec d’autres données et n’identifient personne :
 Google Analytics 4 ne conserve pas les adresses IP complètes.
 

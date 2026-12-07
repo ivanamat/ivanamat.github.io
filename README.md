@@ -141,7 +141,10 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   `src/.vitepress/domain.mts`; el catálogo («Todas las aplicaciones», `/<idioma>/apps/all`) está arriba de la barra lateral de las apps. Si algún
   día hay otra web en el dominio, copia `domain.mts` tal cual para compartir menú, idiomas y preferencias.
 - El idioma (`hub-lang`), el consentimiento (`hub-consent`) y la apariencia
-  (`vitepress-theme-appearance`) se guardan en `localStorage` con las mismas claves de siempre (H-33).
+  (`vitepress-theme-appearance`: `auto`, `light` o `dark`) se guardan en `localStorage` con las mismas claves de siempre (H-33).
+- **Menús de idioma y apariencia (H-41):** `src/.vitepress/theme/components/menus/` sustituye por alias de Vite
+  (`config.mts`) a los componentes de VitePress: los seis idiomas con ✓ en el actual, y «Automático / Claro /
+  Oscuro» con ✓, donde «Automático» (por defecto) sigue la apariencia del sistema.
 - Google Tag Manager `GTM-PD2KCFR2`, con la etiqueta de GA4 `G-BHR8VBQD0J`, se carga con el **Modo
   de consentimiento v2** denegado por defecto (`src/.vitepress/analytics.mts`). GA4 no guarda cookies
   hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).

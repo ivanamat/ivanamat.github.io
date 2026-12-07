@@ -12,8 +12,8 @@ hero:
     alt: AMAT
   actions:
     - theme: brand
-      text: Browse the apps
-      link: '#apps'
+      text: See all apps
+      link: /en/apps/all
     - theme: alt
       text: All releases
       link: https://github.com/ivanamat/ivanamat.github.io/releases

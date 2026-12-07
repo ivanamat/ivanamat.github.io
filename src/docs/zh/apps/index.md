@@ -12,8 +12,8 @@ hero:
     alt: AMAT
   actions:
     - theme: brand
-      text: 浏览应用
-      link: '#apps'
+      text: 查看所有应用
+      link: /zh/apps/all
     - theme: alt
       text: 所有版本
       link: https://github.com/ivanamat/ivanamat.github.io/releases

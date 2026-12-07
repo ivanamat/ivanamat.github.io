@@ -55,6 +55,7 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 | Insignia | Píldora 12 px, `--vp-c-brand-soft` / `--vp-c-brand-1` | Versión, «Próximamente» en neutro |
 | Aviso flotante | `--vp-c-bg-elv`, radio 14 px, sombra `0 12px 40px rgba(0,0,0,.18)` | `ConsentBanner.vue`; opciones con el mismo peso |
 | Avisos de contenido | `::: info`, `::: tip`, `::: warning` de VitePress | Con título corto |
+| Menú con selección | Lista del menú de VitePress; la opción en uso lleva a la izquierda una ✓ (`--vp-c-brand-1`) y va en negrita; las demás dejan el mismo hueco | Idioma y apariencia (Automático / Claro / Oscuro), `components/menus/` (H-41) |
 
 ## 5. Iconos, imágenes y capturas
 

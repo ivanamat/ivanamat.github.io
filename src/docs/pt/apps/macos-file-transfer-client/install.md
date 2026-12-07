@@ -104,7 +104,7 @@ mantidas.
 
 ## Desinstalar
 
-1. Se você usa, desative **Mostrar no Finder** no app.
+1. Se você usa, desative **Mostrar no Finder** no aplicativo.
 2. Apague `AMATFileTransfer.app` da pasta **Aplicativos**.
 3. Para apagar também os seus dados, remova:
    - `~/Library/Application Support/AmatFileTransfer/`

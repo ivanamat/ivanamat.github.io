@@ -25,7 +25,7 @@ features:
     linkText: "Ver las aplicaciones"
   - icon: 🐙
     title: "Código en GitHub"
-    details: "Proyectos públicos y publicaciones de las apps."
+    details: "Proyectos públicos y publicaciones de las aplicaciones."
     link: https://github.com/ivanamat
     linkText: "Ir a GitHub"
   - icon: 📝

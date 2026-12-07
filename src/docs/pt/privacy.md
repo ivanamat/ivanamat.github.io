@@ -23,7 +23,7 @@ saber:
 - de qual país, em qual idioma e com qual tipo de dispositivo;
 - como os visitantes chegam ao site (buscadores, links).
 
-Os dados servem apenas para melhorar a documentação e os apps. Não são usados para publicidade, não
+Os dados servem apenas para melhorar a documentação e os aplicativos. Não são usados para publicidade, não
 são combinados com outros dados e não identificam ninguém pessoalmente: o Google Analytics 4 não
 armazena endereços IP completos.
 

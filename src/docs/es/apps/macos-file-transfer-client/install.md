@@ -104,7 +104,7 @@ preferencias se conservan.
 
 ## Desinstalar
 
-1. Si la usas, desactiva **Mostrar en Finder** en la app.
+1. Si la usas, desactiva **Mostrar en Finder** en la aplicación.
 2. Borra `AMATFileTransfer.app` de **Aplicaciones**.
 3. Para borrar también tus datos, elimina:
    - `~/Library/Application Support/AmatFileTransfer/`
