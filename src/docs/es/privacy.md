@@ -5,7 +5,7 @@ description: Qué datos mide este sitio, con qué herramientas y cookies, con qu
 
 # Privacidad y cookies
 
-Esta página explica qué datos se recogen cuando visitas **ivanamat.github.io** (el inicio, las publicaciones, las apps para macOS y cualquier otra sección
+Esta página explica qué datos se recogen cuando visitas **ivanamat.github.io** (el inicio, las publicaciones, las aplicaciones para macOS y cualquier otra sección
 del dominio; tu decisión sobre las cookies vale para todas), para qué se
 usan y cómo puedes decidir sobre ellos.
 

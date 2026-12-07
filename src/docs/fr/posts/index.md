@@ -1,11 +1,11 @@
 ---
 title: "Publications"
-description: "Actualités des apps pour macOS d’Iván Amat et notes de développement : ce qu’apporte chaque version, comment elle fonctionne et pourquoi."
+description: "Actualités des applications pour macOS d’Iván Amat et notes de développement : ce qu’apporte chaque version, comment elle fonctionne et pourquoi."
 aside: false
 ---
 
 # Publications
 
-Actualités des apps et notes de développement.
+Actualités des applications et notes de développement.
 
 <PostList />

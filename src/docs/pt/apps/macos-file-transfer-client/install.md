@@ -47,7 +47,7 @@ Finder mostrar todas as extensões. Não o renomeie.
 ## Se o macOS bloquear a primeira abertura {#gatekeeper}
 
 Enquanto o app não tiver um certificado **Apple Developer ID**, as versões são **assinadas ad hoc** e
-**não notarizadas**. O macOS (Gatekeeper) só abre diretamente os apps baixados da internet que a
+**não notarizadas**. O macOS (Gatekeeper) só abre diretamente os aplicativos baixados da internet que a
 Apple verificou. O aviso não significa que o app seja perigoso, e sim que **a Apple não o
 verificou**.
 
@@ -77,7 +77,7 @@ xattr -cr /Applications/AMATFileTransfer.app
 ```
 
 `xattr -cr` remove apenas os atributos estendidos desse app (incluindo `com.apple.quarantine`). Não
-desativa o Gatekeeper para mais nada. Faça isso só com apps de uma fonte confiável.
+desativa o Gatekeeper para mais nada. Faça isso só com aplicativos de uma fonte confiável.
 
 ::: warning Integração com o Finder
 A integração com o Finder exige que o app seja assinado com um certificado da Apple, por isso **não

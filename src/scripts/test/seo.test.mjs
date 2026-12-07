@@ -38,7 +38,7 @@ test('SoftwareApplication con la versión vigente', () => {
 
 test('migas de pan de la instalación', () => {
   const names = breadcrumbs(app, 'en', 'install').itemListElement.map((i) => i.name)
-  assert.deepEqual(names, ['Home', 'Apps', 'File Transfer', 'Installation'])
+  assert.deepEqual(names, ['Home', 'macOS apps', 'File Transfer', 'Installation'])
   assert.deepEqual(appOf('en/apps/macos-file-transfer-client/', apps).page, 'index')
 })
 

@@ -137,8 +137,8 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
 ### Analítica y cookies
 
 - Todo el sitio se mide en una sola propiedad de GA4 (H-32).
-- **Menú principal (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», definido en `NAV` de
-  `src/.vitepress/domain.mts`; el catálogo («Apps») está arriba de la barra lateral de las apps. Si algún
+- **Menú principal (H-35):** «Inicio», «Publicaciones» y «Aplicaciones para macOS» (H-40), definido en `NAV` de
+  `src/.vitepress/domain.mts`; el catálogo («Todas las aplicaciones», `/<idioma>/apps/all`) está arriba de la barra lateral de las apps. Si algún
   día hay otra web en el dominio, copia `domain.mts` tal cual para compartir menú, idiomas y preferencias.
 - El idioma (`hub-lang`), el consentimiento (`hub-consent`) y la apariencia
   (`vitepress-theme-appearance`) se guardan en `localStorage` con las mismas claves de siempre (H-33).

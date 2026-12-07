@@ -25,12 +25,12 @@ export const LOCALES: Record<string, { hreflang: string; og: string; name: strin
 const DEFAULT_LANG = 'en'
 
 const T: Record<string, Record<string, string>> = {
-  es: { home: 'Inicio', apps: 'Apps', install: 'Instalación', user_guide: 'Guía de uso', os: 'o posterior' },
-  en: { home: 'Home', apps: 'Apps', install: 'Installation', user_guide: 'User guide', os: 'or later' },
-  fr: { home: 'Accueil', apps: 'Apps', install: 'Installation', user_guide: 'Guide d’utilisation', os: 'ou version ultérieure' },
-  de: { home: 'Startseite', apps: 'Apps', install: 'Installation', user_guide: 'Benutzerhandbuch', os: 'oder neuer' },
-  pt: { home: 'Início', apps: 'Apps', install: 'Instalação', user_guide: 'Guia de uso', os: 'ou posterior' },
-  zh: { home: '首页', apps: '应用', install: '安装', user_guide: '使用指南', os: '或更高版本' },
+  es: { home: 'Inicio', apps: 'Aplicaciones para macOS', install: 'Instalación', user_guide: 'Guía de uso', os: 'o posterior' },
+  en: { home: 'Home', apps: 'macOS apps', install: 'Installation', user_guide: 'User guide', os: 'or later' },
+  fr: { home: 'Accueil', apps: 'Applications pour macOS', install: 'Installation', user_guide: 'Guide d’utilisation', os: 'ou version ultérieure' },
+  de: { home: 'Startseite', apps: 'Anwendungen für macOS', install: 'Installation', user_guide: 'Benutzerhandbuch', os: 'oder neuer' },
+  pt: { home: 'Início', apps: 'Aplicativos para macOS', install: 'Instalação', user_guide: 'Guia de uso', os: 'ou posterior' },
+  zh: { home: '首页', apps: 'macOS 应用', install: '安装', user_guide: '使用指南', os: '或更高版本' },
 }
 
 /** «es/apps/x/install.md» → «es/apps/x/install»; «es/index.md» → «es/»; «index.md» → «». */

@@ -5,7 +5,7 @@ description: Welche Daten diese Website misst, mit welchen Tools und Cookies, au
 
 # Datenschutz und Cookies
 
-Diese Seite erklärt, welche Daten erhoben werden, wenn du **ivanamat.github.io** (die Startseite, die Beiträge, die macOS-Apps und jeden anderen Bereich der
+Diese Seite erklärt, welche Daten erhoben werden, wenn du **ivanamat.github.io** (die Startseite, die Beiträge, die macOS-Anwendungen und jeden anderen Bereich der
 Domain; deine Cookie-Entscheidung gilt für alle) besuchst,
 wofür sie verwendet werden und wie du darüber entscheiden kannst.
 
@@ -23,7 +23,7 @@ Manager**, um zu erfahren:
 - aus welchem Land, in welcher Sprache und mit welcher Art von Gerät;
 - wie Besucher auf die Website gelangen (Suchmaschinen, Links).
 
-Die Daten dienen nur dazu, die Dokumentation und die Apps zu verbessern. Sie werden nicht für Werbung
+Die Daten dienen nur dazu, die Dokumentation und die Anwendungen zu verbessern. Sie werden nicht für Werbung
 verwendet, nicht mit anderen Daten kombiniert und identifizieren niemanden persönlich: Google
 Analytics 4 speichert keine vollständigen IP-Adressen.
 

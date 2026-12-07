@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Apps für macOS · Iván Amat
+title: Anwendungen für macOS · Iván Amat
 titleTemplate: false
-description: Native macOS-Apps von Iván Amat. Offizieller Download der neuesten Version mit SHA-256-Prüfsumme, Installationsanleitung und Benutzerhandbuch.
+description: Native macOS-Anwendungen von Iván Amat. Offizieller Download der neuesten Version mit SHA-256-Prüfsumme, Installationsanleitung und Benutzerhandbuch.
 hero:
-  name: Apps für macOS
+  name: Anwendungen für macOS
   text: Native Software für deinen Mac
   tagline: Lade die neueste Version jeder App, installiere sie in wenigen Minuten und hol mit dem Benutzerhandbuch das Beste aus ihr heraus.
   image:
@@ -12,7 +12,7 @@ hero:
     alt: AMAT
   actions:
     - theme: brand
-      text: Apps ansehen
+      text: Anwendungen ansehen
       link: '#apps'
     - theme: alt
       text: Alle Versionen
@@ -20,7 +20,7 @@ hero:
 features:
   - icon: 💻
     title: Für macOS gemacht
-    details: Native Apps in Swift, SwiftUI und AppKit, die den Human Interface Guidelines und den Systemfarben folgen.
+    details: Native Anwendungen in Swift, SwiftUI und AppKit, die den Human Interface Guidelines und den Systemfarben folgen.
   - icon: ⬇️
     title: Offizielle Downloads
     details: Jede Version wird hier mit ihrer SHA-256-Prüfsumme veröffentlicht, damit du prüfen kannst, dass das Installationsprogramm nicht verändert wurde.
@@ -29,14 +29,14 @@ features:
     details: Installationsanleitung und vollständiges Benutzerhandbuch, mit jeder Version aktualisiert, in sechs Sprachen.
 ---
 
-## Apps {#apps}
+## Anwendungen {#apps}
 
 <AppCatalog />
 
 ## Über diese Website
 
-Diese Website ist die offizielle Download- und Dokumentationsseite der macOS-Apps von
-**Iván Amat**. Der Quellcode der Apps ist privat; hier werden die Installationsprogramme (`.dmg`), ihre
+Diese Website ist die offizielle Download- und Dokumentationsseite der macOS-Anwendungen von
+**Iván Amat**. Der Quellcode der Anwendungen ist privat; hier werden die Installationsprogramme (`.dmg`), ihre
 Prüfsummen und die Dokumentation für die Nutzer veröffentlicht.
 
 - Die Installationsprogramme liegen auf [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases),

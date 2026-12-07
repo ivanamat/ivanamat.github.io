@@ -5,7 +5,7 @@ description: Quelles données ce site mesure, avec quels outils et cookies, sur 
 
 # Confidentialité et cookies
 
-Cette page explique quelles données sont collectées lorsque vous visitez **ivanamat.github.io** (la page d’accueil, les publications, les apps pour macOS et toute autre section
+Cette page explique quelles données sont collectées lorsque vous visitez **ivanamat.github.io** (la page d’accueil, les publications, les applications pour macOS et toute autre section
 du domaine ; votre choix concernant les cookies vaut pour toutes),
 à quoi elles servent et comment vous pouvez en décider.
 

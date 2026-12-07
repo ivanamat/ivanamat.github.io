@@ -28,8 +28,10 @@ export function legacyRedirects(docsDir) {
     if (existsSync(join(docsDir, lang, 'apps/index.md'))) map.set(`${LEGACY}${lang}/`, `/${lang}/apps/`)
     for (const f of mdFiles(join(docsDir, lang))) {
       if (!f.startsWith('apps/') && f !== 'privacy.md') continue
-      const to = url(`${lang}/${f}`)
-      map.set(`${LEGACY.slice(0, -1)}${to}`, to)
+      if (f === 'apps/all.md') continue // página nueva, sin URL antigua
+      // El catálogo antiguo (/macos/<idioma>/apps/) es ahora «Todas las aplicaciones».
+      const to = f === 'apps/index.md' && existsSync(join(docsDir, lang, 'apps/all.md')) ? `/${lang}/apps/all` : url(`${lang}/${f}`)
+      map.set(`${LEGACY.slice(0, -1)}${url(`${lang}/${f}`)}`, to)
     }
   }
   return map

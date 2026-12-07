@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Apps para macOS · Iván Amat
+title: Aplicativos para macOS · Iván Amat
 titleTemplate: false
-description: Apps nativos para macOS de Iván Amat. Download oficial da versão mais recente com o checksum SHA-256, guia de instalação e guia de uso.
+description: Aplicativos nativos para macOS de Iván Amat. Download oficial da versão mais recente com o checksum SHA-256, guia de instalação e guia de uso.
 hero:
-  name: Apps para macOS
+  name: Aplicativos para macOS
   text: Software nativo para o seu Mac
   tagline: Baixe a versão mais recente de cada app, instale em poucos minutos e aprenda a aproveitá-lo ao máximo com o guia de uso.
   image:
@@ -12,7 +12,7 @@ hero:
     alt: AMAT
   actions:
     - theme: brand
-      text: Ver os apps
+      text: Ver os aplicativos
       link: '#apps'
     - theme: alt
       text: Todas as versões
@@ -20,7 +20,7 @@ hero:
 features:
   - icon: 💻
     title: Feitos para o macOS
-    details: Apps nativos criados com Swift, SwiftUI e AppKit, que seguem as Human Interface Guidelines e as cores do sistema.
+    details: Aplicativos nativos criados com Swift, SwiftUI e AppKit, que seguem as Human Interface Guidelines e as cores do sistema.
   - icon: ⬇️
     title: Downloads oficiais
     details: Cada versão é publicada aqui com o checksum SHA-256, para você confirmar que o instalador não foi alterado.
@@ -29,14 +29,14 @@ features:
     details: Instruções de instalação e um guia de uso completo, atualizados a cada versão, em seis idiomas.
 ---
 
-## Apps {#apps}
+## Aplicativos {#apps}
 
 <AppCatalog />
 
 ## Sobre este site
 
-Este site é o ponto oficial de distribuição e documentação dos apps para macOS de **Iván Amat**.
-O código-fonte dos apps é privado; aqui são publicados os instaladores (`.dmg`), seus checksums e a
+Este site é o ponto oficial de distribuição e documentação dos aplicativos para macOS de **Iván Amat**.
+O código-fonte dos aplicativos é privado; aqui são publicados os instaladores (`.dmg`), seus checksums e a
 documentação para o usuário.
 
 - Os instaladores ficam no [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases), com uma

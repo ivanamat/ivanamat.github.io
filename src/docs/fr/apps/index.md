@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Apps pour macOS · Iván Amat
+title: Applications pour macOS · Iván Amat
 titleTemplate: false
-description: Apps natives pour macOS d’Iván Amat. Téléchargement officiel de la dernière version avec sa somme SHA-256, guide d’installation et guide d’utilisation.
+description: Applications natives pour macOS d’Iván Amat. Téléchargement officiel de la dernière version avec sa somme SHA-256, guide d’installation et guide d’utilisation.
 hero:
-  name: Apps pour macOS
+  name: Applications pour macOS
   text: Des logiciels natifs pour votre Mac
   tagline: Téléchargez la dernière version de chaque app, installez-la en quelques minutes et apprenez à en tirer le meilleur parti grâce à son guide d’utilisation.
   image:
@@ -12,7 +12,7 @@ hero:
     alt: AMAT
   actions:
     - theme: brand
-      text: Voir les apps
+      text: Voir les applications
       link: '#apps'
     - theme: alt
       text: Toutes les versions
@@ -20,7 +20,7 @@ hero:
 features:
   - icon: 💻
     title: Conçues pour macOS
-    details: Des apps natives écrites en Swift, SwiftUI et AppKit, qui suivent les Human Interface Guidelines et les couleurs du système.
+    details: Des applications natives écrites en Swift, SwiftUI et AppKit, qui suivent les Human Interface Guidelines et les couleurs du système.
   - icon: ⬇️
     title: Téléchargements officiels
     details: Chaque version est publiée ici avec sa somme SHA-256, pour que vous puissiez vérifier que l’installeur n’a pas été modifié.
@@ -29,14 +29,14 @@ features:
     details: Instructions d’installation et guide d’utilisation complet, mis à jour à chaque version, en six langues.
 ---
 
-## Apps {#apps}
+## Applications {#apps}
 
 <AppCatalog />
 
 ## À propos de ce site
 
-Ce site est le point officiel de distribution et de documentation des apps pour macOS
-d’**Iván Amat**. Le code source des apps est privé ; c’est ici que sont publiés les installeurs (`.dmg`),
+Ce site est le point officiel de distribution et de documentation des applications pour macOS
+d’**Iván Amat**. Le code source des applications est privé ; c’est ici que sont publiés les installeurs (`.dmg`),
 leurs sommes de contrôle et la documentation pour l’utilisateur.
 
 - Les installeurs sont hébergés sur [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases),

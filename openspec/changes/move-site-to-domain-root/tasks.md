@@ -42,6 +42,10 @@
 - [x] 8.2 File Transfer y Sitemap Generator: `distribute.yml` con `publisher-v2.0.0`, URL nuevas en README, CHANGELOG, guías, `changelog.py` y `release.yml`; en File Transfer, la URL de `UserManualView.swift`.
 - [x] 8.3 Prueba de principio a fin: **Distribute** con la versión vigente de cada app (idempotente).
 
+## 8b. Aplicaciones (H-40)
+- [x] 8b.1 Catálogo recuperado en `/<idioma>/apps/all` («Todas las aplicaciones», primero en la barra lateral); la portada de las apps sigue en `/<idioma>/apps/`.
+- [x] 8b.2 «Aplicaciones para macOS» en el menú y plural «apps» traducido en es, fr, de y pt; redirección de `/macos/<idioma>/apps/` al catálogo.
+
 ## 9. Cierre
 - [x] 9.1 Archivar `ivanamat.github.io-old`.
 - [x] 9.2 `CLAUDE.md` común, memoria y remoto git local.

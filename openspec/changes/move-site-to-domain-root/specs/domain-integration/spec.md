@@ -4,9 +4,13 @@
 El menú principal de todas las páginas del sitio DEBE (MUST) ser:
 - «Inicio» (`/<idioma>/`);
 - «Publicaciones» (`/<idioma>/posts/`);
-- «Apps para macOS» (`/<idioma>/apps/`).
+- «Aplicaciones para macOS» (`/<idioma>/apps/`).
 
 Los elementos van en ese orden, con los textos de `NAV` en el idioma de la página. Si en el futuro se publica otra web en el dominio, su menú DEBE (MUST) ser idéntico, y un elemento nuevo se añade en todas a la vez.
+
+#### Scenario: Textos del menú en cada idioma
+- **WHEN** el visitante abre una página en francés, alemán, portugués, chino o inglés
+- **THEN** el tercer elemento dice «Applications pour macOS», «Anwendungen für macOS», «Aplicativos para macOS», «macOS 应用» o «macOS apps»
 
 #### Scenario: Ir a la portada desde el hub en francés
 - **GIVEN** una página de `/fr/apps/`
@@ -20,7 +24,7 @@ Los elementos van en ese orden, con los textos de `NAV` en el idioma de la pági
 
 #### Scenario: Mismo menú en la portada y en el hub
 - **WHEN** el visitante compara la cabecera de `/es/`, `/es/posts/` y `/es/apps/`
-- **THEN** las tres muestran exactamente «Inicio», «Publicaciones» y «Apps para macOS», en ese orden
+- **THEN** las tres muestran exactamente «Inicio», «Publicaciones» y «Aplicaciones para macOS», en ese orden
 
 ### Requirement: Preferencias compartidas en el dominio
 El sitio DEBE (MUST) guardar el idioma, el consentimiento de cookies y la apariencia con las claves de `localStorage` `hub-lang`, `hub-consent` y `vitepress-theme-appearance`, las mismas de antes de la migración, de modo que las elecciones ya hechas se conserven y valgan en todas las secciones.

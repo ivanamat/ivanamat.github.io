@@ -47,7 +47,7 @@ renommez pas.
 ## Si macOS bloque la première ouverture {#gatekeeper}
 
 Tant que l’app n’a pas de certificat **Apple Developer ID**, les versions sont **signées ad hoc** et
-**non notarisées**. macOS (Gatekeeper) n’ouvre directement les apps téléchargées sur Internet que si
+**non notarisées**. macOS (Gatekeeper) n’ouvre directement les applications téléchargées sur Internet que si
 Apple les a vérifiées. L’avertissement ne signifie pas que l’app est dangereuse, mais qu’**Apple ne
 l’a pas vérifiée**.
 
@@ -78,7 +78,7 @@ xattr -cr /Applications/AMATSitemapGenerator.app
 ```
 
 `xattr -cr` ne supprime que les attributs étendus de cette app (dont `com.apple.quarantine`). Il ne
-désactive Gatekeeper pour rien d’autre. Ne le faites qu’avec des apps d’une source de confiance.
+désactive Gatekeeper pour rien d’autre. Ne le faites qu’avec des applications d’une source de confiance.
 
 ## Vérifier le téléchargement
 
@@ -108,7 +108,7 @@ donnée entre les sessions : il n’y a rien à migrer.
       avec votre mot de passe ou Touch ID.
 
 ::: info Le Terminal ne peut pas supprimer le conteneur
-macOS protège les conteneurs des apps, même contre `sudo` : `rm` répond *Operation not permitted*.
+macOS protège les conteneurs des applications, même contre `sudo` : `rm` répond *Operation not permitted*.
 Supprimez-le depuis le Finder ou, si vous préférez le Terminal, accordez-lui d’abord l’**Accès complet
 au disque** dans **Réglages Système → Confidentialité et sécurité**.
 :::

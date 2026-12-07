@@ -23,11 +23,11 @@ export const SITES = { home: '/' } as const
 
 /** Textos del menú principal (NAV), en los seis idiomas. */
 export const NAV_TEXT: Record<LangCode, { home: string; posts: string; macos: string }> = {
-  es: { home: 'Inicio', posts: 'Publicaciones', macos: 'Apps para macOS' },
+  es: { home: 'Inicio', posts: 'Publicaciones', macos: 'Aplicaciones para macOS' },
   en: { home: 'Home', posts: 'Posts', macos: 'macOS apps' },
-  fr: { home: 'Accueil', posts: 'Publications', macos: 'Apps pour macOS' },
-  de: { home: 'Startseite', posts: 'Beiträge', macos: 'Apps für macOS' },
-  pt: { home: 'Início', posts: 'Publicações', macos: 'Apps para macOS' },
+  fr: { home: 'Accueil', posts: 'Publications', macos: 'Applications pour macOS' },
+  de: { home: 'Startseite', posts: 'Beiträge', macos: 'Anwendungen für macOS' },
+  pt: { home: 'Início', posts: 'Publicações', macos: 'Aplicativos para macOS' },
   zh: { home: '首页', posts: '文章', macos: 'macOS 应用' },
 }
 

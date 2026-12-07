@@ -28,6 +28,8 @@ test('cada redirección lleva a una página que existe', () => {
 test('rutas concretas', () => {
   assert.equal(map.get('/macos/'), '/')
   assert.equal(map.get('/macos/de/'), '/de/apps/')
+  assert.equal(map.get('/macos/es/apps/'), '/es/apps/all')
+  assert.ok(!map.has('/macos/es/apps/all'))
   assert.equal(map.get('/macos/fr/apps/macos-file-transfer-client/user_guide'), '/fr/apps/macos-file-transfer-client/user_guide')
   assert.equal(map.get('/macos/es/apps/macos-file-transfer-client/download'), '/es/apps/macos-file-transfer-client/download')
   assert.equal(map.get('/macos/de/privacy'), '/de/privacy')

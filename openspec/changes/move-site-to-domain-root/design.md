@@ -30,6 +30,7 @@ repo archivado.
 |---|---|
 | `/macos/` | `/` (redirige al idioma) |
 | `/macos/<idioma>/` | `/<idioma>/apps/` |
+| `/macos/<idioma>/apps/` (catálogo) | `/<idioma>/apps/all` («Todas las aplicaciones») |
 | `/macos/<idioma>/apps/<ruta>` | `/<idioma>/apps/<ruta>` |
 | `/macos/<idioma>/privacy` | `/<idioma>/privacy` |
 | `/macos/assets/<ruta>` | `/assets/<ruta>` |
@@ -67,6 +68,16 @@ la primera parte de la ruta tras el idioma:
 Una sección nueva se mide sola, sin tocar el código ni Google. El nombre del parámetro no cambia, así
 que Tag Manager y la dimensión de GA4 siguen igual; solo se renombra la dimensión visible, de «Web»
 a «Sección». Los datos anteriores conservan `home` y `macos`.
+
+## H-40: «Aplicaciones» en vez de «Apps»
+Por decisión del usuario (8 de diciembre de 2026):
+- El menú principal dice «Aplicaciones para macOS» y lleva a la portada de las apps (`/<idioma>/apps/`),
+  la antigua portada del hub.
+- La barra lateral empieza por «Todas las aplicaciones», que lleva al catálogo (`/<idioma>/apps/all`),
+  la antigua página `/macos/<idioma>/apps/`.
+- En español, el plural «apps» pasa a «aplicaciones» en los textos del sitio; en francés,
+  «applications»; en alemán, «Anwendungen»; en portugués, «aplicativos». El inglés y el chino no
+  cambian. No se toca el singular «app» ni las guías de uso, que vienen de los repos de las apps.
 
 ## Corte
 1. Todo se prepara en una rama y se comprueba en local, incluidas todas las redirecciones.

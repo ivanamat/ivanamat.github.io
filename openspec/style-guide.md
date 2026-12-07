@@ -88,9 +88,9 @@ día se publica otra web bajo el dominio, cumple estas normas (H-32, H-33, H-35)
 - **Seis idiomas** (`es`, `en`, `fr`, `de`, `pt`, `zh`) con las mismas páginas en cada uno, y una raíz que
   redirige al idioma guardado o al del navegador (inglés si no es ninguno).
 - **`domain.mts`** copiado literalmente: idiomas, textos de la cabecera y claves de `localStorage`.
-- **Mismo menú principal (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», en ese orden y en el
+- **Mismo menú principal (H-35):** «Inicio», «Publicaciones» y «Aplicaciones para macOS», en ese orden y en el
   idioma de la página. Sale solo de `NAV` en `domain.mts`; ninguna sección añade elementos propios a la
-  cabecera (lo propio va en su barra lateral, como «Apps» en las apps). Un elemento nuevo se añade a
+  cabecera (lo propio va en su barra lateral, como «Todas las aplicaciones» en las apps). Un elemento nuevo se añade a
   `NAV` (y a todas las webs del dominio a la vez, si hubiera más de una); el test del menú falla si la
   cabecera no coincide.
 - **Preferencias compartidas:** idioma (`hub-lang`), cookies (`hub-consent`) y apariencia

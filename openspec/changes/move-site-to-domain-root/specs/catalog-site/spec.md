@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Portada con propósito y catálogo
-El sitio DEBE (MUST) tener en `/<idioma>/apps/` una portada de las apps por idioma que explique para qué sirve (descargar y aprender a usar las apps de macOS del autor) y muestre el catálogo de todas las apps registradas en `src/apps/*/app.json` (excepto `_template`), con nombre, icono, descripción corta, versión vigente y accesos a la instalación y a la guía.
+El sitio DEBE (MUST) tener en `/<idioma>/apps/`, destino de «Aplicaciones para macOS» en el menú principal, la portada de las apps por idioma que explique para qué sirve (descargar y aprender a usar las apps de macOS del autor) y muestre el catálogo de todas las apps registradas en `src/apps/*/app.json` (excepto `_template`), con nombre, icono, descripción corta, versión vigente y accesos a la instalación y a la guía.
 
 #### Scenario: Catálogo generado desde los datos
 - **GIVEN** dos carpetas de app con su `app.json` válido
@@ -51,12 +51,12 @@ El sitio DEBE (MUST) desplegarse en GitHub Pages en la raíz del dominio (`https
 - **THEN** la compilación falla y no se despliega nada
 
 ### Requirement: Catálogo en la barra lateral
-La barra lateral de las páginas de apps DEBE (MUST) mostrar «Apps» como primer elemento, encima de las apps. Enlaza al catálogo del idioma actual (`/<idioma>/apps/`). El menú principal no incluye este enlace.
+La barra lateral de las páginas de apps DEBE (MUST) mostrar «Todas las aplicaciones» (traducido en cada idioma; «All apps» en inglés) como primer elemento, encima de las apps. Enlaza al catálogo del idioma actual, `/<idioma>/apps/all`, una página con la barra lateral, el título del mismo nombre, una frase y las tarjetas de las apps. El menú principal no incluye este enlace.
 
 #### Scenario: Volver al catálogo desde una guía
 - **GIVEN** la guía de uso de una app en `/es/apps/`
-- **WHEN** el visitante pulsa «Apps» en la parte superior de la barra lateral
-- **THEN** llega a `/es/apps/`, el catálogo con todas las apps
+- **WHEN** el visitante pulsa «Todas las aplicaciones» en la parte superior de la barra lateral
+- **THEN** llega a `/es/apps/all`, el catálogo con todas las apps, sin perder la barra lateral
 
 ## ADDED Requirements
 
@@ -75,6 +75,10 @@ Cada URL publicada antes en `https://ivanamat.github.io/macos/` DEBE (MUST) segu
 #### Scenario: Portada antigua del hub
 - **WHEN** alguien abre `https://ivanamat.github.io/macos/de/`
 - **THEN** llega a `https://ivanamat.github.io/de/apps/`
+
+#### Scenario: Catálogo antiguo
+- **WHEN** alguien abre `https://ivanamat.github.io/macos/es/apps/`
+- **THEN** llega a `https://ivanamat.github.io/es/apps/all`
 
 #### Scenario: Redirección que falta
 - **GIVEN** una URL del sitemap publicado antes de la migración sin su redirección

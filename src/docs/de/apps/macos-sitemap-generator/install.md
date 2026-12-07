@@ -46,7 +46,7 @@ wenn der Finder alle Dateierweiterungen anzeigt. Benenne sie nicht um.
 ## Wenn macOS das erste Öffnen blockiert {#gatekeeper}
 
 Solange die App kein **Apple Developer ID**-Zertifikat hat, sind die Versionen **ad hoc signiert**
-und **nicht notarisiert**. macOS (Gatekeeper) öffnet aus dem Internet geladene Apps nur dann direkt,
+und **nicht notarisiert**. macOS (Gatekeeper) öffnet aus dem Internet geladene Anwendungen nur dann direkt,
 wenn Apple sie geprüft hat. Die Warnung bedeutet nicht, dass die App schädlich ist, sondern dass
 **Apple sie nicht geprüft hat**.
 
@@ -77,7 +77,7 @@ xattr -cr /Applications/AMATSitemapGenerator.app
 ```
 
 `xattr -cr` entfernt nur die erweiterten Attribute dieser App (einschließlich
-`com.apple.quarantine`). Gatekeeper wird für nichts anderes deaktiviert. Mach das nur mit Apps aus
+`com.apple.quarantine`). Gatekeeper wird für nichts anderes deaktiviert. Mach das nur mit Anwendungen aus
 einer vertrauenswürdigen Quelle.
 
 ## Download prüfen
@@ -108,7 +108,7 @@ Sitzungen keine Daten, es gibt also nichts zu übernehmen.
       deinem Passwort oder Touch ID.
 
 ::: info Das Terminal kann den Container nicht löschen
-macOS schützt die Container von Apps, sogar vor `sudo`: `rm` antwortet *Operation not permitted*.
+macOS schützt die Container von Anwendungen, sogar vor `sudo`: `rm` antwortet *Operation not permitted*.
 Lösch ihn im Finder oder gib dem Terminal zuerst **Festplattenvollzugriff** unter
 **Systemeinstellungen → Datenschutz & Sicherheit**.
 :::

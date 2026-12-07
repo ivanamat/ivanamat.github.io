@@ -41,7 +41,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · Software para macOS',
     description: "Iván Amat desarrolla apps nativas para macOS y las comparte: descargas, instalación y guías de uso en seis idiomas.",
     home: 'Inicio',
-    apps: 'Apps',
+    apps: 'Todas las aplicaciones',
     appPage: 'Presentación',
     install: 'Instalación',
     guide: 'Guía de uso',
@@ -79,7 +79,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · Software for macOS',
     description: "Iván Amat builds native macOS apps and shares them: downloads, installation steps and user guides in six languages.",
     home: 'Home',
-    apps: 'Apps',
+    apps: 'All apps',
     appPage: 'Overview',
     install: 'Installation',
     guide: 'User guide',
@@ -117,7 +117,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · Logiciels pour macOS',
     description: "Iván Amat développe des apps natives pour macOS et les partage : téléchargements, installation et guides d’utilisation en six langues.",
     home: 'Accueil',
-    apps: 'Apps',
+    apps: 'Toutes les applications',
     appPage: 'Présentation',
     install: 'Installation',
     guide: 'Guide d’utilisation',
@@ -155,7 +155,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · Software für macOS',
     description: "Iván Amat entwickelt native macOS-Apps und teilt sie: Downloads, Installationsanleitungen und Benutzerhandbücher in sechs Sprachen.",
     home: 'Startseite',
-    apps: 'Apps',
+    apps: 'Alle Anwendungen',
     appPage: 'Übersicht',
     install: 'Installation',
     guide: 'Benutzerhandbuch',
@@ -193,7 +193,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · Software para macOS',
     description: "Iván Amat desenvolve apps nativos para macOS e os compartilha: downloads, instalação e guias de uso em seis idiomas.",
     home: 'Início',
-    apps: 'Apps',
+    apps: 'Todos os aplicativos',
     appPage: 'Apresentação',
     install: 'Instalação',
     guide: 'Guia de uso',
@@ -231,7 +231,7 @@ export const ui: Record<string, LocaleUI> = {
     title: 'Iván Amat · macOS 软件',
     description: "Iván Amat 开发原生 macOS 应用并免费分享：提供下载、安装说明和使用指南，支持六种语言，并随每个版本持续更新。",
     home: '首页',
-    apps: '应用',
+    apps: '所有应用',
     appPage: '概览',
     install: '安装',
     guide: '使用指南',
@@ -269,8 +269,9 @@ export const languages = Object.keys(ui)
 
 function sidebar(code: string, apps: AppData[]): DefaultTheme.SidebarItem[] {
   const t = ui[code]
-  // «Apps» (el catálogo) arriba del todo, encima de las apps (catalog-site, H-35).
-  return [{ text: t.apps, link: `/${code}/apps/` }, ...apps.map((app) => ({
+  // «Todas las aplicaciones» (el catálogo, /<idioma>/apps/all) arriba del todo, encima de las apps
+  // (catalog-site, H-35). La portada de las apps (/<idioma>/apps/) es la del menú principal.
+  return [{ text: t.apps, link: `/${code}/apps/all` }, ...apps.map((app) => ({
     text: app.name,
     collapsed: false,
     items: [

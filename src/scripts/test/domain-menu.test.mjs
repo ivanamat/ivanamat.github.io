@@ -14,10 +14,15 @@ test('la cabecera de cada idioma es NAV, en el mismo orden', () => {
   }
 })
 
+test('textos del menú y de la barra lateral', () => {
+  assert.deepEqual(LANG_CODES.map((c) => locales[c].themeConfig.nav[2].text), ['Aplicaciones para macOS', 'macOS apps', 'Applications pour macOS', 'Anwendungen für macOS', 'Aplicativos para macOS', 'macOS 应用'])
+  assert.deepEqual(LANG_CODES.map((c) => locales[c].themeConfig.sidebar[`/${c}/apps/`][0].text), ['Todas las aplicaciones', 'All apps', 'Toutes les applications', 'Alle Anwendungen', 'Todos os aplicativos', '所有应用'])
+})
+
 test('enlaces de la cabecera: inicio, publicaciones y apps, todos relativos', () => {
   const nav = locales.fr.themeConfig.nav
   assert.deepEqual(nav.map((n) => n.link), ['/fr/', '/fr/posts/', '/fr/apps/'])
-  assert.deepEqual(locales.es.themeConfig.nav.map((n) => n.text), ['Inicio', 'Publicaciones', 'Apps para macOS'])
+  assert.deepEqual(locales.es.themeConfig.nav.map((n) => n.text), ['Inicio', 'Publicaciones', 'Aplicaciones para macOS'])
   assert.equal(nav[0].activeMatch, '^/fr/$')
   assert.equal(nav[2].activeMatch, '^/fr/apps/')
   assert.ok(nav.every((n) => !n.target))
@@ -34,10 +39,10 @@ test('sección de la analítica (H-39)', () => {
   assert.equal(sectionOf('/es/proyectos/x'), 'proyectos')
 })
 
-test('«Apps» es el primer elemento de la barra lateral y lleva al catálogo', () => {
+test('«Todas las aplicaciones» es el primer elemento de la barra lateral y lleva al catálogo', () => {
   for (const code of LANG_CODES) {
     const sidebar = locales[code].themeConfig.sidebar[`/${code}/apps/`]
-    assert.equal(sidebar[0].link, `/${code}/apps/`, code)
+    assert.equal(sidebar[0].link, `/${code}/apps/all`, code)
     assert.equal(sidebar[0].items, undefined)
     assert.ok(sidebar.length > 1)
   }
