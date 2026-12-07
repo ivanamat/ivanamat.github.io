@@ -295,9 +295,10 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
           title: t.title,
           description: t.description,
           themeConfig: {
-            // Cabecera común del dominio (domain-integration, H-33): portada, este hub y su catálogo.
+            // Cabecera común del dominio (domain-integration, H-33, H-34): portada, publicaciones, este hub y su catálogo.
             nav: [
               { text: NAV_TEXT[code as LangCode].home, link: `${ORIGIN}/${code}/`, target: '_self', rel: '' },
+              { text: NAV_TEXT[code as LangCode].posts, link: `${ORIGIN}/${code}/posts/`, target: '_self', rel: '' },
               { text: NAV_TEXT[code as LangCode].macos, link: `/${code}/`, activeMatch: `^/${code}/$` },
               { text: t.apps, link: `/${code}/apps/`, activeMatch: `^/${code}/apps/` },
             ],

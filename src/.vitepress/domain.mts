@@ -21,14 +21,14 @@ export const DEFAULT_LANG: LangCode = 'en'
 /** Webs del dominio: ruta base de cada una. */
 export const SITES = { home: '/', macos: '/macos/' } as const
 
-/** Textos de la cabecera común (mismos enlaces en todas las webs). */
-export const NAV_TEXT: Record<LangCode, { home: string; macos: string }> = {
-  es: { home: 'Iván Amat', macos: 'Apps para macOS' },
-  en: { home: 'Iván Amat', macos: 'macOS apps' },
-  fr: { home: 'Iván Amat', macos: 'Apps pour macOS' },
-  de: { home: 'Iván Amat', macos: 'Apps für macOS' },
-  pt: { home: 'Iván Amat', macos: 'Apps para macOS' },
-  zh: { home: 'Iván Amat', macos: 'macOS 应用' },
+/** Textos de la cabecera común: portada, publicaciones y apps para macOS, en ese orden (H-33, H-34). */
+export const NAV_TEXT: Record<LangCode, { home: string; posts: string; macos: string }> = {
+  es: { home: 'Iván Amat', posts: 'Publicaciones', macos: 'Apps para macOS' },
+  en: { home: 'Iván Amat', posts: 'Posts', macos: 'macOS apps' },
+  fr: { home: 'Iván Amat', posts: 'Publications', macos: 'Apps pour macOS' },
+  de: { home: 'Iván Amat', posts: 'Beiträge', macos: 'Apps für macOS' },
+  pt: { home: 'Iván Amat', posts: 'Publicações', macos: 'Apps para macOS' },
+  zh: { home: 'Iván Amat', posts: '文章', macos: 'macOS 应用' },
 }
 
 /** Claves de localStorage compartidas por todo el dominio (mismo origen). */
