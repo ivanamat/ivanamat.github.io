@@ -18,7 +18,7 @@ description: Configuration requise, téléchargement de la dernière version et 
 <!-- Bloc généré automatiquement à chaque version ; ne le modifiez pas à la main. -->
 
 - Aucune version n’a encore été publiée.
-- [Toutes les versions](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [Toutes les versions](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

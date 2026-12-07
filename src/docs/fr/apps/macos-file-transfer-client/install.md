@@ -25,9 +25,9 @@ pouvez la changer dans les Réglages.
 <!-- Bloc généré automatiquement à chaque version ; ne le modifiez pas à la main. -->
 
 - **Version:** 0.2.0 (publiée le 2026-12-07)
-- **Téléchargement:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
+- **Téléchargement:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
 - **SHA-256:** `6adeea25861d7eeaa2df3383bfe45a3a9540c3dca43886f481202840f4b27178`
-- [Toutes les versions](https://github.com/ivanamat/macos/releases?q=macos-file-transfer-client-v&expanded=true)
+- [Toutes les versions](https://github.com/ivanamat/ivanamat.github.io/releases?q=macos-file-transfer-client-v&expanded=true)
 
 <!-- download:end -->
 

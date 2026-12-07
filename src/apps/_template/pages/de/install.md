@@ -18,7 +18,7 @@ description: Voraussetzungen, Download der neuesten Version und Installation von
 <!-- Block wird bei jeder Version automatisch erzeugt; bitte nicht von Hand bearbeiten. -->
 
 - Es wurde noch keine Version veröffentlicht.
-- [Alle Versionen](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [Alle Versionen](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

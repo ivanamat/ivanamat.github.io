@@ -36,7 +36,7 @@ Tools.
 
 - macOS 15 Sequoia or later, on an Apple silicon or Intel Mac.
 - Download the latest version and install it by following the
-  [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install),
+  [installation page](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install),
   which also explains how to open it the first time if macOS blocks it.
 
 The app file is called `AMATSitemapGenerator.app`, with no spaces, so Terminal paths don't need
@@ -224,5 +224,5 @@ Saving and exporting are disabled while a crawl is running.
 | The crawl is slow | robots.txt sets a `Crawl-delay` (the log says so) or the server responds slowly. Raise concurrent requests if the server can handle it. |
 | «The limit of N pages was reached» | Raise «Max. pages» and crawl again. |
 | Timeout errors | Raise «Timeout» or lower concurrent requests. |
-| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install). |
+| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install). |
 | The site's `.gz` sitemaps aren't read | Compressed sitemaps aren't supported as seeds; pages are still discovered by following links. |

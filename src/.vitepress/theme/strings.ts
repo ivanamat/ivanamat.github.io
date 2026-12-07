@@ -4,6 +4,11 @@ import { computed } from 'vue'
 
 const strings = {
   es: {
+    postPublished: 'Publicado el',
+    postBy: 'Por',
+    postRead: 'Leer',
+    postRss: 'Suscríbete por RSS',
+    postEmpty: 'Aún no hay publicaciones.',
     install: 'Instalar',
     guide: 'Guía de uso',
     comingSoon: 'Próximamente',
@@ -28,6 +33,11 @@ const strings = {
     consentReject: 'Rechazar',
   },
   en: {
+    postPublished: 'Published on',
+    postBy: 'By',
+    postRead: 'Read',
+    postRss: 'Subscribe via RSS',
+    postEmpty: 'No posts yet.',
     install: 'Install',
     guide: 'User guide',
     comingSoon: 'Coming soon',
@@ -52,6 +62,11 @@ const strings = {
     consentReject: 'Reject',
   },
   fr: {
+    postPublished: 'Publié le',
+    postBy: 'Par',
+    postRead: 'Lire',
+    postRss: 'S’abonner par RSS',
+    postEmpty: 'Aucune publication pour l’instant.',
     install: 'Installer',
     guide: 'Guide d’utilisation',
     comingSoon: 'Bientôt disponible',
@@ -76,6 +91,11 @@ const strings = {
     consentReject: 'Refuser',
   },
   de: {
+    postPublished: 'Veröffentlicht am',
+    postBy: 'Von',
+    postRead: 'Lesen',
+    postRss: 'Per RSS abonnieren',
+    postEmpty: 'Noch keine Beiträge.',
     install: 'Installieren',
     guide: 'Benutzerhandbuch',
     comingSoon: 'Demnächst',
@@ -100,6 +120,11 @@ const strings = {
     consentReject: 'Ablehnen',
   },
   pt: {
+    postPublished: 'Publicado em',
+    postBy: 'Por',
+    postRead: 'Ler',
+    postRss: 'Assine por RSS',
+    postEmpty: 'Ainda não há publicações.',
     install: 'Instalar',
     guide: 'Guia de uso',
     comingSoon: 'Em breve',
@@ -124,6 +149,11 @@ const strings = {
     consentReject: 'Recusar',
   },
   zh: {
+    postPublished: '发布于',
+    postBy: '作者',
+    postRead: '阅读',
+    postRss: '通过 RSS 订阅',
+    postEmpty: '暂无文章。',
     install: '安装',
     guide: '使用指南',
     comingSoon: '即将推出',

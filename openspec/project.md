@@ -1,12 +1,13 @@
-# Proyecto: macOS apps hub (`ivanamat/macos`)
+# Proyecto: sitio de Iván Amat y hub de apps para macOS (`ivanamat/ivanamat.github.io`)
 
 > Contexto del proyecto para OpenSpec. El comportamiento vigente está en `openspec/specs/`; los
 > cambios en curso, en `openspec/changes/`.
 
 ## 1. Propósito y alcance
 
-Repositorio **público** que actúa como hub de **distribución** y **documentación** de las apps de
-macOS de Iván Amat:
+Repositorio **público** del sitio https://ivanamat.github.io/ (inicio, publicaciones y apps), que actúa
+también como hub de **distribución** y **documentación** de las apps de macOS de Iván Amat. Hasta el 7
+de diciembre de 2026 se llamaba `ivanamat/macos` y el sitio estaba en `/macos/` (H-36, H-37):
 
 - **GitHub Releases** alojan los instaladores (`.dmg`) y sus sumas `SHA256SUMS.txt`.
 - **GitHub Pages** publica un sitio estático en seis idiomas con el catálogo de apps y, por cada app, la
@@ -41,7 +42,7 @@ Autor: Iván Amat. Licencia: todos los derechos reservados.
 | Sitio | VitePress (Node LTS), i18n con carpetas por idioma |
 | Despliegue | GitHub Pages con `actions/deploy-pages` (fuente: GitHub Actions) |
 | Automatización | GitHub Actions + `gh` CLI + scripts Node (`src/scripts/`) |
-| Credencial entre repos | GitHub App «Iván Amat - macOS», instalada solo en `ivanamat/macos` |
+| Credencial entre repos | GitHub App «Iván Amat - macOS», instalada solo en `ivanamat/ivanamat.github.io` |
 | Especificaciones | OpenSpec (`schema: spec-driven`) |
 | Estilo visual | `openspec/style-guide.md`: obligatorio para este sitio y referencia para cualquier otro desarrollo web |
 | SEO | `src/.vitepress/seo.mts` (canonical, hreflang, Open Graph, JSON-LD) y `npm run check:seo` |

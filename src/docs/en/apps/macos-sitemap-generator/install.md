@@ -23,9 +23,9 @@ The app is currently available in **Spanish** only.
 <!-- Block generated automatically on every release; do not edit it by hand. -->
 
 - **Version:** 0.1.0 (released on 2026-12-05)
-- **Download:** [AMAT-Sitemap-Generator-0.1.0.dmg](https://github.com/ivanamat/macos/releases/download/macos-sitemap-generator-v0.1.0/AMAT-Sitemap-Generator-0.1.0.dmg)
+- **Download:** [AMAT-Sitemap-Generator-0.1.0.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-sitemap-generator-v0.1.0/AMAT-Sitemap-Generator-0.1.0.dmg)
 - **SHA-256:** `7add35574b5f43411573ef33ee43a65c3c9a5117b85adc30716a6a67e34d7eb9`
-- [All releases](https://github.com/ivanamat/macos/releases?q=macos-sitemap-generator-v&expanded=true)
+- [All releases](https://github.com/ivanamat/ivanamat.github.io/releases?q=macos-sitemap-generator-v&expanded=true)
 
 <!-- download:end -->
 

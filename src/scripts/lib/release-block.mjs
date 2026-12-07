@@ -2,7 +2,7 @@
 // puro, legible también en github.com (catalog-site: «Legible en GitHub»). Lo regenera la automatización.
 import { visiblePrerelease } from './semver.mjs'
 
-export const RELEASES_URL = 'https://github.com/ivanamat/macos/releases'
+export const RELEASES_URL = 'https://github.com/ivanamat/ivanamat.github.io/releases'
 export const START = '<!-- download:start -->'
 export const END = '<!-- download:end -->'
 

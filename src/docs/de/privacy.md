@@ -5,14 +5,14 @@ description: Welche Daten diese Website misst, mit welchen Tools und Cookies, au
 
 # Datenschutz und Cookies
 
-Diese Seite erklärt, welche Daten erhoben werden, wenn du **ivanamat.github.io** (die Startseite, die macOS-Apps unter `/macos/` und jede andere Website der
+Diese Seite erklärt, welche Daten erhoben werden, wenn du **ivanamat.github.io** (die Startseite, die Beiträge, die macOS-Apps und jeden anderen Bereich der
 Domain; deine Cookie-Entscheidung gilt für alle) besuchst,
 wofür sie verwendet werden und wie du darüber entscheiden kannst.
 
 ## Verantwortlicher
 
 Die Website wird von **Iván Amat** veröffentlicht. Bei Fragen zum Datenschutz eröffne ein
-[Issue auf GitHub](https://github.com/ivanamat/macos/issues).
+[Issue auf GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
 
 ## Was gemessen wird und warum
 

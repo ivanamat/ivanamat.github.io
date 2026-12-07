@@ -20,12 +20,12 @@ function* walk(dir) {
   }
 }
 
-/** Copia assets/{brand,apps} → <publicDir>/assets y escribe el manifiesto web. Devuelve las rutas copiadas. */
+/** Copia assets/{brand,apps,posts} → <publicDir>/assets y escribe el manifiesto web. Devuelve las rutas copiadas. */
 export function syncAssets(root, publicDir = join(root, 'docs/public')) {
   const dest = join(publicDir, 'assets')
   rmSync(dest, { recursive: true, force: true })
   const copied = []
-  for (const top of ['brand', 'apps']) {
+  for (const top of ['brand', 'apps', 'posts']) {
     const src = join(root, 'assets', top)
     if (!existsSync(src)) continue
     for (const file of walk(src)) {
@@ -40,10 +40,10 @@ export function syncAssets(root, publicDir = join(root, 'docs/public')) {
     ['brand/favicon/icon-192.png', '192x192', 'any'],
     ['brand/favicon/icon-512.png', '512x512', 'any'],
     ['brand/favicon/icon-maskable-512.png', '512x512', 'maskable'],
-  ].filter(([p]) => icon(p)).map(([p, sizes, purpose]) => ({ src: `assets/${p}`, sizes, type: 'image/png', purpose }))
+  ].filter(([p]) => icon(p)).map(([p, sizes, purpose]) => ({ src: `/assets/${p}`, sizes, type: 'image/png', purpose }))
   mkdirSync(publicDir, { recursive: true })
   writeFileSync(join(publicDir, 'site.webmanifest'), JSON.stringify({
-    name: 'Iván Amat · macOS apps', short_name: 'macOS apps', start_url: './', scope: './',
+    name: 'Iván Amat', short_name: 'Iván Amat', start_url: '/', scope: '/',
     display: 'standalone', theme_color: '#C63F55', background_color: '#FFFFFF', icons,
   }, null, 2) + '\n')
   return copied.sort()

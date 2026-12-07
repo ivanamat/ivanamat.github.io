@@ -24,9 +24,9 @@ macOS 的语言，你也可以在“设置”中更改。
 <!-- 此区块在每次发布时自动生成，请勿手动编辑。 -->
 
 - **版本:** 0.2.0 (发布于 2026-12-07)
-- **下载:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/macos/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
+- **下载:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
 - **SHA-256:** `6adeea25861d7eeaa2df3383bfe45a3a9540c3dca43886f481202840f4b27178`
-- [所有版本](https://github.com/ivanamat/macos/releases?q=macos-file-transfer-client-v&expanded=true)
+- [所有版本](https://github.com/ivanamat/ivanamat.github.io/releases?q=macos-file-transfer-client-v&expanded=true)
 
 <!-- download:end -->
 

@@ -1,0 +1,5 @@
+# Todo el dominio ivanamat.github.io (un solo sitio desde el 7 de diciembre de 2026).
+User-agent: *
+Allow: /
+
+Sitemap: https://ivanamat.github.io/sitemap.xml

@@ -18,7 +18,7 @@ export function getApp(slug: string): AppData {
   return app
 }
 
-export const RELEASES_URL = 'https://github.com/ivanamat/macos/releases'
+export const RELEASES_URL = 'https://github.com/ivanamat/ivanamat.github.io/releases'
 
 export const downloadUrl = (r: AppRelease) => `${RELEASES_URL}/download/${r.tag}/${r.asset}`
 export const historyUrl = (slug: string) => `${RELEASES_URL}?q=${encodeURIComponent(slug + '-v')}&expanded=true`

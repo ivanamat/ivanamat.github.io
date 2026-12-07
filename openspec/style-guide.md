@@ -1,6 +1,6 @@
 # Guía de estilo visual (referencia para cualquier desarrollo)
 
-Estilo del hub [ivanamat.github.io/macos](https://ivanamat.github.io/macos/). Es la referencia
+Estilo del sitio [ivanamat.github.io](https://ivanamat.github.io/). Es la referencia
 obligatoria para **cualquier** sitio, documentación, página o interfaz web de Iván Amat (decisión
 H-24 del cambio `improve-site-seo-analytics-and-release-sync`). Si el proyecto usa otra tecnología,
 se reproducen los mismos tokens y componentes.
@@ -82,22 +82,21 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 
 ## 8. Normas comunes del dominio ivanamat.github.io
 
-Obligatorias para la portada (`ivanamat/ivanamat.github.io`), el hub (`/macos/`) y cualquier web nueva
-bajo el dominio (H-32, H-33):
+Desde H-36 todo el dominio es un solo sitio, el de este repo (`ivanamat/ivanamat.github.io`). Si algún
+día se publica otra web bajo el dominio, cumple estas normas (H-32, H-33, H-35):
 
 - **Seis idiomas** (`es`, `en`, `fr`, `de`, `pt`, `zh`) con las mismas páginas en cada uno, y una raíz que
   redirige al idioma guardado o al del navegador (inglés si no es ninguno).
 - **`domain.mts`** copiado literalmente: idiomas, textos de la cabecera y claves de `localStorage`.
-- **Mismo menú principal en todas las webs (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», en ese
-  orden y en el idioma de la página. Sale solo de `NAV` en `domain.mts`; ninguna web añade elementos
-  propios a la cabecera (lo propio va en su barra lateral, como «Apps» en el hub). Un elemento nuevo se
-  añade a `NAV` y se copia `domain.mts` a **todos** los repos del dominio a la vez; el test del menú de
-  cada repo falla si su cabecera no coincide. Los enlaces a otras webs son absolutos, en la misma pestaña
-  y sin flecha de enlace externo.
+- **Mismo menú principal (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», en ese orden y en el
+  idioma de la página. Sale solo de `NAV` en `domain.mts`; ninguna sección añade elementos propios a la
+  cabecera (lo propio va en su barra lateral, como «Apps» en las apps). Un elemento nuevo se añade a
+  `NAV` (y a todas las webs del dominio a la vez, si hubiera más de una); el test del menú falla si la
+  cabecera no coincide.
 - **Preferencias compartidas:** idioma (`hub-lang`), cookies (`hub-consent`) y apariencia
-  (`vitepress-theme-appearance`). Lo que se elige en una web vale en todas.
+  (`vitepress-theme-appearance`).
 - **Analítica:** Tag Manager `GTM-PD2KCFR2` con consentimiento denegado por defecto, el mismo aviso de
-  cookies y el evento `hub_page_view` con el parámetro `site` de la web.
-- **Search Console:** la propiedad de prefijo `https://ivanamat.github.io/`. Cada web nueva añade su
-  sitemap al índice de la portada (`SITEMAPS` en `src/scripts/sitemap-index.mjs`).
+  cookies y el evento `hub_page_view` con `site` = sección de la página (H-39).
+- **Search Console:** la propiedad de prefijo `https://ivanamat.github.io/` y un solo `/sitemap.xml`.
+- **Título junto al logotipo:** «Iván Amat».
 - **Privacidad:** una sola política para todo el dominio, enlazada desde el pie de cada web.

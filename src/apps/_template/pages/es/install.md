@@ -18,7 +18,7 @@ description: Requisitos, descarga de la última versión e instalación de __NAM
 <!-- Bloque generado automáticamente en cada versión; no lo edites a mano. -->
 
 - Todavía no hay ninguna versión publicada.
-- [Todas las versiones](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [Todas las versiones](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

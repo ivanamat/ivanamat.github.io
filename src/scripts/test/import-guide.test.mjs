@@ -96,17 +96,17 @@ test('notas: cabecera de instalación y sin enlaces al repo privado', () => {
    Solo es necesario la primera vez. Más detalles en el [README](https://github.com/ivanamat/${slug}/blob/v0.1.0/README.md#instalar-una-versión-sin-firmar).
 [README](https://github.com/ivanamat/${slug}/blob/main/README.md) · [Swift](https://swift.org)`
   const out = sanitizeNotes(notes, { slug })
-  assert.match(out, /^\*\*Instalación \/ Installation:\*\* \[Español\]\(https:\/\/ivanamat\.github\.io\/macos\/es\/apps\/macos-file-transfer-client\/install\)/)
-  assert.ok(out.includes('[guía de uso](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/user_guide)'))
+  assert.match(out, /^\*\*Instalación \/ Installation:\*\* \[Español\]\(https:\/\/ivanamat\.github\.io\/es\/apps\/macos-file-transfer-client\/install\)/)
+  assert.ok(out.includes('[guía de uso](https://ivanamat.github.io/es/apps/macos-file-transfer-client/user_guide)'))
   assert.ok(out.includes(', arquitectura y cómo'))
-  assert.ok(out.includes('[README](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/install#gatekeeper)'))
+  assert.ok(out.includes('[README](https://ivanamat.github.io/es/apps/macos-file-transfer-client/install#gatekeeper)'))
   assert.ok(out.includes('[Swift](https://swift.org)'))
   assert.ok(!new RegExp(`github\\.com/ivanamat/${slug}`).test(out))
 })
 
 test('notas: enlace al README sin ancla → instalación', () => {
   const out = sanitizeNotes(`[README](https://github.com/ivanamat/${slug})`, { slug, lang: 'en' })
-  assert.ok(out.includes('[README](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install)'))
+  assert.ok(out.includes('[README](https://ivanamat.github.io/en/apps/macos-file-transfer-client/install)'))
 })
 
 test('los diagramas ASCII de ventanas se sustituyen por la captura; el resto del código se conserva', async () => {
@@ -144,5 +144,5 @@ test('capturas de una guía con carpeta regional (pt-BR) en la página pt', () =
 
 test('notas: enlaces de instalación en los seis idiomas', () => {
   const out = sanitizeNotes('Notas.', { slug: 'macos-x' })
-  for (const l of ['es', 'en', 'fr', 'de', 'pt', 'zh']) assert.ok(out.includes(`/macos/${l}/apps/macos-x/install)`), l)
+  for (const l of ['es', 'en', 'fr', 'de', 'pt', 'zh']) assert.ok(out.includes(`https://ivanamat.github.io/${l}/apps/macos-x/install)`), l)
 })

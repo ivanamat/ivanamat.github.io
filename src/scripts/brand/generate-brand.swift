@@ -83,9 +83,9 @@ func social() -> Data {
             .kern: size * -0.01,
         ]).draw(at: CGPoint(x: 560, y: y))
     }
-    text("macOS apps", 100, .heavy, 1, 300)
-    text("Iván Amat", 48, .semibold, 0.9, 232)
-    text("ivanamat.github.io/macos", 30, .regular, 0.7, 150)
+    text("Iván Amat", 100, .heavy, 1, 300)
+    text("macOS apps", 48, .semibold, 0.9, 232)
+    text("ivanamat.github.io", 30, .regular, 0.7, 150)
     NSGraphicsContext.current = nil
     return png(ctx)
 }

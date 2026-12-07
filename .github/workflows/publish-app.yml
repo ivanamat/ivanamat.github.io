@@ -1,9 +1,9 @@
 # Publicador reutilizable (H-05): lo llama el repo privado de cada app para publicar una versión en el
-# hub público ivanamat/macos (app-release-mirroring: «Workflow reutilizable de publicación»).
+# hub público ivanamat/ivanamat.github.io, antes ivanamat/macos (app-release-mirroring: «Workflow reutilizable de publicación»).
 #
 #   jobs:
 #     publish:
-#       uses: ivanamat/macos/.github/workflows/publish-app.yml@publisher-v1
+#       uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.0.0
 #       with:
 #         tag: v1.2.0                       # etiqueta de la release del repo privado
 #         app-name: File Transfer
@@ -12,7 +12,7 @@
 #         hub-app-private-key: ${{ secrets.HUB_APP_PRIVATE_KEY }}
 #
 # Se ejecuta en el contexto del repo privado. Su GITHUB_TOKEN (contents: read) solo lee la release y
-# docs/; para escribir en el hub usa un token de 1 hora de la GitHub App, limitado a ivanamat/macos.
+# docs/; para escribir en el hub usa un token de 1 hora de la GitHub App, limitado a ivanamat/ivanamat.github.io.
 # Al hub solo llegan el .dmg, su línea de SHA256SUMS.txt, las guías de uso y las notas saneadas.
 name: Publish app (reusable)
 
@@ -42,7 +42,7 @@ on:
       publisher-ref:
         description: Versión de los scripts del hub (debe coincidir con la de este workflow)
         type: string
-        default: publisher-v1
+        default: publisher-v2
     secrets:
       hub-app-private-key:
         description: Clave privada de la GitHub App del hub (secrets.HUB_APP_PRIVATE_KEY)
@@ -59,7 +59,7 @@ jobs:
     permissions:
       contents: read
     env:
-      HUB: ivanamat/macos
+      HUB: ivanamat/ivanamat.github.io
       SRC_TAG: ${{ inputs.tag }}
       APP_NAME: ${{ inputs.app-name }}
       SLUG_INPUT: ${{ inputs.slug }}
@@ -122,7 +122,7 @@ jobs:
       - name: Scripts del hub
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ivanamat/macos
+          repository: ivanamat/ivanamat.github.io
           ref: ${{ inputs.publisher-ref }}
           path: publish/hub
           sparse-checkout: src/scripts
@@ -168,14 +168,14 @@ jobs:
           node "$WORK/hub/src/scripts/import-guide.mjs" notes "$SLUG" \
             "$WORK/src/notes.md" "$WORK/notes.md" "$NOTES_LANG"
 
-      - name: Token de la GitHub App (solo ivanamat/macos)
+      - name: Token de la GitHub App (solo ivanamat/ivanamat.github.io)
         id: token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ inputs.hub-app-client-id }}
           private-key: ${{ secrets.hub-app-private-key }}
           owner: ivanamat
-          repositories: macos
+          repositories: ivanamat.github.io
           permission-contents: write
 
       - name: Crear o completar la release del hub
@@ -215,5 +215,5 @@ jobs:
           {
             echo "### $APP_NAME $VERSION publicada en el hub"
             echo "- Release: https://github.com/$HUB/releases/tag/$HUB_TAG"
-            echo "- Instalación: https://ivanamat.github.io/macos/es/apps/$SLUG/install"
+            echo "- Instalación: https://ivanamat.github.io/es/apps/$SLUG/install"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -23,8 +23,8 @@ export default defineConfig({
   head: [
     // Primero: consentimiento denegado por defecto y Tag Manager (analytics.mts).
     ['script', {}, analyticsHeadScript()],
-    // Verificación de Search Console (propiedad de prefijo de URL https://ivanamat.github.io/macos/).
-    // Search Console: propiedad del dominio https://ivanamat.github.io/ (H-32) y la anterior de /macos/.
+    // Search Console: propiedad de prefijo de URL https://ivanamat.github.io/ (H-32) y la anterior de
+    // /macos/ (se puede borrar cuando se quiera; su etiqueta no estorba).
     ['meta', { name: 'google-site-verification', content: 'XfhyrERRKWmkM99EHekiFgHanpkBZk6OlSqrRh0PZVk' }],
     ['meta', { name: 'google-site-verification', content: 'SQhih8L5sY3FvMBVHW6-svnjlMQzN71O0R48t2C7kVw' }],
     ['link', { rel: 'icon', sizes: '48x48', href: asset('brand/favicon/favicon.ico') }],
@@ -33,9 +33,7 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: `${base}site.webmanifest` }],
     ['meta', { name: 'theme-color', content: '#C63F55' }],
     ['meta', { name: 'author', content: 'Iván Amat' }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'Iván Amat · macOS apps' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}assets/brand/social/og-image.png` }],
+    ['meta', { property: 'og:site_name', content: 'Iván Amat' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
@@ -48,7 +46,7 @@ export default defineConfig({
       const app = apps.find((a) => a.slug === slug)
       if (!app) throw new Error(`download_app desconocida en ${pageData.relativePath}: ${slug}`)
       if (app.stable) {
-        const url = `https://github.com/ivanamat/macos/releases/download/${app.stable.tag}/${app.stable.asset}`
+        const url = `https://github.com/ivanamat/ivanamat.github.io/releases/download/${app.stable.tag}/${app.stable.asset}`
         pageData.frontmatter.head.push(['meta', { 'http-equiv': 'refresh', content: `0; url=${url}` }])
       }
       noindexUrls.add(pageData.relativePath.replace(/\.md$/, ''))
@@ -56,15 +54,15 @@ export default defineConfig({
     // Canonical, hreflang, Open Graph, Twitter y JSON-LD (seo.mts).
     pageData.frontmatter.head.push(
       ...seoHead(
-        { relativePath: pageData.relativePath, title: pageData.title, description: pageData.description, noindex: Boolean(slug) },
+        { relativePath: pageData.relativePath, title: pageData.title, description: pageData.description, noindex: Boolean(slug) || pageData.isNotFound, frontmatter: pageData.frontmatter },
         { srcDir: siteConfig.srcDir, apps },
       ),
     )
   },
   themeConfig: {
     logo: { src: '/assets/brand/png/logo-tile-64.png', alt: 'AMAT' },
-    siteTitle: 'macOS apps',
-    socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat/macos' }],
+    siteTitle: 'Iván Amat',
+    socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat' }],
     search: { provider: 'local', options: { locales: searchLocales } },
   },
   sitemap: {

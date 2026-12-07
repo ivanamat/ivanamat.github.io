@@ -1,47 +1,36 @@
 ---
 layout: home
-title: Apps für macOS · Iván Amat
+title: "Iván Amat · Software für macOS"
 titleTemplate: false
-description: Native macOS-Apps von Iván Amat. Offizieller Download der neuesten Version mit SHA-256-Prüfsumme, Installationsanleitung und Benutzerhandbuch.
+description: "Iván Amat entwickelt native macOS-Apps und teilt sie: offizielle Downloads, Schritt-für-Schritt-Installation und Benutzerhandbücher in sechs Sprachen."
 hero:
-  name: Apps für macOS
-  text: Native Software für deinen Mac
-  tagline: Lade die neueste Version jeder App, installiere sie in wenigen Minuten und hol mit dem Benutzerhandbuch das Beste aus ihr heraus.
+  name: Iván Amat
+  text: "Ich entwickle Software und teile sie"
+  tagline: "Native macOS-Apps, schlicht und für den Alltag gemacht, mit direktem Download, Schritt-für-Schritt-Installation und Benutzerhandbuch in deiner Sprache."
   image:
     src: /assets/brand/png/logo-512.png
     alt: AMAT
   actions:
     - theme: brand
-      text: Apps ansehen
-      link: '#apps'
+      text: "macOS-Apps ansehen"
+      link: /de/apps/
     - theme: alt
-      text: Alle Versionen
-      link: https://github.com/ivanamat/macos/releases
+      text: GitHub
+      link: https://github.com/ivanamat
 features:
   - icon: 💻
-    title: Für macOS gemacht
-    details: Native Apps in Swift, SwiftUI und AppKit, die den Human Interface Guidelines und den Systemfarben folgen.
-  - icon: ⬇️
-    title: Offizielle Downloads
-    details: Jede Version wird hier mit ihrer SHA-256-Prüfsumme veröffentlicht, damit du prüfen kannst, dass das Installationsprogramm nicht verändert wurde.
-  - icon: 📖
-    title: Aktuelle Dokumentation
-    details: Installationsanleitung und vollständiges Benutzerhandbuch, mit jeder Version aktualisiert, in sechs Sprachen.
+    title: "Apps für macOS"
+    details: "Katalog, offizielle Downloads mit SHA-256-Prüfsumme, Installation und Benutzerhandbücher."
+    link: /de/apps/
+    linkText: "Apps ansehen"
+  - icon: 🐙
+    title: "Code auf GitHub"
+    details: "Öffentliche Projekte und Versionen der Apps."
+    link: https://github.com/ivanamat
+    linkText: "Zu GitHub"
+  - icon: 📝
+    title: "Beiträge"
+    details: "Neuigkeiten zu den Apps und Entwicklungsnotizen, in sechs Sprachen."
+    link: /de/posts/
+    linkText: "Beiträge lesen"
 ---
-
-## Apps {#apps}
-
-<AppCatalog />
-
-## Über diese Website
-
-Diese Website ist die offizielle Download- und Dokumentationsseite der macOS-Apps von
-**Iván Amat**. Der Quellcode der Apps ist privat; hier werden die Installationsprogramme (`.dmg`), ihre
-Prüfsummen und die Dokumentation für die Nutzer veröffentlicht.
-
-- Die Installationsprogramme liegen auf [GitHub Releases](https://github.com/ivanamat/macos/releases),
-  mit einem Tag pro App und Version (zum Beispiel `macos-file-transfer-client-v0.1.0`).
-- Jede App hat eine **Installationsseite** mit den Voraussetzungen und dem Download der neuesten
-  Version sowie ein **Benutzerhandbuch**.
-- Einen Fehler gefunden oder einen Vorschlag? Eröffne ein
-  [Issue](https://github.com/ivanamat/macos/issues).

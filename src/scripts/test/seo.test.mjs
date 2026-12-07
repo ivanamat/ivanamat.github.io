@@ -7,7 +7,7 @@ import { loadApps } from '../../.vitepress/apps.mts'
 const srcDir = resolve(import.meta.dirname, '../../docs')
 const apps = loadApps()
 const app = apps.find((a) => a.slug === 'macos-file-transfer-client')
-const U = 'https://ivanamat.github.io/macos/'
+const U = 'https://ivanamat.github.io/'
 
 test('rutas limpias', () => {
   assert.equal(pagePath('es/apps/x/install.md'), 'es/apps/x/install')

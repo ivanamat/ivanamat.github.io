@@ -1,7 +1,7 @@
 {
-  "name": "ivanamat-macos-hub",
+  "name": "ivanamat-github-io",
   "private": true,
-  "description": "Hub de distribución y documentación de las apps de macOS de Iván Amat",
+  "description": "Sitio de Iván Amat (ivanamat.github.io): inicio, publicaciones y apps para macOS",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
   "scripts": {
     "assets": "node scripts/sync-assets.mjs",
     "docs:dev": "npm run assets && vitepress dev",
-    "docs:build": "npm run assets && vitepress build",
+    "docs:build": "npm run assets && vitepress build && node scripts/feeds.mjs && node scripts/legacy-redirects.mjs",
     "docs:preview": "vitepress preview",
     "test": "node --test scripts/test/",
     "check:i18n": "node scripts/check-i18n.mjs",

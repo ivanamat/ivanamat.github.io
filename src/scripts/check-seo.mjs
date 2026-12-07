@@ -45,6 +45,11 @@ export function checkSeo(root) {
         if (!d) errors.push(`${rel}: falta «description» en el front matter`)
         else if (d.length < MIN || d.length > MAX) errors.push(`${rel}: la descripción tiene ${d.length} caracteres (entre ${MIN} y ${MAX})`)
       }
+      // Publicaciones (home-and-posts): fecha AAAA-MM-DD e imagen existente en assets/.
+      if (/\/posts\/(?!index\.md$)[^/]+\.md$/.test(rel)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '')) errors.push(`${rel}: falta la fecha (date: "AAAA-MM-DD")`)
+        if (fm.image && !existsSync(join(root, fm.image.replace(/^\//, '')))) errors.push(`${rel}: no existe la imagen ${fm.image}`)
+      }
       // Imágenes sin texto alternativo (fuera de bloques de código).
       const body = md.replace(/```[\s\S]*?```/g, '')
       for (const m of body.matchAll(/!\[\s*\]\(/g)) errors.push(`${rel}: imagen Markdown sin texto alternativo (${m.index})`)

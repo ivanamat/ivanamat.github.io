@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildLocales } from '../../.vitepress/locales.mts'
-import { LANG_CODES, NAV, NAV_TEXT } from '../../.vitepress/domain.mts'
+import { LANG_CODES, NAV, NAV_TEXT, sectionOf } from '../../.vitepress/domain.mts'
 
 const locales = buildLocales()
 
@@ -14,12 +14,24 @@ test('la cabecera de cada idioma es NAV, en el mismo orden', () => {
   }
 })
 
-test('enlaces de la cabecera del hub: portada y publicaciones absolutas, el hub relativo', () => {
+test('enlaces de la cabecera: inicio, publicaciones y apps, todos relativos', () => {
   const nav = locales.fr.themeConfig.nav
-  assert.deepEqual(nav.map((n) => n.link), ['https://ivanamat.github.io/fr/', 'https://ivanamat.github.io/fr/posts/', '/fr/'])
-  assert.equal(nav[0].text, 'Accueil')
-  assert.equal(nav[0].target, '_self')
-  assert.equal(nav[2].activeMatch, '^/fr/')
+  assert.deepEqual(nav.map((n) => n.link), ['/fr/', '/fr/posts/', '/fr/apps/'])
+  assert.deepEqual(locales.es.themeConfig.nav.map((n) => n.text), ['Inicio', 'Publicaciones', 'Apps para macOS'])
+  assert.equal(nav[0].activeMatch, '^/fr/$')
+  assert.equal(nav[2].activeMatch, '^/fr/apps/')
+  assert.ok(nav.every((n) => !n.target))
+})
+
+test('sección de la analítica (H-39)', () => {
+  assert.equal(sectionOf('/zh/'), 'home')
+  assert.equal(sectionOf('/es'), 'home')
+  assert.equal(sectionOf('/'), 'home')
+  assert.equal(sectionOf('/en/apps/macos-file-transfer-client/user_guide'), 'apps')
+  assert.equal(sectionOf('/de/posts/file-transfer-0-2-0'), 'posts')
+  assert.equal(sectionOf('/pt/privacy'), 'privacy')
+  assert.equal(sectionOf('/es/privacy.html'), 'privacy')
+  assert.equal(sectionOf('/es/proyectos/x'), 'proyectos')
 })
 
 test('«Apps» es el primer elemento de la barra lateral y lleva al catálogo', () => {

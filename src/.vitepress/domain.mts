@@ -1,6 +1,6 @@
-// Datos comunes a todas las webs del dominio ivanamat.github.io (portada, /macos/ y futuras). Cualquier
-// web nueva usa los mismos idiomas, la misma analítica, el mismo consentimiento y la misma cabecera.
-// Copia literal de ivanamat/ivanamat.github.io (src/.vitepress/domain.mts): mantener sincronizadas (H-33).
+// Datos comunes del dominio ivanamat.github.io: idiomas, menú principal, preferencias y redirección por
+// idioma. Desde H-36 todo el dominio es un solo sitio (este repo); si algún día se publica otra web en
+// el dominio, copia este archivo tal cual para que comparta idiomas, menú y preferencias (H-33, H-35).
 
 export const ORIGIN = 'https://ivanamat.github.io'
 
@@ -18,8 +18,8 @@ export type LangCode = (typeof LANGUAGES)[number]['code']
 export const LANG_CODES = LANGUAGES.map((l) => l.code) as LangCode[]
 export const DEFAULT_LANG: LangCode = 'en'
 
-/** Webs del dominio: ruta base de cada una. */
-export const SITES = { home: '/', macos: '/macos/' } as const
+/** Webs del dominio: ruta base de cada una (hoy, una sola en la raíz; H-36). */
+export const SITES = { home: '/' } as const
 
 /** Textos del menú principal (NAV), en los seis idiomas. */
 export const NAV_TEXT: Record<LangCode, { home: string; posts: string; macos: string }> = {
@@ -39,7 +39,7 @@ export const NAV_TEXT: Record<LangCode, { home: string; posts: string; macos: st
 export const NAV = [
   { key: 'home', site: 'home', path: '' },
   { key: 'posts', site: 'home', path: 'posts/' },
-  { key: 'macos', site: 'macos', path: '' },
+  { key: 'macos', site: 'home', path: 'apps/' },
 ] as const satisfies readonly { key: keyof (typeof NAV_TEXT)['es']; site: keyof typeof SITES; path: string }[]
 
 export interface NavLink { text: string; link: string; activeMatch?: string; target?: string; rel?: string }
@@ -53,11 +53,19 @@ export function navItems(code: LangCode, current: keyof typeof SITES): NavLink[]
     const text = NAV_TEXT[code][item.key]
     if (item.site !== current) return { text, link: `${ORIGIN}${SITES[item.site]}${code}/${item.path}`, target: '_self', rel: '' }
     const link = `/${code}/${item.path}`
-    // En su propia web, «Inicio» solo se marca en la portada del idioma; el resto, en toda su sección.
-    const own = NAV.filter((n) => n.site === current)
-    const activeMatch = own.length > 1 && item.path === '' ? `^/${code}/$` : `^/${code}/${item.path}`
+    // «Inicio» solo se marca en el inicio del idioma; el resto, en toda su sección.
+    const activeMatch = item.path === '' ? `^/${code}/$` : `^/${code}/${item.path}`
     return { text, link, activeMatch }
   })
+}
+
+/**
+ * Sección de una ruta para la analítica (H-39): la primera parte tras el idioma, o «home» en el inicio.
+ * «/es/apps/x/install» → «apps»; «/zh/» → «home»; «/es/privacy» → «privacy».
+ */
+export function sectionOf(pathname: string): string {
+  const m = pathname.match(/^\/(?:[a-z]{2}(?:\/|$))?([^/]*)/)
+  return (m?.[1] ?? '').replace(/\.html$/, '') || 'home'
 }
 
 /** Claves de localStorage compartidas por todo el dominio (mismo origen). */

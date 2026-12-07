@@ -5,12 +5,12 @@ description: 本网站会统计哪些数据、使用哪些工具和 Cookie、依
 
 # 隐私与 Cookie
 
-本页说明你访问 **ivanamat.github.io**（包括首页、`/macos/` 下的 macOS 应用以及该域名下的任何其他网站；你对 Cookie 的选择适用于所有这些网站） 时会收集哪些数据、这些数据的用途，以及你如何做出决定。
+本页说明你访问 **ivanamat.github.io**（包括首页、文章、macOS 应用以及该域名下的任何其他栏目；你对 Cookie 的选择适用于所有栏目）时会收集哪些数据、这些数据的用途，以及你如何做出决定。
 
 ## 负责人
 
 本网站由 **Iván Amat** 发布。如有任何隐私问题，请在
-[GitHub 上提交 issue](https://github.com/ivanamat/macos/issues)。
+[GitHub 上提交 issue](https://github.com/ivanamat/ivanamat.github.io/issues)。
 
 ## 统计内容和原因
 

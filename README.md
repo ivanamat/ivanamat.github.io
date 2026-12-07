@@ -2,43 +2,45 @@
   <img src="src/assets/brand/png/logo-256.png" width="128" height="128" alt="AMAT">
 </p>
 
-<h1 align="center">macOS apps · Iván Amat</h1>
+<h1 align="center">Iván Amat · ivanamat.github.io</h1>
 
 <p align="center">
-  <a href="https://ivanamat.github.io/macos/"><b>ivanamat.github.io/macos</b></a> ·
-  <a href="https://github.com/ivanamat/macos/releases">Releases</a> ·
+  <a href="https://ivanamat.github.io/"><b>ivanamat.github.io</b></a> ·
+  <a href="https://github.com/ivanamat/ivanamat.github.io/releases">Releases</a> ·
   <a href="#español">Español</a>
 </p>
 
 ## English
 
-Official distribution and documentation hub for my macOS apps. The apps' source code is private; this
-repository only contains the installers (in [Releases](https://github.com/ivanamat/macos/releases)),
+My website (home page, posts and macOS apps) and the official distribution hub for my macOS apps. The
+apps' source code is private; this repository only contains the installers (in [Releases](https://github.com/ivanamat/ivanamat.github.io/releases)),
 the website in six languages and the automation that keeps everything up to date.
 
 | App | Install | User guide |
 |---|---|---|
-| **File Transfer**: FTP, SFTP, WebDAV, WebDAVS and S3 client with an SSH terminal and Android phones | [Install](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-file-transfer-client/user_guide) |
-| **Sitemap Generator**: crawls your website and builds its sitemap.xml | [Install](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install) | [Guide](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/user_guide) |
+| **File Transfer**: FTP, SFTP, WebDAV, WebDAVS and S3 client with an SSH terminal and Android phones | [Install](https://ivanamat.github.io/en/apps/macos-file-transfer-client/install) | [Guide](https://ivanamat.github.io/en/apps/macos-file-transfer-client/user_guide) |
+| **Sitemap Generator**: crawls your website and builds its sitemap.xml | [Install](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install) | [Guide](https://ivanamat.github.io/en/apps/macos-sitemap-generator/user_guide) |
 
 Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.1`) and ships the
-`.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/macos/issues).
+`.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/ivanamat.github.io/issues).
 
 The technical documentation of the repository (structure, development, adding apps and the release
 flow) is written in Spanish below.
 
 ## Español
 
-Hub oficial de distribución y documentación de mis apps para macOS. El código de las apps es privado.
-Este repositorio solo contiene:
-- los instaladores, en [Releases](https://github.com/ivanamat/macos/releases);
+Mi sitio web, https://ivanamat.github.io/ (inicio, publicaciones y apps para macOS), y el hub oficial de
+distribución y documentación de mis apps. Hasta el 7 de diciembre de 2026 era el repo `ivanamat/macos`,
+publicado en `/macos/` (H-36); GitHub redirige las URL antiguas del repo y el sitio redirige las de
+`/macos/` (H-37). El código de las apps es privado. Este repositorio solo contiene:
+- los instaladores, en [Releases](https://github.com/ivanamat/ivanamat.github.io/releases);
 - el sitio web en seis idiomas (español, inglés, francés, alemán, portugués de Brasil y chino simplificado);
 - la automatización que lo mantiene al día.
 
 | App | Instalación | Guía de uso |
 |---|---|---|
-| **File Transfer**: cliente FTP, SFTP, WebDAV, WebDAVS y S3 con terminal SSH y móviles Android | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-file-transfer-client/user_guide) |
-| **Sitemap Generator**: rastrea tu sitio web y genera su sitemap.xml | [Instalar](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install) | [Guía](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/user_guide) |
+| **File Transfer**: cliente FTP, SFTP, WebDAV, WebDAVS y S3 con terminal SSH y móviles Android | [Instalar](https://ivanamat.github.io/es/apps/macos-file-transfer-client/install) | [Guía](https://ivanamat.github.io/es/apps/macos-file-transfer-client/user_guide) |
+| **Sitemap Generator**: rastrea tu sitio web y genera su sitemap.xml | [Instalar](https://ivanamat.github.io/es/apps/macos-sitemap-generator/install) | [Guía](https://ivanamat.github.io/es/apps/macos-sitemap-generator/user_guide) |
 
 ### Estructura
 
@@ -47,9 +49,10 @@ openspec/                      Todo lo de OpenSpec: especificaciones, cambios y 
 src/                           Todo el código y el contenido del sitio (proyecto npm)
   apps/<slug>/app.json         Datos de cada app: versión publicada, requisitos, textos por idioma (fuente de verdad)
   apps/_template/              Plantilla para dar de alta una app (app.json y páginas por idioma)
-  docs/<idioma>/               Páginas del sitio: es/, en/, fr/, de/, pt/ y zh/, con los mismos nombres
+  docs/<idioma>/               Páginas del sitio: es/, en/, fr/, de/, pt/ y zh/, con los mismos nombres:
+                               inicio (index.md), publicaciones (posts/), apps (apps/) y privacidad
   docs/index.md                Raíz: redirige al idioma del navegador (o al último elegido)
-  assets/                      Logotipos, favicons, iconos y capturas (ver src/assets/README.md)
+  assets/                      Logotipos, favicons, iconos, capturas e imágenes de las publicaciones (posts/)
   .vitepress/                  Configuración (idiomas en locales.mts) y tema del sitio
   scripts/                     Automatización (Node sin dependencias) y sus tests
 .github/                       Workflows (ci, deploy-pages, app-released, publish-app, release-drift) y Dependabot
@@ -64,7 +67,7 @@ Requiere Node LTS (`src/.nvmrc`). Los comandos de npm se ejecutan en `src/`:
 ```sh
 cd src
 npm ci
-npm run docs:dev        # sitio en http://localhost:5173/macos/
+npm run docs:dev        # sitio en http://localhost:5173/
 npm test                # tests de los scripts
 npm run check:i18n      # mismas páginas en todos los idiomas
 npm run check:naming    # nombres de las apps (sin nombres antiguos)
@@ -113,25 +116,32 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
 - Cada página tiene título y descripción propios (`npm run check:seo` en la CI).
 - `src/.vitepress/seo.mts` añade canonical, `hreflang` (es, en y `x-default`), Open Graph, Twitter y
   JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
-- El sitemap (`/macos/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
-  descarga y la 404.
-- **Search Console (H-32):** una sola propiedad de prefijo de URL para todo el dominio,
-  `https://ivanamat.github.io/`. Se verifica con la etiqueta HTML de la portada (repo
-  `ivanamat/ivanamat.github.io`) y cubre `/macos/` y cualquier ruta futura. El hub mantiene sus dos
-  etiquetas `google-site-verification` en `src/.vitepress/config.mts` (la del dominio y la de la
-  antigua propiedad `/macos/`), que no se deben quitar.
-- **Sitemap enviado:** solo el índice `https://ivanamat.github.io/sitemap.xml`, que genera la
-  portada e incluye `/macos/sitemap.xml`. El `robots.txt` del dominio también es el de la portada;
-  uno en `/macos/` no tendría efecto.
+- El sitemap único (`/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
+  descarga, las de `/macos/` y la 404. `robots.txt` (en `src/docs/public/`) apunta a él.
+- **Search Console (H-32):** una sola propiedad de prefijo de URL, `https://ivanamat.github.io/`,
+  verificada con las dos etiquetas `google-site-verification` de `src/.vitepress/config.mts` (la del
+  dominio y la de la antigua propiedad `/macos/`), que no se deben quitar. Solo se envía `/sitemap.xml`.
+- **Redirecciones de `/macos/` (H-37):** `scripts/legacy-redirects.mjs` escribe tras compilar una página
+  por cada URL antigua que redirige a la nueva (con canonical y conservando consulta y ancla), y copia
+  las imágenes a `/macos/assets/`. Las necesitan las copias instaladas de File Transfer 0.1.1 y 0.2.0.
+  No se retiran nunca; el test comprueba las 55 URL del sitemap antiguo.
+
+### Publicaciones
+
+- `src/docs/<idioma>/posts/<slug>.md`, con el mismo `<slug>` en los seis idiomas y frontmatter `title`,
+  `description`, `date` (`AAAA-MM-DD`) e `image` opcional (en `src/assets/posts/<slug>/`, publicada en
+  `/assets/posts/<slug>/`). `<PostMeta />` bajo el título muestra la fecha.
+- Se listan en `/<idioma>/posts/` y en un RSS por idioma (`/<idioma>/feed.xml`, `scripts/feeds.mjs`).
+- `npm run check:seo` exige la fecha y que exista la imagen.
 
 ### Analítica y cookies
 
-- Todo el dominio (portada, `/macos/` y futuras webs) se mide en una sola propiedad de GA4 (H-32).
-- **Menú principal:** el mismo en todas las webs del dominio (H-35), definido en `NAV` de
-  `src/.vitepress/domain.mts`; el catálogo («Apps») está arriba de la barra lateral.
-  El idioma (`hub-lang`), el consentimiento (`hub-consent`) y la apariencia
-  (`vitepress-theme-appearance`) se comparten entre webs (H-33; `src/.vitepress/domain.mts`, copia
-  literal del de la portada).
+- Todo el sitio se mide en una sola propiedad de GA4 (H-32).
+- **Menú principal (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», definido en `NAV` de
+  `src/.vitepress/domain.mts`; el catálogo («Apps») está arriba de la barra lateral de las apps. Si algún
+  día hay otra web en el dominio, copia `domain.mts` tal cual para compartir menú, idiomas y preferencias.
+- El idioma (`hub-lang`), el consentimiento (`hub-consent`) y la apariencia
+  (`vitepress-theme-appearance`) se guardan en `localStorage` con las mismas claves de siempre (H-33).
 - Google Tag Manager `GTM-PD2KCFR2`, con la etiqueta de GA4 `G-BHR8VBQD0J`, se carga con el **Modo
   de consentimiento v2** denegado por defecto (`src/.vitepress/analytics.mts`). GA4 no guarda cookies
   hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).
@@ -142,15 +152,16 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   2. Activador **Evento personalizado** `CE - hub_page_view` (evento `hub_page_view`).
   3. Etiqueta de Google `G-BHR8VBQD0J` con `send_page_view` en `false`.
   4. Etiqueta **Evento de GA4** `GA4 - page_view` (evento `page_view`) con ese activador y los parámetros
-     `page_location`, `page_title`, `page_language` (valor `{{DLV - language}}`) y `site` (`macos` en el
-     hub, `home` en la portada). **No** se usa el nombre `language`: GA4 lo reserva y lo convierte en el
+     `page_location`, `page_title`, `page_language` (valor `{{DLV - language}}`) y `site`: la sección de la
+     página (H-39), la primera parte de la ruta tras el idioma (`home`, `posts`, `apps`, `privacy`…; hasta
+     el 7 de diciembre de 2026, `home` o `macos`). **No** se usa el nombre `language`: GA4 lo reserva y lo convierte en el
      idioma del navegador (`ul`), que dejaría de ser el del visitante.
   5. En **Consentimiento**, las etiquetas de Google usan la comprobación integrada.
 - **Configuración en GA4:**
   - en **Medición mejorada › Vistas de página**, desactivado «Cambios de página basados en eventos del
     historial del navegador» (la navegación interna ya la mide `hub_page_view`);
   - recogida de datos proporcionados por los usuarios desactivada;
-  - dimensiones personalizadas de evento «Web» (`site`) e «Idioma de la página» (`page_language`).
+  - dimensiones personalizadas de evento «Sección» (`site`; antes «Web») e «Idioma de la página» (`page_language`).
 
 ### Dar de alta una app
 
@@ -199,12 +210,12 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
        contents: read
      jobs:
        publish:
-         # Versión exacta del publicador, en `uses` y en `publisher-ref` (las dos iguales). El alias
-         # publisher-v1 sigue en la 1.0.0, sin seis idiomas ni capturas en las guías.
-         uses: ivanamat/macos/.github/workflows/publish-app.yml@publisher-v1.2.0
+         # Versión exacta del publicador, en `uses` y en `publisher-ref` (las dos iguales). La v2 publica
+         # en ivanamat/ivanamat.github.io (H-38); las v1 apuntaban a ivanamat/macos.
+         uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.0.0
          with:
            tag: ${{ inputs.tag || github.event.release.tag_name }}
-           publisher-ref: publisher-v1.2.0
+           publisher-ref: publisher-v2.0.0
            app-name: Otra App
            hub-app-client-id: ${{ vars.HUB_APP_CLIENT_ID }}
          secrets:

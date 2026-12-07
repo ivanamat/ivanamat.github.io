@@ -18,7 +18,7 @@ description: __NAME__ for macOS 的系统要求、最新版本下载和安装方
 <!-- 此区块在每次发布时自动生成，请勿手动编辑。 -->
 
 - 尚未发布任何版本。
-- [所有版本](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [所有版本](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

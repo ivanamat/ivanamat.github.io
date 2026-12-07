@@ -18,7 +18,7 @@ description: Requisitos, download da versão mais recente e instalação do __NA
 <!-- Bloco gerado automaticamente a cada versão; não o edite à mão. -->
 
 - Ainda não há nenhuma versão publicada.
-- [Todas as versões](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [Todas as versões](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

@@ -1,23 +1,26 @@
-// Metadatos SEO por página (spec site-seo, decisión H-22): canonical, hreflang, Open Graph, Twitter y
-// JSON-LD. Funciones puras: config.mts las llama desde transformPageData y el sitemap, y los tests
-// las usan directamente.
+// Metadatos SEO por página (spec site-seo, decisiones H-22 y H-37): canonical, hreflang, Open Graph,
+// Twitter y JSON-LD (WebSite y Person en el inicio, SoftwareApplication en las apps, BlogPosting en las
+// publicaciones). Funciones puras: config.mts las llama desde transformPageData y el sitemap, y los
+// tests las usan directamente.
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { AppData } from './apps.mts'
 import type { HeadConfig } from 'vitepress'
+import { NAV_TEXT, ORIGIN, type LangCode } from './domain.mts'
+import { isPostPath } from './posts.mts'
 
-export const base = '/macos/'
-export const siteUrl = `https://ivanamat.github.io${base}`
-export const author = { '@type': 'Person', name: 'Iván Amat', url: 'https://github.com/ivanamat' }
+export const base = '/'
+export const siteUrl = `${ORIGIN}${base}`
+export const author = { '@type': 'Person', name: 'Iván Amat', url: siteUrl, sameAs: ['https://github.com/ivanamat'] }
 
 /** Idioma de cada locale: código del sitio → BCP 47 y locale de Open Graph. */
 export const LOCALES: Record<string, { hreflang: string; og: string; name: string }> = {
-  es: { hreflang: 'es', og: 'es_ES', name: 'Apps para macOS · Iván Amat' },
-  en: { hreflang: 'en', og: 'en_US', name: 'macOS apps · Iván Amat' },
-  fr: { hreflang: 'fr', og: 'fr_FR', name: 'Apps pour macOS · Iván Amat' },
-  de: { hreflang: 'de', og: 'de_DE', name: 'Apps für macOS · Iván Amat' },
-  pt: { hreflang: 'pt-BR', og: 'pt_BR', name: 'Apps para macOS · Iván Amat' },
-  zh: { hreflang: 'zh-Hans', og: 'zh_CN', name: 'macOS 应用 · Iván Amat' },
+  es: { hreflang: 'es', og: 'es_ES', name: 'Iván Amat' },
+  en: { hreflang: 'en', og: 'en_US', name: 'Iván Amat' },
+  fr: { hreflang: 'fr', og: 'fr_FR', name: 'Iván Amat' },
+  de: { hreflang: 'de', og: 'de_DE', name: 'Iván Amat' },
+  pt: { hreflang: 'pt-BR', og: 'pt_BR', name: 'Iván Amat' },
+  zh: { hreflang: 'zh-Hans', og: 'zh_CN', name: 'Iván Amat' },
 }
 const DEFAULT_LANG = 'en'
 
@@ -124,20 +127,39 @@ export function website(lang: string, description: string) {
   }
 }
 
+/** Título del canal RSS de cada idioma y texto «Publicaciones» de las migas. */
+const FEED_TITLE: Record<LangCode, string> = {
+  es: 'Publicaciones de Iván Amat',
+  en: 'Posts by Iván Amat',
+  fr: 'Publications d’Iván Amat',
+  de: 'Beiträge von Iván Amat',
+  pt: 'Publicações de Iván Amat',
+  zh: 'Iván Amat 的文章',
+}
+export const POSTS_TEXT = Object.fromEntries(
+  Object.entries(FEED_TITLE).map(([l, feed]) => [l, { posts: NAV_TEXT[l as LangCode].posts, feed }]),
+) as Record<LangCode, { posts: string; feed: string }>
+
+const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? '').slice(0, 10))
+
 const ld = (data: object): HeadConfig => ['script', { type: 'application/ld+json' }, JSON.stringify(data)]
 
 /** Todas las etiquetas SEO de una página. */
 export function seoHead(
-  page: { relativePath: string; title: string; description: string; noindex?: boolean },
+  page: { relativePath: string; title: string; description: string; noindex?: boolean; frontmatter?: Record<string, any> },
   ctx: { srcDir: string; apps: AppData[] },
 ): HeadConfig[] {
   const path = pagePath(page.relativePath)
   const url = `${siteUrl}${path}`
   const [lang] = splitLang(path)
   const title = page.title || LOCALES[lang ?? DEFAULT_LANG].name
-  const image = `${siteUrl}assets/brand/social/og-image.png`
+  const fm = page.frontmatter ?? {}
+  const article = isPostPath(page.relativePath) && !page.noindex
+  const image = fm.image ? `${ORIGIN}${fm.image}` : `${siteUrl}assets/brand/social/og-image.png`
   const head: HeadConfig[] = [
     ['link', { rel: 'canonical', href: url }],
+    ['meta', { property: 'og:type', content: article ? 'article' : 'website' }],
+    ['meta', { property: 'og:image', content: image }],
     ['meta', { property: 'og:title', content: title }],
     ['meta', { property: 'og:url', content: url }],
     ['meta', { name: 'twitter:title', content: title }],
@@ -152,12 +174,35 @@ export function seoHead(
     head.push(['meta', { property: 'og:locale', content: LOCALES[lang].og }])
     for (const other of Object.keys(LOCALES).filter((c) => c !== lang))
       head.push(['meta', { property: 'og:locale:alternate', content: LOCALES[other].og }])
+    const feed = POSTS_TEXT[lang as LangCode].feed
+    head.push(['link', { rel: 'alternate', type: 'application/rss+xml', title: feed, href: `${siteUrl}${lang}/feed.xml` }])
   }
   if (page.noindex) {
     head.push(['meta', { name: 'robots', content: 'noindex' }])
     return head
   }
-  if (lang && splitLang(path)[1] === '') head.push(ld(website(lang, page.description)))
+  if (lang && splitLang(path)[1] === '') {
+    head.push(ld(website(lang, page.description)))
+    head.push(ld({ '@context': 'https://schema.org', ...author }))
+  }
+  if (article && lang) {
+    const date = isoDate(fm.date)
+    head.push(['meta', { property: 'article:published_time', content: date }])
+    head.push(['meta', { property: 'article:author', content: siteUrl }])
+    head.push(ld({
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: page.title, description: page.description,
+      datePublished: date, dateModified: isoDate(fm.updated ?? fm.date), inLanguage: LOCALES[lang].hreflang,
+      image, url, mainEntityOfPage: url, author, publisher: author,
+    }))
+    head.push(ld({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: T[lang].home, item: `${siteUrl}${lang}/` },
+        { '@type': 'ListItem', position: 2, name: POSTS_TEXT[lang as LangCode].posts, item: `${siteUrl}${lang}/posts/` },
+        { '@type': 'ListItem', position: 3, name: page.title, item: url },
+      ],
+    }))
+  }
   const found = lang ? appOf(path, ctx.apps) : null
   if (found && lang) {
     if (found.page === 'index' || found.page === 'install') head.push(ld(softwareApplication(found.app, lang)))

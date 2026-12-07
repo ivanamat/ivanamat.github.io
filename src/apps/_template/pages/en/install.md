@@ -18,7 +18,7 @@ description: Requirements, latest version download and installation of __NAME__ 
 <!-- Block generated automatically on every release; do not edit it by hand. -->
 
 - No version has been released yet.
-- [All releases](https://github.com/ivanamat/macos/releases?q=__SLUG__-v&expanded=true)
+- [All releases](https://github.com/ivanamat/ivanamat.github.io/releases?q=__SLUG__-v&expanded=true)
 
 <!-- download:end -->
 

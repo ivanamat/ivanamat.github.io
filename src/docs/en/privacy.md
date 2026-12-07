@@ -5,14 +5,14 @@ description: What data this site measures, with which tools and cookies, on what
 
 # Privacy and cookies
 
-This page explains what data is collected when you visit **ivanamat.github.io** (the home page, the macOS apps under `/macos/` and any other site on the
+This page explains what data is collected when you visit **ivanamat.github.io** (the home page, the posts, the macOS apps and any other section of the
 domain; your cookie choice applies to all of them), what it is
 used for and how you can decide about it.
 
 ## Controller
 
 The site is published by **Iván Amat**. For any privacy question, open an
-[issue on GitHub](https://github.com/ivanamat/macos/issues).
+[issue on GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
 
 ## What is measured and why
 

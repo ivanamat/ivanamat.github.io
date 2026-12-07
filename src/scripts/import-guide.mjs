@@ -20,7 +20,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMain } from './lib/is-main.mjs'
 
-export const HUB_URL = 'https://ivanamat.github.io/macos'
+export const HUB_URL = 'https://ivanamat.github.io'
 export const OWNER = 'ivanamat'
 
 /** Mismo algoritmo que VitePress (slugify de .vitepress/dist/node). */

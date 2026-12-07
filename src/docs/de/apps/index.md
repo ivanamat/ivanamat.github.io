@@ -1,11 +1,47 @@
 ---
-title: Katalog der macOS-Apps
-description: Katalog der nativen macOS-Apps von Iván Amat, mit der neuesten Version, einer Schritt-für-Schritt-Installation und einem vollständigen Benutzerhandbuch.
+layout: home
+title: Apps für macOS · Iván Amat
+titleTemplate: false
+description: Native macOS-Apps von Iván Amat. Offizieller Download der neuesten Version mit SHA-256-Prüfsumme, Installationsanleitung und Benutzerhandbuch.
+hero:
+  name: Apps für macOS
+  text: Native Software für deinen Mac
+  tagline: Lade die neueste Version jeder App, installiere sie in wenigen Minuten und hol mit dem Benutzerhandbuch das Beste aus ihr heraus.
+  image:
+    src: /assets/brand/png/logo-512.png
+    alt: AMAT
+  actions:
+    - theme: brand
+      text: Apps ansehen
+      link: '#apps'
+    - theme: alt
+      text: Alle Versionen
+      link: https://github.com/ivanamat/ivanamat.github.io/releases
+features:
+  - icon: 💻
+    title: Für macOS gemacht
+    details: Native Apps in Swift, SwiftUI und AppKit, die den Human Interface Guidelines und den Systemfarben folgen.
+  - icon: ⬇️
+    title: Offizielle Downloads
+    details: Jede Version wird hier mit ihrer SHA-256-Prüfsumme veröffentlicht, damit du prüfen kannst, dass das Installationsprogramm nicht verändert wurde.
+  - icon: 📖
+    title: Aktuelle Dokumentation
+    details: Installationsanleitung und vollständiges Benutzerhandbuch, mit jeder Version aktualisiert, in sechs Sprachen.
 ---
 
-# Apps
-
-Alle verfügbaren macOS-Apps. Öffne eine App, um ihre Übersicht, die Installation und ihr
-Benutzerhandbuch zu sehen.
+## Apps {#apps}
 
 <AppCatalog />
+
+## Über diese Website
+
+Diese Website ist die offizielle Download- und Dokumentationsseite der macOS-Apps von
+**Iván Amat**. Der Quellcode der Apps ist privat; hier werden die Installationsprogramme (`.dmg`), ihre
+Prüfsummen und die Dokumentation für die Nutzer veröffentlicht.
+
+- Die Installationsprogramme liegen auf [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases),
+  mit einem Tag pro App und Version (zum Beispiel `macos-file-transfer-client-v0.1.0`).
+- Jede App hat eine **Installationsseite** mit den Voraussetzungen und dem Download der neuesten
+  Version sowie ein **Benutzerhandbuch**.
+- Einen Fehler gefunden oder einen Vorschlag? Eröffne ein
+  [Issue](https://github.com/ivanamat/ivanamat.github.io/issues).

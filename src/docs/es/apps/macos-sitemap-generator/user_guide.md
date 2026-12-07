@@ -32,7 +32,7 @@ Tools.
 
 - macOS 15 Sequoia o posterior, en un Mac con Apple Silicon o Intel.
 - Descarga la última versión e instálala siguiendo la
-  [página de instalación](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install),
+  [página de instalación](https://ivanamat.github.io/es/apps/macos-sitemap-generator/install),
   que también explica cómo abrirla la primera vez si macOS la bloquea.
 
 El archivo de la app se llama `AMATSitemapGenerator.app`, sin espacios, para que las rutas del
@@ -219,5 +219,5 @@ Guardar y exportar están desactivados mientras se rastrea.
 | El rastreo va lento | Hay un `Crawl-delay` en robots.txt (lo indica el registro) o el servidor responde despacio. Sube las peticiones simultáneas si el servidor lo aguanta. |
 | «Se alcanzó el límite de N páginas» | Sube «Máx. páginas» y vuelve a rastrear. |
 | Errores de tiempo de espera | Sube «Tiempo de espera» o baja las peticiones simultáneas. |
-| macOS no deja abrir la app | Es una versión sin firma de Apple: ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**, o sigue la [página de instalación](https://ivanamat.github.io/macos/es/apps/macos-sitemap-generator/install). |
+| macOS no deja abrir la app | Es una versión sin firma de Apple: ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**, o sigue la [página de instalación](https://ivanamat.github.io/es/apps/macos-sitemap-generator/install). |
 | Los sitemaps `.gz` del sitio no se leen | Los sitemaps comprimidos no se admiten como semilla; las páginas se descubren igualmente siguiendo enlaces. |

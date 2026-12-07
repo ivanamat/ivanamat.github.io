@@ -2,7 +2,7 @@
 // Control de desfase (spec app-release-mirroring, H-19): la versión estable de cada app en
 // apps/<slug>/app.json debe ser la última release estable <slug>-vX.Y.Z publicada en el hub.
 //
-//   gh release list --repo ivanamat/macos --limit 500 --json tagName,isPrerelease,isDraft > releases.json
+//   gh release list --repo ivanamat/ivanamat.github.io --limit 500 --json tagName,isPrerelease,isDraft > releases.json
 //   node scripts/check-release-drift.mjs releases.json
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'

@@ -1,7 +1,7 @@
 ---
-title: macOS apps · Apps para macOS · Iván Amat
+title: Iván Amat · Software for macOS · Software para macOS
 titleTemplate: false
-description: Native macOS apps by Iván Amat · Apps nativas para macOS de Iván Amat. Downloads, installation and user guides in six languages.
+description: Iván Amat builds native macOS apps and shares them · Iván Amat desarrolla apps nativas para macOS. Downloads, installation and user guides in six languages.
 layout: page
 sidebar: false
 aside: false
@@ -10,8 +10,8 @@ head:
   - - script
     - {}
     - |
-      // Redirección inicial por idioma (H-03, H-30): idioma guardado por el usuario > idioma del navegador
-      // (es, en, fr, de, pt*, zh*) > inglés. Ruta relativa para funcionar con cualquier `base`.
+      // Redirección inicial por idioma, igual que en /macos/ (domain.mts): idioma guardado > idioma del
+      // navegador (es, en, fr, de, pt*, zh*) > inglés.
       (function () {
         var supported = ['es', 'en', 'fr', 'de', 'pt', 'zh'], lang
         try { lang = localStorage.getItem('hub-lang') } catch (e) {}
@@ -27,7 +27,7 @@ head:
 
 <div class="lang-choice">
 
-# Apps para macOS · macOS apps
+# Iván Amat
 
 [Español](./es/) · [English](./en/) · [Français](./fr/) · [Deutsch](./de/) · [Português](./pt/) · [简体中文](./zh/)
 
