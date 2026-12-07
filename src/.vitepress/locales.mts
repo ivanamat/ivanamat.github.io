@@ -2,7 +2,7 @@
 // las mismas páginas que los demás y añade aquí su entrada en `ui` (check-i18n lo exige).
 import type { DefaultTheme, LocaleConfig } from 'vitepress'
 import { loadApps, type AppData } from './apps.mts'
-import { NAV_TEXT, ORIGIN, type LangCode } from './domain.mts'
+import { navItems, type LangCode } from './domain.mts'
 
 export interface LocaleUI {
   label: string
@@ -269,7 +269,8 @@ export const languages = Object.keys(ui)
 
 function sidebar(code: string, apps: AppData[]): DefaultTheme.SidebarItem[] {
   const t = ui[code]
-  return apps.map((app) => ({
+  // «Apps» (el catálogo) arriba del todo, encima de las apps (catalog-site, H-35).
+  return [{ text: t.apps, link: `/${code}/apps/` }, ...apps.map((app) => ({
     text: app.name,
     collapsed: false,
     items: [
@@ -277,7 +278,7 @@ function sidebar(code: string, apps: AppData[]): DefaultTheme.SidebarItem[] {
       { text: t.install, link: `/${code}/apps/${app.slug}/install` },
       { text: t.guide, link: `/${code}/apps/${app.slug}/user_guide` },
     ],
-  }))
+  }))]
 }
 
 export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
@@ -295,13 +296,8 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
           title: t.title,
           description: t.description,
           themeConfig: {
-            // Cabecera común del dominio (domain-integration, H-33, H-34): portada, publicaciones, este hub y su catálogo.
-            nav: [
-              { text: NAV_TEXT[code as LangCode].home, link: `${ORIGIN}/${code}/`, target: '_self', rel: '' },
-              { text: NAV_TEXT[code as LangCode].posts, link: `${ORIGIN}/${code}/posts/`, target: '_self', rel: '' },
-              { text: NAV_TEXT[code as LangCode].macos, link: `/${code}/`, activeMatch: `^/${code}/$` },
-              { text: t.apps, link: `/${code}/apps/`, activeMatch: `^/${code}/apps/` },
-            ],
+            // Menú principal del dominio (H-35): sale de NAV en domain.mts, igual en todas las webs.
+            nav: navItems(code as LangCode, 'macos'),
             sidebar: { [`/${code}/apps/`]: sidebar(code, apps) },
             footer: {
               // El enlace de preferencias lo atiende ConsentBanner.vue (data-consent-open).

@@ -88,9 +88,12 @@ bajo el dominio (H-32, H-33):
 - **Seis idiomas** (`es`, `en`, `fr`, `de`, `pt`, `zh`) con las mismas páginas en cada uno, y una raíz que
   redirige al idioma guardado o al del navegador (inglés si no es ninguno).
 - **`domain.mts`** copiado literalmente: idiomas, textos de la cabecera y claves de `localStorage`.
-- **Cabecera común:** «Iván Amat» (portada), «Publicaciones» (`/<idioma>/posts/`) y «Apps para macOS»
-  (hub), en ese orden y en el idioma de la página (H-34). Cada web añade después sus propios enlaces. Los
-  enlaces entre webs son absolutos, en la misma pestaña y sin flecha de enlace externo.
+- **Mismo menú principal en todas las webs (H-35):** «Inicio», «Publicaciones» y «Apps para macOS», en ese
+  orden y en el idioma de la página. Sale solo de `NAV` en `domain.mts`; ninguna web añade elementos
+  propios a la cabecera (lo propio va en su barra lateral, como «Apps» en el hub). Un elemento nuevo se
+  añade a `NAV` y se copia `domain.mts` a **todos** los repos del dominio a la vez; el test del menú de
+  cada repo falla si su cabecera no coincide. Los enlaces a otras webs son absolutos, en la misma pestaña
+  y sin flecha de enlace externo.
 - **Preferencias compartidas:** idioma (`hub-lang`), cookies (`hub-consent`) y apariencia
   (`vitepress-theme-appearance`). Lo que se elige en una web vale en todas.
 - **Analítica:** Tag Manager `GTM-PD2KCFR2` con consentimiento denegado por defecto, el mismo aviso de

@@ -21,14 +21,43 @@ export const DEFAULT_LANG: LangCode = 'en'
 /** Webs del dominio: ruta base de cada una. */
 export const SITES = { home: '/', macos: '/macos/' } as const
 
-/** Textos de la cabecera común: portada, publicaciones y apps para macOS, en ese orden (H-33, H-34). */
+/** Textos del menú principal (NAV), en los seis idiomas. */
 export const NAV_TEXT: Record<LangCode, { home: string; posts: string; macos: string }> = {
-  es: { home: 'Iván Amat', posts: 'Publicaciones', macos: 'Apps para macOS' },
-  en: { home: 'Iván Amat', posts: 'Posts', macos: 'macOS apps' },
-  fr: { home: 'Iván Amat', posts: 'Publications', macos: 'Apps pour macOS' },
-  de: { home: 'Iván Amat', posts: 'Beiträge', macos: 'Apps für macOS' },
-  pt: { home: 'Iván Amat', posts: 'Publicações', macos: 'Apps para macOS' },
-  zh: { home: 'Iván Amat', posts: '文章', macos: 'macOS 应用' },
+  es: { home: 'Inicio', posts: 'Publicaciones', macos: 'Apps para macOS' },
+  en: { home: 'Home', posts: 'Posts', macos: 'macOS apps' },
+  fr: { home: 'Accueil', posts: 'Publications', macos: 'Apps pour macOS' },
+  de: { home: 'Startseite', posts: 'Beiträge', macos: 'Apps für macOS' },
+  pt: { home: 'Início', posts: 'Publicações', macos: 'Apps para macOS' },
+  zh: { home: '首页', posts: '文章', macos: 'macOS 应用' },
+}
+
+/**
+ * Menú principal del dominio (H-35): el mismo, en el mismo orden, en todas las webs bajo
+ * ivanamat.github.io. Un elemento nuevo se añade aquí y se copia este archivo a todos los repos del
+ * dominio; ninguna web añade elementos propios a la cabecera (lo propio va en su barra lateral).
+ */
+export const NAV = [
+  { key: 'home', site: 'home', path: '' },
+  { key: 'posts', site: 'home', path: 'posts/' },
+  { key: 'macos', site: 'macos', path: '' },
+] as const satisfies readonly { key: keyof (typeof NAV_TEXT)['es']; site: keyof typeof SITES; path: string }[]
+
+export interface NavLink { text: string; link: string; activeMatch?: string; target?: string; rel?: string }
+
+/**
+ * Cabecera de la web `current` en el idioma `code`: enlaces relativos (a la base de la web) para sus
+ * propias páginas y absolutos, en la misma pestaña, para las de otras webs.
+ */
+export function navItems(code: LangCode, current: keyof typeof SITES): NavLink[] {
+  return NAV.map((item) => {
+    const text = NAV_TEXT[code][item.key]
+    if (item.site !== current) return { text, link: `${ORIGIN}${SITES[item.site]}${code}/${item.path}`, target: '_self', rel: '' }
+    const link = `/${code}/${item.path}`
+    // En su propia web, «Inicio» solo se marca en la portada del idioma; el resto, en toda su sección.
+    const own = NAV.filter((n) => n.site === current)
+    const activeMatch = own.length > 1 && item.path === '' ? `^/${code}/$` : `^/${code}/${item.path}`
+    return { text, link, activeMatch }
+  })
 }
 
 /** Claves de localStorage compartidas por todo el dominio (mismo origen). */
