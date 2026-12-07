@@ -26,16 +26,16 @@
 - [x] 5.3 `openspec validate --all --strict`.
 
 ## 6. Corte (con confirmación del usuario)
-- [ ] 6.1 Renombrar `ivanamat/ivanamat.github.io` a `ivanamat.github.io-old`.
-- [ ] 6.2 Renombrar `ivanamat/macos` a `ivanamat/ivanamat.github.io`, comprobar Pages (origen GitHub Actions) y el entorno `github-pages`.
-- [ ] 6.3 Fusionar la rama en `main` y desplegar.
+- [x] 6.1 Renombrar `ivanamat/ivanamat.github.io` a `ivanamat.github.io-old`.
+- [x] 6.2 Renombrar `ivanamat/macos` a `ivanamat/ivanamat.github.io`, comprobar Pages (origen GitHub Actions) y el entorno `github-pages`.
+- [x] 6.3 Fusionar la rama en `main` y desplegar.
 
 ## 7. Verificación publicada
-- [ ] 7.1 Todas las URL nuevas (200) y todas las antiguas de `/macos/` (redirección a la nueva).
-- [ ] 7.2 Descargas por la URL nueva y la antigua del repo, con su SHA-256.
-- [ ] 7.3 Etiqueta de Search Console, `sitemap.xml`, `robots.txt` y RSS.
-- [ ] 7.4 GA4: un `page_view` por página con `site` = sección y `page_language`.
-- [ ] 7.5 `release-drift` en verde.
+- [x] 7.1 Todas las URL nuevas (200) y todas las antiguas de `/macos/` (redirección a la nueva).
+- [x] 7.2 Descargas por la URL nueva y la antigua del repo, con su SHA-256.
+- [x] 7.3 Etiqueta de Search Console, `sitemap.xml`, `robots.txt` y RSS.
+- [x] 7.4 GA4: un `page_view` por página con `site` = sección y `page_language`.
+- [x] 7.5 `release-drift` en verde.
 
 ## 8. Publicador y apps (con confirmación del usuario)
 - [ ] 8.1 Etiquetas `publisher-v2.0.0` y `publisher-v2`.
