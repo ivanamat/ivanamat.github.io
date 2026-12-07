@@ -2,6 +2,7 @@
 // las mismas páginas que los demás y añade aquí su entrada en `ui` (check-i18n lo exige).
 import type { DefaultTheme, LocaleConfig } from 'vitepress'
 import { loadApps, type AppData } from './apps.mts'
+import { NAV_TEXT, ORIGIN, type LangCode } from './domain.mts'
 
 export interface LocaleUI {
   label: string
@@ -294,8 +295,10 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
           title: t.title,
           description: t.description,
           themeConfig: {
+            // Cabecera común del dominio (domain-integration, H-33): portada, este hub y su catálogo.
             nav: [
-              { text: t.home, link: `/${code}/` },
+              { text: NAV_TEXT[code as LangCode].home, link: `${ORIGIN}/${code}/`, target: '_self', rel: '' },
+              { text: NAV_TEXT[code as LangCode].macos, link: `/${code}/`, activeMatch: `^/${code}/$` },
               { text: t.apps, link: `/${code}/apps/`, activeMatch: `^/${code}/apps/` },
             ],
             sidebar: { [`/${code}/apps/`]: sidebar(code, apps) },

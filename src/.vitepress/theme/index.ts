@@ -16,7 +16,7 @@ declare global { interface Window { dataLayer?: unknown[] } }
 function pushPageView() {
   const language = location.pathname.match(/\/macos\/([a-z]{2})(\/|$)/)?.[1] ?? 'x-default'
   window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({ event: 'hub_page_view', page_location: location.href, page_path: location.pathname, page_title: document.title, language })
+  window.dataLayer.push({ event: 'hub_page_view', page_location: location.href, page_path: location.pathname, page_title: document.title, language, site: 'macos' })
 }
 
 export default {

@@ -76,6 +76,24 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 
 ## 7. Base técnica recomendada
 
-- VitePress (tema por defecto ampliado), `cleanUrls`, búsqueda local, sitemap, locales es/en.
+- VitePress (tema por defecto ampliado), `cleanUrls`, búsqueda local, sitemap y los seis idiomas.
 - SEO: canonical, `hreflang` + `x-default`, Open Graph, Twitter y JSON-LD (`src/.vitepress/seo.mts`).
 - Analítica solo con consentimiento (Modo de consentimiento v2, `src/.vitepress/analytics.mts`).
+
+## 8. Normas comunes del dominio ivanamat.github.io
+
+Obligatorias para la portada (`ivanamat/ivanamat.github.io`), el hub (`/macos/`) y cualquier web nueva
+bajo el dominio (H-32, H-33):
+
+- **Seis idiomas** (`es`, `en`, `fr`, `de`, `pt`, `zh`) con las mismas páginas en cada uno, y una raíz que
+  redirige al idioma guardado o al del navegador (inglés si no es ninguno).
+- **`domain.mts`** copiado literalmente: idiomas, textos de la cabecera y claves de `localStorage`.
+- **Cabecera común:** «Iván Amat» (portada) y «Apps para macOS» (hub) en el idioma de la página. Los
+  enlaces entre webs son absolutos, en la misma pestaña y sin flecha de enlace externo.
+- **Preferencias compartidas:** idioma (`hub-lang`), cookies (`hub-consent`) y apariencia
+  (`vitepress-theme-appearance`). Lo que se elige en una web vale en todas.
+- **Analítica:** Tag Manager `GTM-PD2KCFR2` con consentimiento denegado por defecto, el mismo aviso de
+  cookies y el evento `hub_page_view` con el parámetro `site` de la web.
+- **Search Console:** la propiedad de prefijo `https://ivanamat.github.io/`. Cada web nueva añade su
+  sitemap al índice de la portada (`SITEMAPS` en `src/scripts/sitemap-index.mjs`).
+- **Privacidad:** una sola política para todo el dominio, enlazada desde el pie de cada web.

@@ -5,7 +5,8 @@ description: Quelles données ce site mesure, avec quels outils et cookies, sur 
 
 # Confidentialité et cookies
 
-Cette page explique quelles données sont collectées lorsque vous visitez **ivanamat.github.io/macos**,
+Cette page explique quelles données sont collectées lorsque vous visitez **ivanamat.github.io** (la page d’accueil, les apps pour macOS sous `/macos/` et tout autre site
+du domaine ; votre choix concernant les cookies vaut pour tous),
 à quoi elles servent et comment vous pouvez en décider.
 
 ## Responsable
@@ -63,4 +64,4 @@ leur traitement ou en demander la limitation, par le même moyen de contact. Vou
 introduire une réclamation auprès de l’Agence espagnole de protection des données
 ([AEPD](https://www.aepd.es/)) ou de l’autorité de contrôle de votre pays.
 
-*Dernière mise à jour : 5 décembre 2026.*
+*Dernière mise à jour : 7 décembre 2026.*

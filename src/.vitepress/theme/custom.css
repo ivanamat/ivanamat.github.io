@@ -68,3 +68,8 @@
   letter-spacing: 0.04em;
   color: var(--vp-c-text-2);
 }
+
+/* Enlaces entre webs del dominio (H-33): absolutos y en la misma pestaña, sin flecha de enlace externo. */
+.VPLink.vp-external-link-icon[href^="https://ivanamat.github.io/"]:not(.no-icon)::after {
+  display: none;
+}

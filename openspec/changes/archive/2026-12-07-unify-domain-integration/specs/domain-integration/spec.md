@@ -1,0 +1,43 @@
+## ADDED Requirements
+
+### Requirement: Cabecera común del dominio
+La cabecera de todas las páginas del hub DEBE (MUST) incluir «Iván Amat», que enlaza a la portada del dominio en el mismo idioma (`https://ivanamat.github.io/<idioma>/`), y «Apps para macOS», con el texto traducido igual que en la portada. Estos enlaces se abren en la misma pestaña y sin icono de enlace externo.
+
+#### Scenario: Ir a la portada desde el hub en francés
+- **GIVEN** una página de `/macos/fr/`
+- **WHEN** el visitante pulsa «Iván Amat» en la cabecera
+- **THEN** llega a `https://ivanamat.github.io/fr/` en la misma pestaña
+
+### Requirement: Preferencias compartidas en el dominio
+El hub DEBE (MUST) guardar el idioma, el consentimiento de cookies y la apariencia con las mismas claves de `localStorage` que el resto de webs del dominio (`hub-lang`, `hub-consent` y `vitepress-theme-appearance`), de modo que una elección hecha en cualquier web se aplique en todas.
+
+#### Scenario: Modo oscuro elegido en la portada
+- **GIVEN** el visitante ha elegido el modo oscuro en `https://ivanamat.github.io/es/`
+- **WHEN** abre `/macos/es/`
+- **THEN** el hub se muestra en modo oscuro sin pedírselo de nuevo
+
+#### Scenario: Cookies rechazadas en el hub
+- **GIVEN** el visitante ha rechazado las cookies en el hub
+- **WHEN** abre la portada
+- **THEN** no ve el aviso de cookies y Analytics sigue con el consentimiento denegado
+
+### Requirement: Medición única del dominio
+El hub DEBE (MUST) enviar sus vistas de página al contenedor `GTM-PD2KCFR2`, el mismo que usa la portada, con el evento `hub_page_view` y el parámetro `site` con el valor `macos`, de modo que todas las webs del dominio se analicen en una única propiedad de GA4.
+
+#### Scenario: Vista de página en el hub
+- **WHEN** el visitante abre una página del hub
+- **THEN** la capa de datos recibe `hub_page_view` con `site: 'macos'`, `page_path` e idioma
+
+### Requirement: Search Console del dominio
+La propiedad de Search Console del hub DEBE (MUST) ser la de prefijo de URL `https://ivanamat.github.io/`, y su sitemap enviado el índice `https://ivanamat.github.io/sitemap.xml`, que incluye `/macos/sitemap.xml`. El hub DEBE (MUST) mantener sus etiquetas de verificación.
+
+#### Scenario: Sitemap del hub en el índice
+- **WHEN** Search Console lee `https://ivanamat.github.io/sitemap.xml`
+- **THEN** encuentra `https://ivanamat.github.io/macos/sitemap.xml` y rastrea las páginas del hub
+
+### Requirement: Privacidad de todo el dominio
+La página de privacidad DEBE (MUST) indicar, en los seis idiomas, que cubre todo el dominio ivanamat.github.io y que la decisión sobre las cookies vale para todas sus webs.
+
+#### Scenario: Leer la privacidad en alemán
+- **WHEN** el visitante abre `/macos/de/privacy`
+- **THEN** la página indica que cubre la portada, `/macos/` y las demás webs del dominio

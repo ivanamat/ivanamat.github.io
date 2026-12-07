@@ -14,7 +14,7 @@
 
 Official distribution and documentation hub for my macOS apps. The apps' source code is private; this
 repository only contains the installers (in [Releases](https://github.com/ivanamat/macos/releases)),
-the bilingual website (English and Spanish) and the automation that keeps everything up to date.
+the website in six languages and the automation that keeps everything up to date.
 
 | App | Install | User guide |
 |---|---|---|
@@ -115,14 +115,21 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
 - El sitemap (`/macos/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
   descarga y la 404.
-- **Search Console:** propiedad de prefijo de URL `https://ivanamat.github.io/macos/`, verificada con
-  el método **Etiqueta HTML** (`google-site-verification` en `src/.vitepress/config.mts`; no se debe
-  quitar). El método de Tag Manager no sirve porque el sitio no incluye el `<noscript>` de GTM.
-  Sitemap enviado: `sitemap.xml`. Un `robots.txt` no tiene
-  efecto en una subcarpeta de `github.io`; con un dominio propio sí.
+- **Search Console (H-32):** una sola propiedad de prefijo de URL para todo el dominio,
+  `https://ivanamat.github.io/`. Se verifica con la etiqueta HTML de la portada (repo
+  `ivanamat/ivanamat.github.io`) y cubre `/macos/` y cualquier ruta futura. El hub mantiene sus dos
+  etiquetas `google-site-verification` en `src/.vitepress/config.mts` (la del dominio y la de la
+  antigua propiedad `/macos/`), que no se deben quitar.
+- **Sitemap enviado:** solo el índice `https://ivanamat.github.io/sitemap.xml`, que genera la
+  portada e incluye `/macos/sitemap.xml`. El `robots.txt` del dominio también es el de la portada;
+  uno en `/macos/` no tendría efecto.
 
 ### Analítica y cookies
 
+- Todo el dominio (portada, `/macos/` y futuras webs) se mide en una sola propiedad de GA4 (H-32).
+  El idioma (`hub-lang`), el consentimiento (`hub-consent`) y la apariencia
+  (`vitepress-theme-appearance`) se comparten entre webs (H-33; `src/.vitepress/domain.mts`, copia
+  literal del de la portada).
 - Google Tag Manager `GTM-PD2KCFR2`, con la etiqueta de GA4 `G-BHR8VBQD0J`, se carga con el **Modo
   de consentimiento v2** denegado por defecto (`src/.vitepress/analytics.mts`). GA4 no guarda cookies
   hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).
@@ -132,8 +139,8 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   1. Activador **Evento personalizado** con nombre `hub_page_view`.
   2. En la etiqueta de GA4 (Etiqueta de Google `G-BHR8VBQD0J`): desactiva el envío automático de
      `page_view` (`send_page_view: false`) y añade una etiqueta **Evento de GA4** `page_view` con ese
-     activador y los parámetros `page_location`, `page_title` y `language` (variables de la capa de
-     datos).
+     activador y los parámetros `page_location`, `page_title`, `language` y `site` (variables de la
+     capa de datos; `site` vale `macos` en el hub y `home` en la portada).
   3. En **Consentimiento**, deja las etiquetas de Google con la comprobación integrada (no hace falta
      consentimiento adicional).
   4. Publica el contenedor.
