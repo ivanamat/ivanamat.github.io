@@ -38,11 +38,11 @@
 - [x] 7.5 `release-drift` en verde.
 
 ## 8. Publicador y apps (con confirmación del usuario)
-- [ ] 8.1 Etiquetas `publisher-v2.0.0` y `publisher-v2`.
-- [ ] 8.2 File Transfer y Sitemap Generator: `distribute.yml` con `publisher-v2.0.0`, URL nuevas en README, CHANGELOG, guías, `changelog.py` y `release.yml`; en File Transfer, la URL de `UserManualView.swift`.
-- [ ] 8.3 Prueba de principio a fin: **Distribute** con la versión vigente de cada app (idempotente).
+- [x] 8.1 Etiquetas `publisher-v2.0.0` y `publisher-v2`.
+- [x] 8.2 File Transfer y Sitemap Generator: `distribute.yml` con `publisher-v2.0.0`, URL nuevas en README, CHANGELOG, guías, `changelog.py` y `release.yml`; en File Transfer, la URL de `UserManualView.swift`.
+- [x] 8.3 Prueba de principio a fin: **Distribute** con la versión vigente de cada app (idempotente).
 
 ## 9. Cierre
-- [ ] 9.1 Archivar `ivanamat.github.io-old`.
-- [ ] 9.2 `CLAUDE.md` común, memoria y remoto git local.
+- [x] 9.1 Archivar `ivanamat.github.io-old`.
+- [x] 9.2 `CLAUDE.md` común, memoria y remoto git local.
 - [ ] 9.3 Usuario: renombrar en GA4 la dimensión «Web» a «Sección», reenviar el sitemap en Search Console y, si quiere, borrar la propiedad `/macos/`.
