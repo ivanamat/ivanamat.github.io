@@ -1,19 +1,19 @@
 ---
-title: "如何为网站生成 sitemap.xml：适用于 Mac 的 Sitemap Generator 0.2"
+title: "如何为网站生成 sitemap.xml：适用于 Mac 的 Sitemap Generator 0.2.1"
 description: "在 Mac 上免费生成任意网站的 sitemap.xml 网站地图：抓取整个网站，遵守 robots.txt 和 noindex，并导出为 XML、TXT、HTML、CSV 或 JSON 格式。"
 date: "2026-12-09"
-image: /assets/posts/sitemap-generator-0-2/og.png
+image: /assets/posts/sitemap-generator-0-2-1/og.png
 ---
 
-# 如何用 Sitemap Generator 0.2 为网站生成 sitemap.xml
+# 如何用 Sitemap Generator 0.2.1 为网站生成 sitemap.xml
 
 <PostMeta />
 
 **站点地图**（网站地图，sitemap）就是 `sitemap.xml` 文件，它告诉 Google、Bing、百度等搜索引擎你的网站有哪些页面、哪些页面需要收录。**Sitemap Generator** 是我为 macOS 开发的站点地图生成器：输入网站地址，应用会像搜索引擎一样抓取整个网站，几秒钟后就能得到一个 `sitemap.xml`，可以直接上传到服务器并提交到 Google Search Console。它免费、原生，适用于任何公开网站，无论是用 WordPress、Shopify、Wix、静态网站生成器搭建，还是手写的网站。
 
-0.2 版本支持**六种语言**，新增**设置窗口**、可同时抓取多个网站的**标签页**，以及**五种导出格式**：XML、TXT、HTML、CSV 和 JSON。
+0.2.1 版本支持**六种语言**，新增**设置窗口**、可同时抓取多个网站的**标签页**，以及**五种导出格式**：XML、TXT、HTML、CSV 和 JSON。
 
-![Sitemap Generator 抓取网站后的界面：站点地图中有 73 个网址，页面列表显示 HTTP 状态，侧边栏为抓取设置](/assets/posts/sitemap-generator-0-2/main-window.png){.screenshot}
+![Sitemap Generator 抓取网站后的界面：站点地图中有 73 个网址，页面列表显示 HTTP 状态，侧边栏为抓取设置](/assets/posts/sitemap-generator-0-2-1/main-window.png){.screenshot}
 
 ## 什么是 sitemap.xml？为什么你的网站需要它？
 
@@ -63,11 +63,11 @@ image: /assets/posts/sitemap-generator-0-2/og.png
 
 抓取结束后也可以修改这些选项，XML 会立即重新生成，无需重新抓取。
 
-## 0.2 版本新功能
+## 0.2.1 版本新功能
 
 ### 五种导出格式，或全部打包为 ZIP
 
-![Sitemap Generator 的导出面板：可选择网址范围，以及 sitemap.xml、urls.txt、sitemap.html、sitemap.csv、sitemap.json 和全部打包为 ZIP 文件等格式](/assets/posts/sitemap-generator-0-2/export.png){.screenshot}
+![Sitemap Generator 的导出面板：可选择网址范围，以及 sitemap.xml、urls.txt、sitemap.html、sitemap.csv、sitemap.json 和全部打包为 ZIP 文件等格式](/assets/posts/sitemap-generator-0-2-1/export.png){.screenshot}
 
 - **`sitemap.xml`**：提交给搜索引擎。
 - **`urls.txt`**：每行一个网址，便于导入其他工具。Google 和 Bing 也接受它作为站点地图。

@@ -1,11 +1,11 @@
 ---
-title: "Cómo crear el sitemap.xml de tu web: Sitemap Generator 0.2 para Mac"
+title: "Cómo crear el sitemap.xml de tu web: Sitemap Generator 0.2.1 para Mac"
 description: "Genera gratis el sitemap.xml de cualquier web desde tu Mac: rastrea el sitio, respeta robots.txt y noindex, y exporta XML, TXT, HTML, CSV o JSON."
 date: "2026-12-09"
-image: /assets/posts/sitemap-generator-0-2/og.png
+image: /assets/posts/sitemap-generator-0-2-1/og.png
 ---
 
-# Cómo crear el sitemap.xml de tu web con Sitemap Generator 0.2
+# Cómo crear el sitemap.xml de tu web con Sitemap Generator 0.2.1
 
 <PostMeta />
 
@@ -16,10 +16,10 @@ buscador y en unos segundos tienes un `sitemap.xml` listo para subir a tu servid
 Search Console. Es gratuita, nativa y funciona con cualquier web pública, esté hecha con WordPress,
 Shopify, Wix, PrestaShop, Joomla, un generador estático o a mano.
 
-La versión 0.2 llega en **seis idiomas**, con una **ventana de Ajustes**, **pestañas** para rastrear
+La versión 0.2.1 llega en **seis idiomas**, con una **ventana de Ajustes**, **pestañas** para rastrear
 varios sitios a la vez y **cinco formatos de exportación**: XML, TXT, HTML, CSV y JSON.
 
-![Sitemap Generator tras rastrear un sitio web: 73 URLs en el sitemap, la lista de páginas con su estado HTTP y los ajustes del rastreo en la barra lateral](/assets/posts/sitemap-generator-0-2/main-window.png){.screenshot}
+![Sitemap Generator tras rastrear un sitio web: 73 URLs en el sitemap, la lista de páginas con su estado HTTP y los ajustes del rastreo en la barra lateral](/assets/posts/sitemap-generator-0-2-1/main-window.png){.screenshot}
 
 ## ¿Qué es un sitemap.xml y por qué lo necesita tu web?
 
@@ -81,11 +81,11 @@ habituales:
 Estas opciones se cambian al terminar el rastreo y el XML se regenera al instante, sin volver a
 rastrear.
 
-## Novedades de la versión 0.2
+## Novedades de la versión 0.2.1
 
 ### Exporta en cinco formatos, o todos en un ZIP
 
-![Hoja Exportar de Sitemap Generator con la selección de URLs y los formatos sitemap.xml, urls.txt, sitemap.html, sitemap.csv, sitemap.json y todos en un archivo ZIP](/assets/posts/sitemap-generator-0-2/export.png){.screenshot}
+![Hoja Exportar de Sitemap Generator con la selección de URLs y los formatos sitemap.xml, urls.txt, sitemap.html, sitemap.csv, sitemap.json y todos en un archivo ZIP](/assets/posts/sitemap-generator-0-2-1/export.png){.screenshot}
 
 - **`sitemap.xml`** para los buscadores.
 - **`urls.txt`**, una URL por línea, para otras herramientas. Google y Bing también lo aceptan como
