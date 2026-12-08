@@ -12,4 +12,4 @@
 ## 3. GitHub y verificación
 - [x] 3.1 Crear la etiqueta `triage` (con confirmación del usuario).
 - [x] 3.2 Tests, comprobaciones, compilación y publicación.
-- [ ] 3.3 Comprobar en GitHub el selector y los dos formularios.
+- [x] 3.3 Comprobar en GitHub el selector y los dos formularios (confirmado por el usuario el 8 de diciembre de 2026).
