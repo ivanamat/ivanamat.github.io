@@ -73,3 +73,16 @@
 .VPLink.vp-external-link-icon[href^="https://ivanamat.github.io/"]:not(.no-icon)::after {
   display: none;
 }
+
+/* Cabecera sin línea de separación mientras no se ha hecho scroll, en todas las páginas (como en las
+   portadas). VitePress la muestra siempre en las páginas con barra lateral o sin layout home. */
+.VPNavBar.top:not(.screen-open) .divider,
+.VPNavBar.top:not(.screen-open) .divider-line {
+  background-color: transparent !important;
+}
+.VPNavBar.top .VPNavBarTitle.has-sidebar .title {
+  border-bottom-color: transparent;
+}
+.VPNav:has(.VPNavBar.top) ~ .VPLocalNav {
+  border-bottom-color: transparent;
+}
