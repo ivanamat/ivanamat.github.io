@@ -26,7 +26,8 @@ export const historyUrl = (slug: string) => `${RELEASES_URL}?q=${encodeURICompon
 export const iconPath = (slug: string, dark = false) => {
   const files = dark ? darkIconFiles : iconFiles
   const name = dark ? 'icon-dark-256.png' : 'icon-256.png'
-  return files.some((f) => f.includes(`/apps/${slug}/icon/${name}`)) ? `/assets/apps/${slug}/icon/${name}` : null
+  // Las páginas usan el WebP que sync-assets genera junto a cada PNG (site-performance, H-45).
+  return files.some((f) => f.includes(`/apps/${slug}/icon/${name}`)) ? `/assets/apps/${slug}/icon/${name.replace(/\.png$/, '.webp')}` : null
 }
 
 export { compareSemver, visiblePrerelease } from '../../scripts/lib/semver.mjs'

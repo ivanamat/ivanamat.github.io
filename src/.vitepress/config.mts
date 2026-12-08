@@ -5,8 +5,11 @@ import { loadApps } from './apps.mts'
 import { buildLocales, searchLocales, ui } from './locales.mts'
 import { base, seoHead, siteUrl, sitemapItems } from './seo.mts'
 import { analyticsHeadScript } from './analytics.mts'
+import { heroImage, imagesPlugin } from './images.mts'
 
 const asset = (p: string) => `${base}assets/${p}`
+// Originales de las imágenes (PNG), para su tamaño (H-45).
+const ASSETS = resolve(import.meta.dirname, '../assets')
 const apps = loadApps()
 // Páginas que no deben indexarse (redirecciones de descarga): se excluyen también del sitemap.
 const noindexUrls = new Set<string>()
@@ -17,7 +20,11 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   // Enlaces externos del contenido en otra pestaña y sin acceso a esta ventana (issue-reporting, H-44).
-  markdown: { externalLinks: { target: '_blank', rel: 'noopener noreferrer' } },
+  markdown: {
+    externalLinks: { target: '_blank', rel: 'noopener noreferrer' },
+    // Imágenes en WebP con tamaño, carga diferida y decodificación asíncrona (site-performance, H-45).
+    config: (md) => imagesPlugin(md, ASSETS),
+  },
   // La raíz (docs/index.md) solo redirige al idioma; los textos de cada idioma están en locales.mts.
   lang: 'en-US',
   title: ui.en.title,
@@ -54,6 +61,9 @@ export default defineConfig({
       }
       noindexUrls.add(pageData.relativePath.replace(/\.md$/, ''))
     }
+    // Imagen principal de las portadas en WebP, con tamaño, prioridad alta y precarga (H-45).
+    const preload = heroImage(pageData.frontmatter, ASSETS)
+    if (preload) pageData.frontmatter.head.push(preload)
     // Canonical, hreflang, Open Graph, Twitter y JSON-LD (seo.mts).
     pageData.frontmatter.head.push(
       ...seoHead(
@@ -63,7 +73,7 @@ export default defineConfig({
     )
   },
   themeConfig: {
-    logo: { src: '/assets/brand/png/logo-tile-64.png', alt: 'AMAT' },
+    logo: { src: '/assets/brand/png/logo-tile-64.webp', alt: 'AMAT', width: 24, height: 24 },
     siteTitle: 'Iván Amat',
     socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat' }],
     search: { provider: 'local', options: { locales: searchLocales } },

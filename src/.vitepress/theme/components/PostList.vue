@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as posts } from '../posts.data.mts'
 import { useStrings } from '../strings'
+import { webpPath } from '../../../scripts/lib/webp-path.mjs'
 
 const { t, code } = useStrings()
 const { lang } = useData()
@@ -16,7 +17,7 @@ const fmt = (d: string) => new Intl.DateTimeFormat(lang.value, { dateStyle: 'lon
     <p v-if="!list.length">{{ t.postEmpty }}</p>
     <article v-for="p in list" :key="p.url" class="post-card">
       <a :href="withBase(p.url)" class="post-link">
-        <img v-if="p.image" :src="withBase(p.image)" alt="" class="post-image" loading="lazy" width="1200" height="630" />
+        <img v-if="p.image" :src="withBase(webpPath(p.image))" alt="" class="post-image" loading="lazy" width="1200" height="630" />
         <div class="post-body">
           <time :datetime="p.date" class="post-date">{{ fmt(p.date) }}</time>
           <h2 class="post-title">{{ p.title }}</h2>

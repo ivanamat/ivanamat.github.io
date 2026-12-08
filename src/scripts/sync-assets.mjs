@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Copia los recursos web de assets/ a docs/public/assets/ (ignorado por git) antes de compilar (H-13).
 // Solo formatos web; nunca assets/brand/source/ (originales de trabajo) ni otros archivos.
+// Además genera un .webp junto a cada .png, que es lo que usan las páginas (site-performance, H-45).
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMain } from './lib/is-main.mjs'
+import { webpOptions } from './lib/images.mjs'
 
 export const WEB_EXTENSIONS = new Set(['.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico'])
 const EXCLUDED_DIRS = new Set(['source'])
@@ -49,8 +51,20 @@ export function syncAssets(root, publicDir = join(root, 'docs/public')) {
   return copied.sort()
 }
 
+/** Crea <assets>/<ruta>.webp para cada PNG copiado (rutas relativas a assets/). Devuelve cuántos. */
+export async function generateWebp(assetsOut, rels) {
+  const { default: sharp } = await import('sharp')
+  const pngs = rels.filter((r) => extname(r).toLowerCase() === '.png')
+  await Promise.all(pngs.map((rel) => {
+    const src = join(assetsOut, rel)
+    return sharp(src).webp(webpOptions(rel)).toFile(src.replace(/\.png$/i, '.webp'))
+  }))
+  return pngs.length
+}
+
 if (isMain(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
   const copied = syncAssets(root)
-  console.log(`sync-assets: ${copied.length} archivos copiados a docs/public/assets/`)
+  const webp = await generateWebp(join(root, 'docs/public/assets'), copied)
+  console.log(`sync-assets: ${copied.length} archivos copiados a docs/public/assets/ y ${webp} WebP generados`)
 }

@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@vueuse/core": "12.8.2",
+    "sharp": "^0.34.5",
     "vitepress": "1.6.4"
   }
 }

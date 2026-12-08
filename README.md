@@ -125,6 +125,10 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   `feature_request.yml`, sin issues en blanco). El desplegable de apps debe coincidir con `src/apps/*/app.json`
   (`npm run check:issue-forms` en la CI); `new-app.sh` añade la app nueva. El sitio enlaza a
   `issues/new/choose`.
+- **Rendimiento (H-45):** `npm run assets` genera un `.webp` junto a cada PNG (con `sharp`); Markdown,
+  portadas, logotipo y componentes usan el WebP con `width` y `height` (`.vitepress/images.mts`). La imagen de
+  las portadas se precarga con prioridad alta y Tag Manager se descarga tras el evento `load`. La caché de
+  GitHub Pages (`max-age=600`) no se puede cambiar.
 - **Search Console (H-32):** una sola propiedad de prefijo de URL, `https://ivanamat.github.io/`,
   verificada con las dos etiquetas `google-site-verification` de `src/.vitepress/config.mts` (la del
   dominio y la de la antigua propiedad `/macos/`), que no se deben quitar. Solo se envía `/sitemap.xml`.

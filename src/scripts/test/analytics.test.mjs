@@ -24,3 +24,21 @@ test('el sitio compilado carga el contenedor sin <noscript>', async () => {
   assert.ok(html.indexOf("gtag('consent','default'") < html.indexOf('gtm.js?id='))
   assert.ok(!html.includes('googletagmanager.com/ns.html'))
 })
+
+test('Tag Manager se descarga después de cargar la página (H-45)', () => {
+  const s = analyticsHeadScript()
+  // gtm.js entra en dataLayer al principio; la descarga del contenedor espera a «load».
+  assert.ok(s.indexOf("event:'gtm.js'") < s.indexOf("addEventListener('load'"))
+  assert.match(s, /readyState==='complete'/)
+  assert.match(s, /requestIdleCallback\(load,\{timeout:2000\}\)/)
+  const run = new Function('window', 'document', 'setTimeout', s.replace(/^window\.dataLayer[\s\S]*?\n\(function\(w,d/m, '(function(w,d'))
+  const inserted = []
+  const listeners = {}
+  const doc = { readyState: 'loading', getElementsByTagName: () => [{ parentNode: { insertBefore: (j) => inserted.push(j.src) } }], createElement: () => ({}) }
+  const win = { dataLayer: [], addEventListener: (e, f) => { listeners[e] = f } }
+  run(win, doc, (f) => f())
+  assert.equal(inserted.length, 0)
+  assert.equal(win.dataLayer[0].event, 'gtm.js')
+  listeners.load()
+  assert.deepEqual(inserted, [`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`])
+})

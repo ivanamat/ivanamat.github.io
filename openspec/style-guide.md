@@ -69,6 +69,10 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 - Imagen social: 1200 × 630, fondo `#1D1D1F`, icono a la izquierda y texto claro.
 - Todas las imágenes con `alt` descriptivo.
 
+**Formato servido (H-45):** los originales son PNG en `src/assets/`; las páginas usan el WebP que se genera al
+compilar (calidad 90 en logotipos e iconos, sin pérdida en capturas), siempre con `width` y `height`. Favicon,
+manifiesto y `og:image` siguen en PNG.
+
 ## 6. Tono y textos
 
 - Español de España claro y profesional; inglés natural, no traducción literal.

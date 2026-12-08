@@ -13,8 +13,8 @@ const dark = computed(() => iconPath(props.slug, true))
 <template>
   <span class="app-icon" :style="{ width: `${size}px`, height: `${size}px` }">
     <template v-if="light">
-      <img :class="{ 'only-light': dark }" :src="withBase(light)" :alt="app.name" :width="size" :height="size" />
-      <img v-if="dark" class="only-dark" :src="withBase(dark)" :alt="app.name" :width="size" :height="size" />
+      <img :class="{ 'only-light': dark }" :src="withBase(light)" :alt="app.name" :width="size" :height="size" decoding="async" />
+      <img v-if="dark" class="only-dark" :src="withBase(dark)" :alt="app.name" :width="size" :height="size" decoding="async" />
     </template>
     <span v-else class="placeholder" :style="{ fontSize: `${size * 0.45}px` }" role="img" :aria-label="app.name">
       {{ app.name.charAt(0) }}
