@@ -20,7 +20,12 @@
     ]
   },
   "languages": [
-    "es"
+    "es",
+    "en",
+    "fr",
+    "de",
+    "pt-BR",
+    "zh-Hans"
   ],
   "signed": false,
   "stable": {
