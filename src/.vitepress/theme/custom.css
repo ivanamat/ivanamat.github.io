@@ -75,14 +75,23 @@
 }
 
 /* Cabecera sin línea de separación mientras no se ha hecho scroll, en todas las páginas (como en las
-   portadas). VitePress la muestra siempre en las páginas con barra lateral o sin layout home. */
+   portadas). VitePress la muestra siempre en las páginas con barra lateral o sin layout home. La línea
+   bajo «Iván Amat», encima de la barra lateral, se mantiene siempre. */
 .VPNavBar.top:not(.screen-open) .divider,
 .VPNavBar.top:not(.screen-open) .divider-line {
   background-color: transparent !important;
 }
-.VPNavBar.top .VPNavBarTitle.has-sidebar .title {
-  border-bottom-color: transparent;
-}
 .VPNav:has(.VPNavBar.top) ~ .VPLocalNav {
   border-bottom-color: transparent;
+}
+
+/* Cursor: flecha sobre el texto, como en una app de macOS. Los enlaces y botones mantienen la mano y los
+   campos editables, el cursor de texto. Seleccionar y copiar sigue funcionando. */
+html {
+  cursor: default;
+}
+input,
+textarea,
+[contenteditable='true'] {
+  cursor: text;
 }
