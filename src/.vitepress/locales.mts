@@ -307,7 +307,7 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
             },
             outline: { label: t.outline, level: [2, 3] },
             docFooter: { prev: t.prev, next: t.next },
-            lastUpdated: { text: t.lastUpdated, formatOptions: { dateStyle: 'medium' } },
+            lastUpdated: { text: t.lastUpdated, formatOptions: { dateStyle: 'medium', forceLocale: true } },
             langMenuLabel: t.langMenu,
             darkModeSwitchLabel: t.appearance,
             lightModeSwitchTitle: t.toLight,

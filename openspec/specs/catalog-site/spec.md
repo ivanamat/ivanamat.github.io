@@ -142,3 +142,10 @@ La barra lateral de las páginas de apps DEBE (MUST) mostrar «Apps» como prime
 - **GIVEN** la guía de uso de una app en `/macos/es/`
 - **WHEN** el visitante pulsa «Apps» en la parte superior de la barra lateral
 - **THEN** llega a `/macos/es/apps/`, el catálogo con todas las apps
+
+### Requirement: Acceso al catálogo desde la portada de las aplicaciones
+El botón principal de la portada de las aplicaciones (`/<idioma>/apps/`) DEBE (MUST) decir «Ver todas las aplicaciones», en el idioma de la página, y llevar al catálogo (`/<idioma>/apps/all`).
+
+#### Scenario: Ver todas desde la portada
+- **WHEN** el visitante está en `/es/apps/` y pulsa «Ver todas las aplicaciones»
+- **THEN** llega a `/es/apps/all`

@@ -22,6 +22,9 @@ El usuario pide (8 de diciembre de 2026):
 - **Botón de la portada de las aplicaciones:** dice «Ver todas las aplicaciones», en cada idioma, y lleva
   a `/<idioma>/apps/all`.
 
+- **Fecha «Actualizado»:** se muestra en el idioma de la página (`forceLocale`), no en el del navegador.
+- **Título de Inicio:** «Iván Amat · GitHub» en los seis idiomas y en `/`.
+
 ## Impacto
 - **Specs:** `site-localization` (selector de idioma), `domain-integration` (apariencia) y
   `catalog-site` (botón de la portada).

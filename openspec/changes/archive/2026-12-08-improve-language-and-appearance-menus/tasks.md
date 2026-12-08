@@ -11,3 +11,7 @@
 ## 3. Documentación y verificación
 - [x] 3.1 Guía de estilo §4 y README.
 - [x] 3.2 Tests, comprobaciones, compilación y capturas: claro, oscuro y automático, escritorio y móvil, y varios idiomas.
+
+## 4. Ajustes pedidos durante la revisión
+- [x] 4.1 Título de Inicio «Iván Amat · GitHub».
+- [x] 4.2 Fecha «Actualizado» en el idioma de la página.
