@@ -50,3 +50,6 @@
 - [x] 9.1 Archivar `ivanamat.github.io-old`.
 - [x] 9.2 `CLAUDE.md` común, memoria y remoto git local.
 - [ ] 9.3 Usuario: renombrar en GA4 la dimensión «Web» a «Sección», reenviar el sitemap en Search Console y, si quiere, borrar la propiedad `/macos/`.
+
+Nota (8 dic 2026): el idioma de reserva de la raíz pasó a ser el español con el cambio archivado
+`2026-12-08-default-to-spanish`; el delta de `site-localization` de este cambio ya lo refleja.

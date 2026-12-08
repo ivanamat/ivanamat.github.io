@@ -114,7 +114,8 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
 ### SEO
 
 - Cada página tiene título y descripción propios (`npm run check:seo` en la CI).
-- `src/.vitepress/seo.mts` añade canonical, `hreflang` (es, en y `x-default`), Open Graph, Twitter y
+- `src/.vitepress/seo.mts` añade canonical, `hreflang` (los seis idiomas y `x-default`, que es la versión en
+  inglés en las páginas interiores y la raíz en la portada), Open Graph, Twitter y
   JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
 - El sitemap único (`/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
   descarga, las de `/macos/` y la 404. `robots.txt` (en `src/docs/public/`) apunta a él.
@@ -145,6 +146,10 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
 - **Menús de idioma y apariencia (H-41):** `src/.vitepress/theme/components/menus/` sustituye por alias de Vite
   (`config.mts`) a los componentes de VitePress: los seis idiomas con ✓ en el actual, y «Automático / Claro /
   Oscuro» con ✓, donde «Automático» (por defecto) sigue la apariencia del sistema.
+- **Idioma de la raíz:** idioma guardado > idioma del navegador si es uno de los seis > español
+  (`DEFAULT_LANG` en `domain.mts`).
+- **Cabecera y cursor (H-42):** sin línea de separación hasta hacer scroll, igual en todas las páginas, y flecha
+  sobre el texto (`custom.css`).
 - Google Tag Manager `GTM-PD2KCFR2`, con la etiqueta de GA4 `G-BHR8VBQD0J`, se carga con el **Modo
   de consentimiento v2** denegado por defecto (`src/.vitepress/analytics.mts`). GA4 no guarda cookies
   hasta que el visitante acepta en el aviso (`ConsentBanner.vue`).

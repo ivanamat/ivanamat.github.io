@@ -18,11 +18,15 @@ Cada página indexable DEBE (MUST) tener:
 - **THEN** su HTML contiene un `<title>` y una `meta description` en inglés distintos de los de cualquier otra página, `canonical` hacia su URL absoluta y `og:locale` `en_US` con `og:locale:alternate` `es_ES`
 
 ### Requirement: Alternativas de idioma
-Cada página DEBE (MUST) declarar con `<link rel="alternate" hreflang>` su versión en cada uno de los seis idiomas (`es`, `en`, `fr`, `de`, `pt-BR`, `zh-Hans`) y `x-default`, y su `og:locale` con las demás como `og:locale:alternate`. La raíz del sitio es la `x-default` de la portada y redirige por idioma.
+Cada página DEBE (MUST) declarar con `<link rel="alternate" hreflang>` su versión en cada uno de los seis idiomas (`es`, `en`, `fr`, `de`, `pt-BR`, `zh-Hans`) y `x-default`, y su `og:locale` con las demás como `og:locale:alternate`. La `x-default` de las páginas interiores es su versión en inglés; la de la portada es la raíz del sitio, que redirige por idioma.
 
 #### Scenario: Página con traducción
 - **WHEN** se compila `es/apps/<slug>/user_guide`
 - **THEN** contiene `hreflang="es"` hacia sí misma, `hreflang="pt-BR"` hacia `pt/apps/<slug>/user_guide`, `hreflang="zh-Hans"` hacia `zh/apps/<slug>/user_guide`, las demás y `hreflang="x-default"`
+
+#### Scenario: Buscador en un idioma no disponible
+- **WHEN** se compila `fr/apps/all`
+- **THEN** su `hreflang="x-default"` apunta a `https://ivanamat.github.io/en/apps/all`
 
 ### Requirement: Datos estructurados
 El sitio DEBE (MUST) incluir JSON-LD válido:

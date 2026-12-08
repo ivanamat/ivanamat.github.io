@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Redirección inicial por idioma
-La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si no hay, al del navegador si es uno de los seis (`pt*` → `/pt/`, `zh*` → `/zh/`), y a `/en/` en cualquier otro caso, conservando la consulta y el ancla. Sin JavaScript, muestra enlaces a los seis idiomas.
+La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si no hay, al del navegador si es uno de los seis (`pt*` → `/pt/`, `zh*` → `/zh/`), y a `/es/` en cualquier otro caso, conservando la consulta y el ancla. Sin JavaScript, muestra enlaces a los seis idiomas.
 
 #### Scenario: Navegador en español
 - **GIVEN** un navegador con el idioma preferido `es-ES`
@@ -21,7 +21,7 @@ La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si
 #### Scenario: Otro idioma
 - **GIVEN** un navegador con el idioma preferido `it-IT`
 - **WHEN** abre la raíz del sitio
-- **THEN** llega a `/en/`
+- **THEN** llega a `/es/`
 
 #### Scenario: Raíz antigua del hub
 - **GIVEN** un navegador con el idioma preferido `de-DE`

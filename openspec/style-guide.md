@@ -56,6 +56,8 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 | Aviso flotante | `--vp-c-bg-elv`, radio 14 px, sombra `0 12px 40px rgba(0,0,0,.18)` | `ConsentBanner.vue`; opciones con el mismo peso |
 | Avisos de contenido | `::: info`, `::: tip`, `::: warning` de VitePress | Con título corto |
 | Menú con selección | Lista del menú de VitePress; la opción en uso lleva a la izquierda una ✓ (`--vp-c-brand-1`) y va en negrita; las demás dejan el mismo hueco | Idioma y apariencia (Automático / Claro / Oscuro), `components/menus/` (H-41) |
+| Cabecera | Sin línea de separación con scroll 0 y con ella al bajar, igual en todas las páginas; la línea bajo el título, encima de la barra lateral, siempre | `custom.css` (H-42) |
+| Cursor | Flecha sobre el texto; mano en enlaces y botones; cursor de texto solo en campos editables | `custom.css` (H-42) |
 
 ## 5. Iconos, imágenes y capturas
 
