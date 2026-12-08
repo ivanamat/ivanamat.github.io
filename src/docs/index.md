@@ -11,14 +11,14 @@ head:
     - {}
     - |
       // Redirección inicial por idioma, igual que en /macos/ (domain.mts): idioma guardado > idioma del
-      // navegador (es, en, fr, de, pt*, zh*) > inglés.
+      // navegador (es, en, fr, de, pt*, zh*) > español.
       (function () {
         var supported = ['es', 'en', 'fr', 'de', 'pt', 'zh'], lang
         try { lang = localStorage.getItem('hub-lang') } catch (e) {}
         if (supported.indexOf(lang) < 0) {
           var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
           var first = String(prefs[0] || '').toLowerCase().slice(0, 2)
-          lang = supported.indexOf(first) >= 0 ? first : 'en'
+          lang = supported.indexOf(first) >= 0 ? first : 'es'
         }
         // Conserva la consulta y el ancla (utm_*, gtm_debug de Tag Assistant…).
         location.replace(lang + '/' + location.search + location.hash)

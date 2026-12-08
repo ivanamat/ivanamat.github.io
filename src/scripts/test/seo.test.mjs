@@ -23,7 +23,7 @@ test('hreflang: traducciones y x-default', () => {
     { lang: 'de', url: `${U}de/apps/macos-file-transfer-client/user_guide` },
     { lang: 'pt-BR', url: `${U}pt/apps/macos-file-transfer-client/user_guide` },
     { lang: 'zh-Hans', url: `${U}zh/apps/macos-file-transfer-client/user_guide` },
-    { lang: 'x-default', url: `${U}en/apps/macos-file-transfer-client/user_guide` },
+    { lang: 'x-default', url: `${U}es/apps/macos-file-transfer-client/user_guide` },
   ])
   assert.deepEqual(alternates('en/index.md', srcDir).at(-1), { lang: 'x-default', url: U })
 })

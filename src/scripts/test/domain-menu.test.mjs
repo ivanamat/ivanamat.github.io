@@ -2,6 +2,7 @@
 // en el mismo orden, sin elementos propios del hub; «Apps» va arriba en la barra lateral.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { buildLocales } from '../../.vitepress/locales.mts'
 import { LANG_CODES, NAV, NAV_TEXT, sectionOf } from '../../.vitepress/domain.mts'
 
@@ -46,4 +47,12 @@ test('«Todas las aplicaciones» es el primer elemento de la barra lateral y lle
     assert.equal(sidebar[0].items, undefined)
     assert.ok(sidebar.length > 1)
   }
+})
+
+test('redirección inicial: idioma guardado > navegador > español', async () => {
+  const { languageRedirectScript, DEFAULT_LANG } = await import('../../.vitepress/domain.mts')
+  assert.equal(DEFAULT_LANG, 'es')
+  assert.ok(languageRedirectScript().includes(":'es'}"))
+  const root = readFileSync(new URL('../../docs/index.md', import.meta.url), 'utf8')
+  assert.match(root, /indexOf\(first\) >= 0 \? first : 'es'/)
 })

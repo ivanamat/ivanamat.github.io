@@ -42,17 +42,17 @@ Todas las páginas DEBEN (MUST) mostrar un selector de idioma con los seis idiom
 - **THEN** ve los seis idiomas en el orden de siempre, con la ✓ junto a «Français»
 
 ### Requirement: Redirección inicial por idioma
-La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si no hay, al del navegador si es uno de los seis (`pt*` → `/pt/`, `zh*` → `/zh/`), y a `/en/` en cualquier otro caso. Sin JavaScript, muestra enlaces a los seis idiomas.
+La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si no hay, al del navegador si es uno de los seis (`pt*` → `/pt/`, `zh*` → `/zh/`), y a `/es/` en cualquier otro caso. Sin JavaScript, muestra enlaces a los seis idiomas.
 
 #### Scenario: Navegador en español
 - **GIVEN** un navegador con el idioma preferido `es-ES`
-- **WHEN** abre `https://ivanamat.github.io/macos/`
-- **THEN** llega a `https://ivanamat.github.io/macos/es/`
+- **WHEN** abre `https://ivanamat.github.io/`
+- **THEN** llega a `https://ivanamat.github.io/es/`
 
 #### Scenario: Navegador en francés
 - **GIVEN** un navegador con el idioma preferido `fr-FR`
-- **WHEN** abre `https://ivanamat.github.io/macos/`
-- **THEN** llega a `https://ivanamat.github.io/macos/fr/`
+- **WHEN** abre `https://ivanamat.github.io/`
+- **THEN** llega a `https://ivanamat.github.io/fr/`
 
 #### Scenario: Portugués de Portugal
 - **GIVEN** un navegador con el idioma preferido `pt-PT`
@@ -62,7 +62,7 @@ La raíz del sitio DEBE (MUST) redirigir al idioma guardado por el usuario o, si
 #### Scenario: Otro idioma
 - **GIVEN** un navegador con el idioma preferido `it-IT`
 - **WHEN** abre la raíz del sitio
-- **THEN** llega a `/en/`
+- **THEN** llega a `/es/`
 
 ### Requirement: Fechas en el idioma de la página
 La fecha de última actualización de cada página DEBE (MUST) mostrarse con el formato del idioma de la página, no con el del navegador.

@@ -16,7 +16,7 @@ export const LANGUAGES = [
 
 export type LangCode = (typeof LANGUAGES)[number]['code']
 export const LANG_CODES = LANGUAGES.map((l) => l.code) as LangCode[]
-export const DEFAULT_LANG: LangCode = 'en'
+export const DEFAULT_LANG: LangCode = 'es'
 
 /** Webs del dominio: ruta base de cada una (hoy, una sola en la raíz; H-36). */
 export const SITES = { home: '/' } as const
@@ -71,7 +71,7 @@ export function sectionOf(pathname: string): string {
 /** Claves de localStorage compartidas por todo el dominio (mismo origen). */
 export const STORAGE = { consent: 'hub-consent', lang: 'hub-lang' } as const
 
-/** Script de la raíz de cada web: idioma guardado > idioma del navegador > inglés. */
+/** Script de la raíz de cada web: idioma guardado > idioma del navegador > español. */
 export function languageRedirectScript(): string {
   return `(function(){var s=${JSON.stringify(LANG_CODES)},l;try{l=localStorage.getItem('${STORAGE.lang}')}catch(e){}` +
     `if(s.indexOf(l)<0){var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],` +

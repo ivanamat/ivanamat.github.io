@@ -41,7 +41,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 export function redirectPage(to) {
   const abs = `${ORIGIN}${to}`
-  const lang = to.match(/^\/([a-z]{2})\//)?.[1] ?? 'en'
+  const lang = to.match(/^\/([a-z]{2})\//)?.[1] ?? 'es'
   return `<!DOCTYPE html>\n<html lang="${lang}"><head><meta charset="utf-8"><title>Iván Amat</title>` +
     `<link rel="canonical" href="${esc(abs)}">` +
     `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script>` +
