@@ -65,4 +65,4 @@ File Transfer 需要 macOS 15 Sequoia 或更高版本，支持搭载 Apple 芯�
 - [安装 File Transfer](/zh/apps/macos-file-transfer-client/install)：下载、SHA-256 校验以及首次打开的方法。
 - [使用指南](/zh/apps/macos-file-transfer-client/user_guide)：逐步介绍所有功能。
 
-如果发现错误或希望增加某项功能，可以[在 GitHub 上提交 issue](https://github.com/ivanamat/ivanamat.github.io/issues)。
+如果发现错误或希望增加某项功能，可以[在 GitHub 上提交 issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose)。

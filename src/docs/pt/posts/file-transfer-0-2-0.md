@@ -84,4 +84,4 @@ O File Transfer requer o macOS 15 Sequoia ou posterior, em um Mac com Apple Sili
   com todas as funções explicadas passo a passo.
 
 Se encontrar um erro ou sentir falta de algo, você pode
-[abrir uma issue no GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[abrir uma issue no GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

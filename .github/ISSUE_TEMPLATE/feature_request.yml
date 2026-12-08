@@ -1,0 +1,47 @@
+# Formulario de sugerencias (spec issue-reporting, H-44). Las opciones de «app» deben coincidir con las de
+# bug_report.yml (`npm run check:issue-forms`).
+name: Sugerencia / Feature request
+description: Propón una mejora o una función nueva. / Suggest an improvement or a new feature.
+title: "[Sugerencia / Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por la idea. Busca antes si ya existe una sugerencia parecida.
+        Thanks for the idea. Please search for a similar request first.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Aplicación / App
+      description: ¿Para qué es la sugerencia? / What is the suggestion for?
+      options:
+        - "File Transfer"
+        - "Sitemap Generator"
+        - "Portal web / General"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta / Proposal
+      description: Qué te gustaría que hiciera. / What you would like it to do.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve / Problem it solves
+      description: Qué necesitas hacer hoy y por qué cuesta. / What you need to do today and why it's hard.
+    validations:
+      required: true
+  - type: textarea
+    id: macos-fit
+    attributes:
+      label: Encaje con macOS / How it fits macOS
+      description: Cómo encajaría con el resto de macOS (menús, atajos, Finder, Ajustes…) o con otras apps que lo hagan bien. / How it would fit with the rest of macOS (menus, shortcuts, Finder, Settings…) or other apps that do it well.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Información adicional / Additional context
+      description: Capturas, bocetos o enlaces. / Screenshots, sketches or links.

@@ -16,6 +16,8 @@ export default defineConfig({
   srcDir: 'docs',
   cleanUrls: true,
   lastUpdated: true,
+  // Enlaces externos del contenido en otra pestaña y sin acceso a esta ventana (issue-reporting, H-44).
+  markdown: { externalLinks: { target: '_blank', rel: 'noopener noreferrer' } },
   // La raíz (docs/index.md) solo redirige al idioma; los textos de cada idioma están en locales.mts.
   lang: 'en-US',
   title: ui.en.title,

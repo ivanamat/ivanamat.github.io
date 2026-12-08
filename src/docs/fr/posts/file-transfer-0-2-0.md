@@ -87,4 +87,4 @@ Intel.
   avec toutes les fonctions expliquées pas à pas.
 
 Si vous trouvez un bug ou s’il vous manque quelque chose, vous pouvez
-[ouvrir une issue sur GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[ouvrir une issue sur GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

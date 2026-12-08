@@ -83,4 +83,4 @@ File Transfer requires macOS 15 Sequoia or later, on a Mac with Apple silicon or
   with every feature explained step by step.
 
 If you find a bug or miss something, you can
-[open an issue on GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[open an issue on GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

@@ -1,0 +1,85 @@
+# Formulario de incidencias (spec issue-reporting, H-44). Las opciones de «app» deben coincidir con los
+# nombres de src/apps/*/app.json más «Portal web / General»: lo comprueba `npm run check:issue-forms` y
+# `src/scripts/new-app.sh` añade las apps nuevas.
+name: Incidencia / Bug report
+description: Algo no funciona como debería en una aplicación o en el sitio. / Something doesn't work as expected in an app or on the website.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Antes de enviarla, revisa la [guía de uso](https://ivanamat.github.io/es/apps/all) de la aplicación y busca si ya existe una incidencia parecida.
+        Thanks for reporting. Before sending it, check the app's [user guide](https://ivanamat.github.io/en/apps/all) and search for a similar issue.
+
+        **Esta incidencia es pública:** no incluyas contraseñas, claves, nombres de servidores ni datos personales.
+        **This issue is public:** don't include passwords, keys, server names or personal data.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Aplicación / App
+      description: ¿Dónde ocurre? / Where does it happen?
+      options:
+        - "File Transfer"
+        - "Sitemap Generator"
+        - "Portal web / General"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Versión de la aplicación / App version
+      description: En «Acerca de» de la aplicación. Para el sitio web, déjalo en blanco. / In the app's «About» window. Leave it blank for the website.
+      placeholder: "0.2.0"
+  - type: input
+    id: macos-version
+    attributes:
+      label: Versión de macOS / macOS version
+      description: Menú Apple → Acerca de este Mac. / Apple menu → About This Mac.
+      placeholder: "macOS 15.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Arquitectura / Architecture
+      options:
+        - "Apple Silicon (M1, M2, M3, M4…)"
+        - "Intel"
+        - "No lo sé / I don't know"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+      placeholder: |
+        1. Abre… / Open…
+        2. Pulsa… / Click…
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado / Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento actual / Actual behavior
+      description: Qué ocurre, incluido cualquier mensaje de error. / What happens, including any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registros / Logs
+      description: Si los hay, pégalos aquí sin datos privados. / If any, paste them here without private data.
+      render: shell
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Capturas / Screenshots
+      description: Arrastra aquí imágenes o vídeos. / Drag images or videos here.

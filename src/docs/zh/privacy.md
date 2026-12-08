@@ -10,7 +10,7 @@ description: 本网站会统计哪些数据、使用哪些工具和 Cookie、依
 ## 负责人
 
 本网站由 **Iván Amat** 发布。如有任何隐私问题，请在
-[GitHub 上提交 issue](https://github.com/ivanamat/ivanamat.github.io/issues)。
+[GitHub 上提交 issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose)。
 
 ## 统计内容和原因
 

@@ -44,4 +44,4 @@ leurs sommes de contrôle et la documentation pour l’utilisateur.
 - Chaque application a une page d’**installation**, avec la configuration requise et le téléchargement de la
   dernière version, et un **guide d’utilisation**.
 - Vous avez trouvé un bug ou vous avez une suggestion ? Ouvrez une
-  [issue](https://github.com/ivanamat/ivanamat.github.io/issues).
+  [issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

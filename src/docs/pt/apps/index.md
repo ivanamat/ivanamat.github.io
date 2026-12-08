@@ -44,4 +44,4 @@ documentação para o usuário.
 - Cada aplicativo tem uma página de **instalação**, com os requisitos e o download da versão mais recente,
   e um **guia de uso**.
 - Encontrou um erro ou tem uma sugestão? Abra uma
-  [issue](https://github.com/ivanamat/ivanamat.github.io/issues).
+  [issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

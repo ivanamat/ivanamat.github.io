@@ -24,7 +24,7 @@ if [[ -z "$name" ]]; then
   # macos-otra-app → Otra App (sin el prefijo macos-)
   name="$(echo "${slug#macos-}" | tr '-' ' ' | awk '{for (i = 1; i <= NF; i++) $i = toupper(substr($i, 1, 1)) substr($i, 2)} 1')"
 fi
-[[ "$name" != *'|'* && "$name" != *'\'* ]] || die "el nombre no puede contener «|» ni «\\»"
+[[ "$name" != *'|'* && "$name" != *'\'* && "$name" != *'"'* ]] || die "el nombre no puede contener «|», «\\» ni comillas dobles"
 
 # Comprobar todo antes de escribir nada.
 targets=("$ROOT/apps/$slug")
@@ -50,8 +50,20 @@ for dir in "$TEMPLATE"/pages/*/; do
   done
 done
 
+# Formularios de incidencias y sugerencias (issue-reporting, H-44): la app nueva, antes de «Portal web / General».
+FORMS="${ISSUE_FORMS_DIR:-$ROOT/../.github/ISSUE_TEMPLATE}"
+for form in bug_report.yml feature_request.yml; do
+  f="$FORMS/$form"
+  if [[ -f "$f" ]] && grep -q '^ *- "Portal web / General"$' "$f"; then
+    awk -v name="$name" '/^ *- "Portal web \/ General"$/ { match($0, /^ */); printf "%s- \"%s\"\n", substr($0, 1, RLENGTH), name } { print }' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+  else
+    echo "new-app: aviso: no se ha podido añadir «${name}» a $form; añádelo a mano" >&2
+  fi
+done
+
 echo "App «${name}» ($slug) creada:"
 echo "  apps/$slug/app.json         → completa el resumen en cada idioma y los requisitos"
 echo "  docs/<idioma>/apps/$slug/   → presentación, instalación y guía"
 echo "  assets/apps/$slug/icon/     → añade icon-1024.png (y los demás tamaños)"
+echo "  .github/ISSUE_TEMPLATE/      → «${name}» añadida a los formularios de incidencias y sugerencias"
 echo "Después configura el repo privado ivanamat/$slug (ver README.md)."

@@ -12,7 +12,7 @@ usan y cómo puedes decidir sobre ellos.
 ## Responsable
 
 El sitio lo publica **Iván Amat**. Para cualquier consulta sobre privacidad, abre una
-[incidencia en GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[incidencia en GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 ## Qué se mide y para qué
 

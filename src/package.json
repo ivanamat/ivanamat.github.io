@@ -15,7 +15,8 @@
     "test": "node --test scripts/test/",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:naming": "node scripts/check-naming.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:issue-forms": "node scripts/check-issue-forms.mjs"
   },
   "devDependencies": {
     "@vueuse/core": "12.8.2",

@@ -56,6 +56,9 @@ jobs:
       - name: SEO (títulos, descripciones y textos alternativos)
         working-directory: src
         run: npm run check:seo
+      - name: Formularios de incidencias (apps del desplegable)
+        working-directory: src
+        run: npm run check:issue-forms
 
       - name: Compilar el sitio
         working-directory: src

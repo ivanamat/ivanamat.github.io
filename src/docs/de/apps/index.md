@@ -44,4 +44,4 @@ Prüfsummen und die Dokumentation für die Nutzer veröffentlicht.
 - Jede Anwendung hat eine **Installationsseite** mit den Voraussetzungen und dem Download der neuesten
   Version sowie ein **Benutzerhandbuch**.
 - Einen Fehler gefunden oder einen Vorschlag? Eröffne ein
-  [Issue](https://github.com/ivanamat/ivanamat.github.io/issues).
+  [Issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

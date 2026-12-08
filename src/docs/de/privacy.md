@@ -12,7 +12,7 @@ wofür sie verwendet werden und wie du darüber entscheiden kannst.
 ## Verantwortlicher
 
 Die Website wird von **Iván Amat** veröffentlicht. Bei Fragen zum Datenschutz eröffne ein
-[Issue auf GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[Issue auf GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 ## Was gemessen wird und warum
 

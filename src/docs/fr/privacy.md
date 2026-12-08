@@ -12,7 +12,7 @@ du domaine ; votre choix concernant les cookies vaut pour toutes),
 ## Responsable
 
 Le site est publié par **Iván Amat**. Pour toute question sur la confidentialité, ouvrez une
-[issue sur GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[issue sur GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 ## Ce qui est mesuré et pourquoi
 

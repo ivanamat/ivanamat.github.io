@@ -1,0 +1,12 @@
+# Selector de formularios (spec issue-reporting, H-44): solo incidencias y sugerencias, sin issues en blanco.
+blank_issues_enabled: false
+contact_links:
+  - name: Aplicaciones para macOS / macOS apps
+    url: https://ivanamat.github.io/es/apps/all
+    about: Catálogo, instalación y guías de uso de cada aplicación. / Catalog, installation and user guides for each app.
+  - name: Publicaciones / Posts
+    url: https://ivanamat.github.io/es/posts/
+    about: Novedades de cada versión. / What's new in each release.
+  - name: Privacidad / Privacy
+    url: https://ivanamat.github.io/es/privacy
+    about: Qué datos recoge el sitio y cómo ejercer tus derechos. / What data the website collects and how to exercise your rights.

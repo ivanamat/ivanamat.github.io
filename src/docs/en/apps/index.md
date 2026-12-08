@@ -43,4 +43,4 @@ end-user documentation are published.
   one tag per app and version (for example, `macos-file-transfer-client-v0.1.0`).
 - Each app has an **installation** page, with the requirements and the download of the latest
   version, and a **user guide**.
-- Found a bug or have a suggestion? Open an [issue](https://github.com/ivanamat/ivanamat.github.io/issues).
+- Found a bug or have a suggestion? Open an [issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

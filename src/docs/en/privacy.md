@@ -12,7 +12,7 @@ used for and how you can decide about it.
 ## Controller
 
 The site is published by **Iván Amat**. For any privacy question, open an
-[issue on GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[issue on GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 ## What is measured and why
 

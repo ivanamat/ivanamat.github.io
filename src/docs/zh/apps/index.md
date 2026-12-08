@@ -41,4 +41,4 @@ features:
 - 安装包托管在 [GitHub Releases](https://github.com/ivanamat/ivanamat.github.io/releases)，每个应用的每个版本都有一个标签
   （例如 `macos-file-transfer-client-v0.1.0`）。
 - 每个应用都有一个**安装**页面（包含系统要求和最新版本下载）以及一份**使用指南**。
-- 发现了错误或有建议？请提交 [issue](https://github.com/ivanamat/ivanamat.github.io/issues)。
+- 发现了错误或有建议？请提交 [issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose)。

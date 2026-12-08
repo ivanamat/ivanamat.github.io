@@ -44,4 +44,4 @@ sus sumas de verificación y la documentación para el usuario final.
 - Cada aplicación tiene una página de **instalación**, con los requisitos y la descarga de la última
   versión, y una **guía de uso**.
 - ¿Has encontrado un error o tienes una sugerencia? Abre una
-  [incidencia](https://github.com/ivanamat/ivanamat.github.io/issues).
+  [incidencia](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

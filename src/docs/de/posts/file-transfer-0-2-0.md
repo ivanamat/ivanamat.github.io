@@ -88,4 +88,4 @@ File Transfer benötigt macOS 15 Sequoia oder neuer, auf einem Mac mit Apple Chi
   mit allen Funktionen Schritt für Schritt erklärt.
 
 Wenn du einen Fehler findest oder dir etwas fehlt, kannst du
-[ein Issue auf GitHub eröffnen](https://github.com/ivanamat/ivanamat.github.io/issues).
+[ein Issue auf GitHub eröffnen](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).

@@ -22,7 +22,7 @@ the website in six languages and the automation that keeps everything up to date
 | **Sitemap Generator**: crawls your website and builds its sitemap.xml | [Install](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install) | [Guide](https://ivanamat.github.io/en/apps/macos-sitemap-generator/user_guide) |
 
 Each release is tagged `<app>-vX.Y.Z` (for example, `macos-file-transfer-client-v0.1.1`) and ships the
-`.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/ivanamat.github.io/issues).
+`.dmg` with its `SHA256SUMS.txt`. Found a bug? [Open an issue](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 The technical documentation of the repository (structure, development, adding apps and the release
 flow) is written in Spanish below.
@@ -121,6 +121,10 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   descarga, las de `/macos/` y la 404. `robots.txt` (en `src/docs/public/`) apunta a él.
 - **Formato del sitemap (H-43):** tras `vitepress build`, `scripts/sitemap-format.mjs` lo reescribe con el
   formato de Sitemap Generator para macOS (una etiqueta por línea, prioridad, frecuencia e imágenes).
+- **Incidencias y sugerencias (H-44):** formularios bilingües en `.github/ISSUE_TEMPLATE/` (`bug_report.yml`,
+  `feature_request.yml`, sin issues en blanco). El desplegable de apps debe coincidir con `src/apps/*/app.json`
+  (`npm run check:issue-forms` en la CI); `new-app.sh` añade la app nueva. El sitio enlaza a
+  `issues/new/choose`.
 - **Search Console (H-32):** una sola propiedad de prefijo de URL, `https://ivanamat.github.io/`,
   verificada con las dos etiquetas `google-site-verification` de `src/.vitepress/config.mts` (la del
   dominio y la de la antigua propiedad `/macos/`), que no se deben quitar. Solo se envía `/sitemap.xml`.
@@ -186,6 +190,8 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
      `fr`, `de`, `pt` y `zh`).
    - Añade el icono en `src/assets/apps/macos-otra-app/icon/` (`icon-1024.png` y los demás tamaños; ver
      [`src/assets/README.md`](src/assets/README.md)).
+   - El script añade «Otra App» a los formularios de incidencias y sugerencias
+     (`.github/ISSUE_TEMPLATE/`); `npm run check:issue-forms` lo comprueba.
 
    Hasta su primera versión, la app aparece en el catálogo como «Próximamente».
 2. **En el repo privado** `ivanamat/macos-otra-app`:

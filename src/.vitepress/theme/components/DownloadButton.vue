@@ -28,7 +28,7 @@ const archs = computed(() => data.value.requirements.arch.map((a) => t.value.arc
           <p class="meta sha"><span>{{ t.sha }}</span> <code>{{ data.stable.sha256 }}</code></p>
         </template>
         <p v-else class="meta">{{ t.notYet }}</p>
-        <a class="history" :href="historyUrl(data.slug)">{{ t.history }} →</a>
+        <a class="history" :href="historyUrl(data.slug)" target="_blank" rel="noopener noreferrer">{{ t.history }} →</a>
       </div>
     </div>
     <div v-if="pre" class="pre">

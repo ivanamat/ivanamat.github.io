@@ -12,7 +12,7 @@ que servem e como você pode decidir sobre eles.
 ## Responsável
 
 O site é publicado por **Iván Amat**. Para qualquer dúvida sobre privacidade, abra uma
-[issue no GitHub](https://github.com/ivanamat/ivanamat.github.io/issues).
+[issue no GitHub](https://github.com/ivanamat/ivanamat.github.io/issues/new/choose).
 
 ## O que é medido e por quê
 
