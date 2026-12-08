@@ -10,7 +10,7 @@
   "scripts": {
     "assets": "node scripts/sync-assets.mjs",
     "docs:dev": "npm run assets && vitepress dev",
-    "docs:build": "npm run assets && vitepress build && node scripts/feeds.mjs && node scripts/legacy-redirects.mjs",
+    "docs:build": "npm run assets && vitepress build && node scripts/feeds.mjs && node scripts/sitemap-format.mjs && node scripts/legacy-redirects.mjs",
     "docs:preview": "vitepress preview",
     "test": "node --test scripts/test/",
     "check:i18n": "node scripts/check-i18n.mjs",

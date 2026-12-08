@@ -119,6 +119,8 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
   JSON-LD (`WebSite`, `SoftwareApplication` con la versión vigente y `BreadcrumbList`).
 - El sitemap único (`/sitemap.xml`) incluye las alternativas de idioma y excluye las redirecciones de
   descarga, las de `/macos/` y la 404. `robots.txt` (en `src/docs/public/`) apunta a él.
+- **Formato del sitemap (H-43):** tras `vitepress build`, `scripts/sitemap-format.mjs` lo reescribe con el
+  formato de Sitemap Generator para macOS (una etiqueta por línea, prioridad, frecuencia e imágenes).
 - **Search Console (H-32):** una sola propiedad de prefijo de URL, `https://ivanamat.github.io/`,
   verificada con las dos etiquetas `google-site-verification` de `src/.vitepress/config.mts` (la del
   dominio y la de la antigua propiedad `/macos/`), que no se deben quitar. Solo se envía `/sitemap.xml`.
