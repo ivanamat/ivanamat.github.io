@@ -3,7 +3,7 @@ title: "Guía de uso de File Transfer"
 description: "Guía de uso de File Transfer: Cliente nativo de FTP, SFTP, WebDAV, WebDAVS y S3, con terminal SSH, móviles Android e integración con Finder."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la aplicación; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
 # Guía de uso de File Transfer
@@ -304,7 +304,7 @@ Finder, y es Finder quien muestra el progreso.
 
 ### Activarla
 
-1. Activa **Mostrar en Finder** al pie de la barra lateral de la app.
+1. Activa **Mostrar en Finder** al pie de la barra lateral de la aplicación.
 2. **Solo la primera vez**, macOS pide autorizar la extensión. Ve a **Ajustes del Sistema → General →
    Ítems de inicio y extensiones**, busca **Proveedores de archivos** y activa **File Transfer**. La aplicación te ofrece abrir ese panel directamente.
 3. Abre Finder: en **Ubicaciones** aparece **File Transfer**. Para tener una conexión siempre a
@@ -355,7 +355,7 @@ su propio idioma. El que está en uso lleva una ✓.
 
 Para cambiar el idioma:
 1. Haz clic en el menú **Idioma** y elige el nuevo.
-2. La aplicación pregunta **«¿Reiniciar la app ahora?»**:
+2. La aplicación pregunta **«¿Reiniciar la aplicación ahora?»**:
    - **Reiniciar ahora:** File Transfer se cierra y se vuelve a abrir en el idioma nuevo, con tus
      conexiones. Las transferencias en curso se cancelan, así que espera a que terminen si no
      quieres cortarlas.
@@ -371,7 +371,7 @@ La extensión de Finder toma el idioma nuevo cuando vuelve a arrancar (ver
 ### Archivos simultáneos por conexión
 
 Indica cuántos archivos se transfieren **a la vez en cada conexión** al subir, descargar o copiar
-desde la app. Hay una fila por protocolo:
+desde la aplicación. Hay una fila por protocolo:
 
 | Ajuste | Valores | Por defecto |
 |---|---|---|
@@ -423,7 +423,7 @@ Además de los menús estándar de macOS:
 - **Ayuda → Manual de usuario (⌘?):** abre esta guía dentro de la aplicación, en el idioma que hayas
   elegido. El índice lleva a cada sección y los enlaces externos se abren en el navegador.
 - **Ayuda → Acerca de File Transfer:** la versión instalada y el logotipo AMAT. Está en el menú Ayuda,
-  después del manual, no en el menú de la app.
+  después del manual, no en el menú de la aplicación.
 
 | Atajo | Acción |
 |---|---|
@@ -519,7 +519,7 @@ autorización de la primera vez (ver [§8](#_8-integracion-con-finder)).
 | S3: no se puede renombrar un archivo enorme | S3 no copia objetos de más de 5 GB de una vez. Descárgalo y súbelo con el nombre nuevo. |
 | Android: el móvil no aparece en la barra lateral | Desbloquéalo y elige **Transferencia de archivos** en el aviso de USB. Prueba otro cable: algunos solo cargan. |
 | Android: «El móvil está en uso por otro programa del Mac» | Cierra Captura de Imagen, Fotos, Android File Transfer, OpenMTP o MacDroid, y desconecta y vuelve a conectar el móvil. |
-| Android: tienes Samsung Smart Switch | Sus extensiones se quedan con el móvil aunque borres la app. Desactívalas en Ajustes del Sistema → General → Ítems de inicio y extensiones → Extensiones → Extensiones de controladores (las de Samsung, de DevGuru). |
+| Android: tienes Samsung Smart Switch | Sus extensiones se quedan con el móvil aunque borres la aplicación. Desactívalas en Ajustes del Sistema → General → Ítems de inicio y extensiones → Extensiones → Extensiones de controladores (las de Samsung, de DevGuru). |
 | Android: «El móvil no muestra sus archivos» | El móvil está bloqueado o en modo de solo carga. Desbloquéalo, elige **Transferencia de archivos** y pulsa Actualizar (⌘R). |
 | Finder sigue en el idioma anterior | La extensión de Finder toma el idioma nuevo al volver a arrancar: desactiva y activa «Mostrar en Finder» o reinicia el Mac. |
 | FTP: las transferencias en paralelo van de una en una | El servidor limita las conexiones por IP. Es normal: la aplicación usa las que permite. |

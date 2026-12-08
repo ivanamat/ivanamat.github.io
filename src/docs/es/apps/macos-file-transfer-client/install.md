@@ -23,9 +23,9 @@ de Brasil** y **chino simplificado**. Usa el idioma de macOS y se puede cambiar 
 <!-- download:start -->
 <!-- Bloque generado automáticamente en cada versión; no lo edites a mano. -->
 
-- **Versión:** 0.2.0 (publicada el 2026-12-07)
-- **Descarga:** [AMAT-File-Transfer-0.2.0.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-file-transfer-client-v0.2.0/AMAT-File-Transfer-0.2.0.dmg)
-- **SHA-256:** `6adeea25861d7eeaa2df3383bfe45a3a9540c3dca43886f481202840f4b27178`
+- **Versión:** 0.2.1 (publicada el 2026-12-08)
+- **Descarga:** [AMAT-File-Transfer-0.2.1.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-file-transfer-client-v0.2.1/AMAT-File-Transfer-0.2.1.dmg)
+- **SHA-256:** `6c52aab751e3f038076486b63a86c7215989398f6e12beea4ddbc4037971a9ab`
 - [Todas las versiones](https://github.com/ivanamat/ivanamat.github.io/releases?q=macos-file-transfer-client-v&expanded=true)
 
 <!-- download:end -->

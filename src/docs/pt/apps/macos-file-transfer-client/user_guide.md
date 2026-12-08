@@ -3,7 +3,7 @@ title: "Guia de uso do File Transfer"
 description: "Guia de uso do File Transfer: Cliente nativo de FTP, SFTP, WebDAV, WebDAVS e S3, com terminal SSH, celulares Android e integração com o Finder."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la aplicativo; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
 # Guia de uso do File Transfer

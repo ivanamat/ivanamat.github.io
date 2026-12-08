@@ -3,7 +3,7 @@ title: "Benutzerhandbuch für File Transfer"
 description: "File Transfer-Benutzerhandbuch: Nativer FTP-, SFTP-, WebDAV-, WebDAVS- und S3-Client mit SSH-Terminal, Android-Handys und Finder-Integration."
 outline: [2, 3]
 editLink: false
-# Importada automáticamente de la guía de la Anwendung; los cambios se hacen en su repo.
+# Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
 # Benutzerhandbuch für File Transfer
