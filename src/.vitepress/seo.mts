@@ -22,7 +22,8 @@ export const LOCALES: Record<string, { hreflang: string; og: string; name: strin
   pt: { hreflang: 'pt-BR', og: 'pt_BR', name: 'Iván Amat' },
   zh: { hreflang: 'zh-Hans', og: 'zh_CN', name: 'Iván Amat' },
 }
-const DEFAULT_LANG = 'es'
+// Idioma de x-default para los buscadores (inglés); la raíz del sitio redirige con domain.mts (español).
+const DEFAULT_LANG = 'en'
 
 const T: Record<string, Record<string, string>> = {
   es: { home: 'Inicio', apps: 'Aplicaciones para macOS', install: 'Instalación', user_guide: 'Guía de uso', os: 'o posterior' },
