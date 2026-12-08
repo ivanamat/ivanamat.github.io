@@ -15,16 +15,17 @@ Tools.
 ## Contents
 
 1. [Requirements and installation](#_1-requirements-and-installation)
-2. [The main window](#_2-the-main-window)
-3. [Crawling a site](#_3-crawling-a-site)
-4. [Crawl settings](#_4-crawl-settings)
-5. [Sitemap content](#_5-sitemap-content)
-6. [Reviewing the results](#_6-reviewing-the-results)
-7. [Exporting](#_7-exporting)
-8. [Menus and keyboard shortcuts](#_8-menus-and-keyboard-shortcuts)
-9. [Use cases](#_9-use-cases)
-10. [Privacy and data](#_10-privacy-and-data)
-11. [Troubleshooting](#_11-troubleshooting)
+2. [Language](#_2-language)
+3. [The main window](#_3-the-main-window)
+4. [Crawling a site](#_4-crawling-a-site)
+5. [Crawl settings](#_5-crawl-settings)
+6. [Sitemap content](#_6-sitemap-content)
+7. [Reviewing the results](#_7-reviewing-the-results)
+8. [Exporting](#_8-exporting)
+9. [Menus and keyboard shortcuts](#_9-menus-and-keyboard-shortcuts)
+10. [Use cases](#_10-use-cases)
+11. [Privacy and data](#_11-privacy-and-data)
+12. [Troubleshooting](#_12-troubleshooting)
 
 ---
 
@@ -32,40 +33,61 @@ Tools.
 
 - macOS 15 Sequoia or later, on an Apple silicon or Intel Mac.
 - Download the latest version and install it by following the
-  [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install),
+  [installation page](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install),
   which also explains how to open it the first time if macOS blocks it.
 
 The app file is called `AMATSitemapGenerator.app`, with no spaces, so Terminal paths don't need
 quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **Sitemap Generator**.
 
-## 2. The main window
+## 2. Language
+
+The app is available in Spanish, English, Simplified Chinese, French, Brazilian Portuguese and German.
+
+- **First launch:** if macOS uses one of these languages, the app uses it without asking and follows
+  it if you change the macOS language. If macOS uses another language, the app asks you to choose
+  one, with Spanish already selected.
+- **Changing it later:** in **Settings** (⌘,) → **Language**. The app offers to restart to apply it;
+  if you prefer to do it later, the new language is used the next time you open the app.
+
+The files you export don't change with the language: the XML, the CSV, the JSON and the rest always
+have the same content, so any tool can read them. Only the file name the app suggests when saving
+changes.
+
+## 3. The main window
 
 | Area | What it contains |
 |---|---|
-| **Sidebar** | The settings: Limits, Crawl rules, Sitemap content, Exclude URLs and Identification. Hide or show it from View → «Hide/Show Sidebar». |
+| **Sidebar** | The settings for each crawl: Limits, Scope, Sitemap content and Exclude URLs. Hide or show it from View → «Hide/Show Sidebar». |
 | **URL bar** | The site URL field and the **Crawl** button (or **Stop** while crawling). |
 | **Metrics** | Crawled, Queued, In sitemap, Excluded, Errors and Images, in real time. |
 | **Tabs** | **Pages** (URL table), **sitemap.xml** (the generated XML) and **Log** (what is happening). |
 | **Status bar** | Active and queued requests, or «Done · N URLs in the sitemap», and the elapsed time. |
-| **Toolbar** | Copy XML, Export CSV report and Save sitemap.xml. |
+| **Toolbar** | **Copy XML**, **Export…** and the **Settings** gear. |
 
 The app uses the system colours: it follows light or dark mode and your accent colour. Only the
 metrics, the status badges and the log levels use their own colours (green, orange, red…) so you can
 tell them apart at a glance.
 
-> The app's interface is in Spanish. This guide uses the Spanish labels where it helps you find them
-> (for example, **Rastrear** is Crawl and **Detener** is Stop).
+### Tabs
 
-## 3. Crawling a site
+**File → New Tab** (⌘T) opens another tab in the same window, with standard macOS tabs: you can reorder
+them, move one to its own window or close it with ⌘W.
+- Each tab is an independent crawl, with its own URL, results, filters, sidebar and export. You can
+  crawl several sites at once.
+- Each tab is titled with the domain it crawls.
+- **Copy XML**, **Export…** (⌘S), ⌘R and ⌘. act on the active tab.
+- Closing a tab while it crawls stops its crawl; the other tabs carry on.
+
+## 4. Crawling a site
 
 1. Type the site URL in the URL bar. You can leave out `https://`: `yoursite.com` becomes
    `https://yoursite.com/`.
-2. Press **Rastrear** (Crawl), ⌘R or Return.
+2. Click **Crawl**, or press ⌘R or Return.
 3. Pages appear in the table as they are discovered. You can stop the crawl at any time with
-   **Detener** (Stop) or ⌘.; the sitemap is built from what has been crawled so far.
+   **Stop** or ⌘.; the sitemap is built from what has been crawled so far.
 
 What the app does on each crawl:
-- Reads `/robots.txt` (if «Respect robots.txt» or «Use existing sitemaps» is on).
+- Reads `/robots.txt` (if «Respect robots.txt» or «Use existing sitemaps as seeds» is on).
 - Starts from the start URL (depth 0) and, if enabled, from the URLs in the site's existing sitemaps
   (depth 1).
 - Follows the links on each page that stay on the same site, up to the maximum depth.
@@ -85,37 +107,34 @@ Each URL ends up in one of these states:
 | **Blocked** | Disallowed by robots.txt; it is never requested. | No |
 | **Error 404/500…** | Client, server or network error. | No |
 
-## 4. Crawl settings
+## 5. Crawl settings
 
-The Limits, Rules, Exclusions and Identification settings are locked while a crawl is running. They
-are not saved between sessions.
+The settings are in two places:
+- in the **sidebar**, what changes from one site to another;
+- in the **Settings** window (⌘, or the gear in the toolbar), the technical settings you set once.
 
-### Limits
+All of them are saved and restored when you open the app. With several [tabs](#tabs):
+- Each tab has its own sidebar. A new tab starts with the last values you changed.
+- The sidebar is locked while its tab is crawling, except the sitemap content.
+- The Settings window is shared by all tabs and can be changed at any time: each crawl takes its
+  values when it starts, so a change applies to the next crawl.
+
+### Sidebar: Limits
 
 | Setting | Default | Range | Purpose |
 |---|---|---|---|
 | Max. pages | 2,000 | 1–500,000 | Maximum number of URLs requested. If it is reached, the log tells you how many were left in the queue. |
 | Max. depth | 10 | 0–100 | Clicks from the home page. 0 = only the start URL. |
-| Concurrent requests | 6 | 1–32 | More is faster but puts more load on the server. |
-| Pause between requests | 0 s | 0–5 s | How long each worker waits between one request and the next. |
-| Timeout | 20 s | 5–120 s | How long to wait for a page to respond. |
 
-### Crawl rules
+### Sidebar: Scope
 
 | Setting | Default | What it does |
 |---|---|---|
-| Respect robots.txt | Yes | Doesn't request disallowed URLs (they show as «Blocked») and applies `Crawl-delay` (30 s at most) if it is longer than your pause. |
-| Use existing sitemaps as seed | Yes | Reads the sitemaps listed in robots.txt (or `/sitemap.xml`) to find pages that nothing links to. Each URL is still checked. |
-| Respect noindex | Yes | Excludes pages with `noindex` (meta robots or `X-Robots-Tag` header). |
-| Respect canonical URL | Yes | Excludes pages whose canonical points to another URL and crawls the canonical instead. |
-| Respect nofollow | Yes | Doesn't follow `rel="nofollow"` links or links on pages marked `nofollow`. |
 | Include subdomains | No | Also crawls `blog.yoursite.com`, `shop.yoursite.com`… |
 | Limit to the start path | No | With `https://yoursite.com/blog/`, only crawls what is under `/blog/`. |
 | Include PDFs | Yes | Adds linked PDFs to the sitemap (checked with a HEAD request). |
-| Remove tracking parameters | Yes | Removes `utm_*`, `gclid`, `fbclid`, `msclkid` and similar. |
-| Ignore all query parameters | No | Treats `/p?page=2` as `/p`. Useful on sites with endless filters. |
 
-### Exclude URLs
+### Sidebar: Exclude URLs
 
 One pattern per line, case‑insensitive:
 - With `*` as a wildcard: `*/tag/*`, `*?page=*`, `*/wp-admin/*`.
@@ -124,15 +143,40 @@ One pattern per line, case‑insensitive:
 
 URLs excluded this way are neither crawled nor shown in the results.
 
-### Identification
+### Settings window
+
+**Language** is at the top (see [Language](#_2-language)) and, below a separator line, these sections.
+The **Restore Defaults** button resets them, without touching the language or the sidebar.
+
+**Performance**
+
+| Setting | Default | Range | Purpose |
+|---|---|---|---|
+| Simultaneous requests | 6 | 1–32 | More is faster but puts more load on the server. |
+| Delay between requests | 0 s | 0–5 s | How long each worker waits between one request and the next. |
+| Timeout | 20 s | 5–120 s | How long to wait for a page to respond. |
+
+**Crawl rules**
+
+| Setting | Default | What it does |
+|---|---|---|
+| Respect robots.txt | Yes | Doesn't request disallowed URLs (they show as «Blocked») and applies `Crawl-delay` (30 s at most) if it is longer than your delay. |
+| Use existing sitemaps as seeds | Yes | Reads the sitemaps listed in robots.txt (or `/sitemap.xml`) to find pages that nothing links to. Each URL is still checked. |
+| Respect noindex | Yes | Excludes pages with `noindex` (meta robots or `X-Robots-Tag` header). |
+| Respect canonical URL | Yes | Excludes pages whose canonical points to another URL and crawls the canonical instead. |
+| Respect nofollow | Yes | Doesn't follow `rel="nofollow"` links or links on pages marked `nofollow`. |
+| Remove tracking parameters | Yes | Removes `utm_*`, `gclid`, `fbclid`, `msclkid` and similar. |
+| Ignore all query parameters | No | Treats `/p?page=2` as `/p`. Useful on sites with endless filters. |
+
+**Identification**
 
 The **User-Agent** the crawler identifies itself with. By default it ends in
 `SitemapGenerator/1.0`. robots.txt can give specific rules to the `SitemapGenerator` agent.
 
-## 5. Sitemap content
+## 6. Sitemap content
 
-These settings can be changed at any time, including after the crawl: the XML is rebuilt instantly,
-without crawling again.
+These settings are in the sidebar and can be changed at any time, including after the crawl: the XML
+is rebuilt instantly, without crawling again.
 
 | Setting | Default | Result in the XML |
 |---|---|---|
@@ -146,18 +190,18 @@ URLs are sorted by depth and then alphabetically. With **more than 50,000 URLs**
 limit) the sitemap is split into `sitemap-1.xml`, `sitemap-2.xml`… and `sitemap.xml` becomes an index
 that points to them at the root of your site.
 
-## 6. Reviewing the results
+## 7. Reviewing the results
 
 ### Pages tab
 
-Columns: include checkbox, State, URL, Depth, Priority, Title, Images, Response time and Notes (the
-reason for an exclusion or an error).
+Columns: include checkbox, Status, URL, Depth, Priority, Title, Images, Time and Notes (the reason for
+an exclusion or an error).
 
-- **Filter:** All, In the sitemap, Excluded or Errors.
+- **Filter:** All, In sitemap, Excluded or Errors.
 - **Search:** by URL or title.
 - **Include or exclude by hand:** tick or untick a row's checkbox. For several rows, select them and
-  use the context menu → «Include in the sitemap» or «Exclude from the sitemap».
-- **Context menu:** «Open in browser» (up to 10 URLs) and «Copy URL». Double‑clicking opens the URL.
+  use the context menu → «Include in Sitemap» or «Exclude from Sitemap».
+- **Context menu:** «Open in Browser» (up to 10 URLs) and «Copy URL». Double‑clicking opens the URL.
 
 ### sitemap.xml tab
 
@@ -169,56 +213,100 @@ each file with its number of URLs.
 The crawl messages: robots.txt, sitemaps read, errors for each URL, limits reached and files saved.
 It keeps the last 5,000 entries.
 
-## 7. Exporting
+## 8. Exporting
 
-| Action | Where | Result |
+**Copy XML** (toolbar) copies `sitemap.xml` to the clipboard.
+
+**Export…** (toolbar or ⌘S) opens a sheet with two choices.
+
+**URLs:** what to export. Each option shows how many there are; empty ones are disabled.
+
+| Option | What it contains |
+|---|---|
+| All | Every crawled URL, whatever its status. |
+| Queued | URLs that were discovered but not crawled, because of the page limit or because you stopped the crawl. |
+| In sitemap | The URLs that go in the sitemap. |
+| Excluded | Excluded and blocked URLs, and redirects. |
+| Errors | URLs with an error. |
+| Images | The images on the sitemap's pages, without duplicates, with the page they appear on. |
+
+**Format:** one of these, or **All in a ZIP file**:
+
+| Format | Purpose | Content |
 |---|---|---|
-| **Save sitemap.xml** | Toolbar or ⌘S | With one file, asks where to save `sitemap.xml`. With several, asks for a folder and saves them all. Finder then shows the result. |
-| **Copy XML** | Toolbar | Copies `sitemap.xml` to the clipboard. |
-| **Export CSV report** | Toolbar | `informe-rastreo.csv` with one row per URL: `url, estado, codigo_http, profundidad, en_sitemap, prioridad, titulo, imagenes, hreflang, enlaces, tiempo_ms, lastmod, canonica, notas`. |
+| `sitemap.xml` | Search engines (Google, Bing…) | The sitemap. Only with «In sitemap»: a sitemap with errors or excluded URLs is no use to search engines. |
+| `urls.txt` | Passing the list to another tool | One URL per line. Google and Bing also accept it as a sitemap. |
+| `sitemap.html` | Publishing an index on your website | A self‑contained page, with no external resources, with the domain as its title and the links grouped by section (the first folder of the path). Each link shows the page title. |
+| `sitemap.csv` | Numbers or Excel | One row per URL: `url, estado, codigo_http, profundidad, en_sitemap, prioridad, titulo, imagenes, hreflang, enlaces, tiempo_ms, lastmod, canonica, notas`. With «Queued», only `url, profundidad`; with «Images», `imagen, pagina, pie`. |
+| `sitemap.json` | Developers and scripts | The same data as the CSV, with `sitio`, `generado`, `seleccion`, `total` and the `urls` list. |
 
-Saving and exporting are disabled while a crawl is running.
+The column and key names are always the same, in any language of the app.
 
-## 8. Menus and keyboard shortcuts
+When you click **Export…**:
+- If the result is one file, the app asks where to save it.
+- If there are several (a sitemap with more than 50,000 URLs, or its `urls.txt`, which is split the
+  same way), it asks for a folder and warns you before replacing existing files.
+- With **All in a ZIP file** it saves `sitemap-<domain>-<date>.zip` with every format available for
+  that selection.
+
+Finder then shows the result and the log records it. For any selection other than «In sitemap», the
+suggested names include the selection (for example, `errors.csv`); you can change them when saving.
+The sheet remembers the last selection and format. Exporting is disabled while a crawl is running.
+
+## 9. Menus and keyboard shortcuts
 
 | Shortcut | Action |
 |---|---|
 | ⌘R or Return (in the URL field) | Crawl |
 | ⌘. | Stop the crawl |
-| ⌘S | Save sitemap.xml |
-| View → Hide/Show Sidebar | Show or hide the settings |
+| ⌘S | Export… |
+| ⌘, | Settings |
+| ⌘T | New Tab |
+| ⌘W | Close the tab |
+| View → Hide/Show Sidebar | Show or hide the sidebar |
+| Help → User Guide (⌘?) | This guide, inside the app and in its language |
 | Help → About Sitemap Generator | Panel with the AMAT logo and the version |
 
-## 9. Use cases
+## 10. Use cases
 
-- **First sitemap for a new website:** type the URL, press ⌘R and, when it finishes, ⌘S. Upload
-  `sitemap.xml` to the root of your server and add `Sitemap: https://yoursite.com/sitemap.xml` to your
-  robots.txt.
+- **First sitemap for a new website:** type the URL, press ⌘R and, when it finishes, press ⌘S and
+  export `sitemap.xml` with «In sitemap». Upload it to the root of your server and add
+  `Sitemap: https://yoursite.com/sitemap.xml` to your robots.txt.
 - **Auditing a site:** filter by **Errors** to find broken links (404) and by **Excluded** to review
-  canonicals and `noindex`. Export the CSV to share it.
-- **Shop with endless filters:** turn on «Ignore all query parameters» or exclude `*?*` so you don't
-  crawl thousands of filter combinations.
+  canonicals and `noindex`. Export `sitemap.csv` with «Errors» to share the list of broken links.
+- **A site map page for visitors:** export `sitemap.html` with «In sitemap» and publish it on your
+  website.
+- **Handing everything to a client:** export **All in a ZIP file**.
+- **Shop with endless filters:** turn on «Ignore all query parameters» in Settings or exclude `*?*` so
+  you don't crawl thousands of filter combinations.
 - **Only the blog:** use `https://yoursite.com/blog/` as the start URL and turn on «Limit to the
   start path».
-- **Fragile server:** lower concurrent requests to 1–2 and raise the pause between requests.
+- **Fragile server:** in Settings, lower simultaneous requests to 1–2 and raise the delay between
+  requests.
+- **Several sites at once:** open one tab per site with ⌘T. Each crawl uses its own simultaneous
+  requests, so two crawls of the same server double the load.
 
-## 10. Privacy and data
+## 11. Privacy and data
 
 - The app runs in the **App Sandbox**: it can only connect to the internet and write to the files you
   choose when saving.
-- It doesn't keep settings, history or results: when you quit, everything is discarded.
+- It keeps your settings and language in its preferences, to restore them when you open it. It
+  doesn't keep history or results: when you quit, the crawl results are discarded.
 - The crawler only visits the site you enter (and its subdomains, if you enable them).
 
-## 11. Troubleshooting
+## 12. Troubleshooting
 
 | Problem | Cause and solution |
 |---|---|
-| «Introduce una URL válida…» (enter a valid URL) | The domain must contain a dot (`yoursite.com`) or be `localhost`. |
+| «Enter a valid URL…» | The domain must contain a dot (`yoursite.com`) or be `localhost`. |
 | Only the home page appears | Max. depth is 0, robots.txt blocks the rest, or the home page has no HTML links (for example, a site rendered only with JavaScript). Check the log. |
-| Many «Blocked» pages | robots.txt disallows them. If it's your site and you want them, turn off «Respect robots.txt» or fix the file. |
+| Many «Blocked» pages | robots.txt disallows them. If it's your site and you want them, turn off «Respect robots.txt» in Settings or fix the file. |
 | Many «Excluded» with «The canonical points to…» | They are variants of another URL; the canonical is included. That's correct for a sitemap. |
-| The crawl is slow | robots.txt sets a `Crawl-delay` (the log says so) or the server responds slowly. Raise concurrent requests if the server can handle it. |
-| «The limit of N pages was reached» | Raise «Max. pages» and crawl again. |
-| Timeout errors | Raise «Timeout» or lower concurrent requests. |
-| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install). |
+| The crawl is slow | robots.txt sets a `Crawl-delay` (the log says so) or the server responds slowly. Raise simultaneous requests in Settings if the server can handle it. |
+| «The N-page limit was reached» | Raise «Max. pages» and crawl again. |
+| Timeout errors | In Settings, raise «Timeout» or lower simultaneous requests. |
+| `sitemap.xml` is disabled when exporting | It can only be exported with «In sitemap». Choose that option under URLs. |
+| I can't find a setting in the sidebar | Performance, crawl rules and the User-Agent are in Settings (⌘,). |
+| I changed a setting and the crawl doesn't use it | Settings window changes apply to the next crawl, not to the one in progress. |
+| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/en/apps/macos-sitemap-generator/install). |
 | The site's `.gz` sitemaps aren't read | Compressed sitemaps aren't supported as seeds; pages are still discovered by following links. |

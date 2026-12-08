@@ -1,228 +1,295 @@
 ---
-title: "Sitemap Generator user guide"
+title: "Sitemap Generator 用户指南"
 description: "Sitemap Generator 使用指南：抓取你的网站并生成 sitemap.xml，遵守 robots.txt、noindex、规范网址和 nofollow。"
 outline: [2, 3]
 editLink: false
 # Importada automáticamente de la guía de la app; los cambios se hacen en su repo.
 ---
 
-# Sitemap Generator user guide
+# Sitemap Generator 用户指南
 
-::: info 英文指南
-本指南尚未翻译成简体中文，以下为英文版本。
-:::
+> 持续更新的文档，译自作为参考的西班牙语指南（`docs/es/USER_GUIDE.md`）。每次新增或修改功能时都会更新
+> （见 `openspec/AGENTS.md` §3）。它描述的是仓库 `VERSION` 文件中的版本。
 
-Sitemap Generator crawls your website from a URL, the way a search engine would, and builds the
-`sitemap.xml` you can upload to your server and submit to Google Search Console or Bing Webmaster
-Tools.
+Sitemap Generator 会像搜索引擎一样，从一个 URL 开始抓取你的网站，并生成 `sitemap.xml`，
+你可以把它上传到服务器，并提交给 Google Search Console 或 Bing Webmaster Tools。
 
-## Contents
+## 目录
 
-1. [Requirements and installation](#_1-requirements-and-installation)
-2. [The main window](#_2-the-main-window)
-3. [Crawling a site](#_3-crawling-a-site)
-4. [Crawl settings](#_4-crawl-settings)
-5. [Sitemap content](#_5-sitemap-content)
-6. [Reviewing the results](#_6-reviewing-the-results)
-7. [Exporting](#_7-exporting)
-8. [Menus and keyboard shortcuts](#_8-menus-and-keyboard-shortcuts)
-9. [Use cases](#_9-use-cases)
-10. [Privacy and data](#_10-privacy-and-data)
-11. [Troubleshooting](#_11-troubleshooting)
+1. [系统要求与安装](#_1-系统要求与安装)
+2. [语言](#_2-语言)
+3. [主窗口](#_3-主窗口)
+4. [抓取网站](#_4-抓取网站)
+5. [抓取设置](#_5-抓取设置)
+6. [站点地图内容](#_6-站点地图内容)
+7. [查看结果](#_7-查看结果)
+8. [导出](#_8-导出)
+9. [菜单与键盘快捷键](#_9-菜单与键盘快捷键)
+10. [使用场景](#_10-使用场景)
+11. [隐私与数据](#_11-隐私与数据)
+12. [常见问题](#_12-常见问题)
 
 ---
 
-## 1. Requirements and installation
+## 1. 系统要求与安装
 
-- macOS 15 Sequoia or later, on an Apple silicon or Intel Mac.
-- Download the latest version and install it by following the
-  [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install),
-  which also explains how to open it the first time if macOS blocks it.
+- macOS 15 Sequoia 或更高版本，搭载 Apple 芯片或 Intel 处理器的 Mac。
+- 下载最新版本，并按照[安装页面](https://ivanamat.github.io/zh/apps/macos-sitemap-generator/install)
+  安装；该页面也说明了 macOS 阻止打开时如何首次打开它。
 
-The app file is called `AMATSitemapGenerator.app`, with no spaces, so Terminal paths don't need
-quotes. Finder, the Dock, Launchpad, Spotlight and the menu bar show it as **Sitemap Generator**.
+App 文件名为 `AMATSitemapGenerator.app`，不含空格，因此在“终端”中使用路径时无需加引号。
+“访达”、程序坞、启动台、聚焦和菜单栏中显示的名称为 **Sitemap Generator**。
 
-## 2. The main window
+## 2. 语言
 
-| Area | What it contains |
+App 提供西班牙语、英语、简体中文、法语、巴西葡萄牙语和德语。
+
+- **首次启动：** 如果 macOS 使用其中一种语言，App 会直接使用它，无需询问；之后更改 macOS 的语言时
+  也会随之改变。如果 macOS 使用其他语言，App 会请你选择一种，并已预先选中西班牙语。
+- **之后更改：** 在 **设置**（⌘,）→ **语言** 中更改。App 会提示重新启动以应用新语言；如果你想
+  稍后再重启，新语言将在下次打开 App 时生效。
+
+导出的文件不会随语言改变：XML、CSV、JSON 等文件的内容始终相同，任何工具都能读取。
+只有保存时建议的文件名会改变。
+
+## 3. 主窗口
+
+| 区域 | 内容 |
 |---|---|
-| **Sidebar** | The settings: Limits, Crawl rules, Sitemap content, Exclude URLs and Identification. Hide or show it from View → «Hide/Show Sidebar». |
-| **URL bar** | The site URL field and the **Crawl** button (or **Stop** while crawling). |
-| **Metrics** | Crawled, Queued, In sitemap, Excluded, Errors and Images, in real time. |
-| **Tabs** | **Pages** (URL table), **sitemap.xml** (the generated XML) and **Log** (what is happening). |
-| **Status bar** | Active and queued requests, or «Done · N URLs in the sitemap», and the elapsed time. |
-| **Toolbar** | Copy XML, Export CSV report and Save sitemap.xml. |
+| **边栏** | 每次抓取的设置：限制、范围、站点地图内容和排除 URL。可通过“显示”→“隐藏/显示边栏”来显示或隐藏。 |
+| **URL 栏** | 网站 URL 输入框和 **抓取** 按钮（抓取时变为 **停止**）。 |
+| **指标** | 已抓取、队列中、在站点地图中、已排除、错误和图片，实时更新。 |
+| **标签页** | **页面**（URL 表格）、**sitemap.xml**（生成的 XML）和 **日志**（正在发生的事情）。 |
+| **状态栏** | 进行中和排队的请求，或“完成 · 站点地图中有 N 个 URL”，以及已用时间。 |
+| **工具栏** | **拷贝 XML**、**导出…** 和 **设置** 齿轮。 |
 
-The app uses the system colours: it follows light or dark mode and your accent colour. Only the
-metrics, the status badges and the log levels use their own colours (green, orange, red…) so you can
-tell them apart at a glance.
+App 使用系统颜色：跟随浅色或深色模式以及你的强调色。只有指标、状态标记和日志级别使用
+各自的颜色（绿色、橙色、红色等），便于一眼区分。
 
-> The app's interface is in Spanish. This guide uses the Spanish labels where it helps you find them
-> (for example, **Rastrear** is Crawl and **Detener** is Stop).
+### 标签页
 
-## 3. Crawling a site
+**文件 → 新建标签页**（⌘T）会在同一窗口中打开另一个标签页，使用 macOS 的标准标签页：可以重新排序、
+移到单独的窗口，或用 ⌘W 关闭。
+- 每个标签页都是独立的抓取，拥有自己的 URL、结果、筛选、边栏和导出。你可以同时抓取多个网站。
+- 每个标签页以其抓取的域名为标题。
+- **拷贝 XML**、**导出…**（⌘S）、⌘R 和 ⌘. 作用于当前标签页。
+- 在抓取过程中关闭标签页会停止该抓取；其他标签页不受影响。
 
-1. Type the site URL in the URL bar. You can leave out `https://`: `yoursite.com` becomes
-   `https://yoursite.com/`.
-2. Press **Rastrear** (Crawl), ⌘R or Return.
-3. Pages appear in the table as they are discovered. You can stop the crawl at any time with
-   **Detener** (Stop) or ⌘.; the sitemap is built from what has been crawled so far.
+## 4. 抓取网站
 
-What the app does on each crawl:
-- Reads `/robots.txt` (if «Respect robots.txt» or «Use existing sitemaps» is on).
-- Starts from the start URL (depth 0) and, if enabled, from the URLs in the site's existing sitemaps
-  (depth 1).
-- Follows the links on each page that stay on the same site, up to the maximum depth.
-- **Normalises** each URL before crawling it, so the same page isn't fetched twice with small
-  variations: lowercase domain, no `#fragment`, no default port and, if you ask for it, no tracking
-  parameters (`utm_*`, `gclid`, `fbclid`…).
-- **Does not crawl** images, stylesheets, scripts, fonts, videos, archives or office documents: they
-  aren't pages for a sitemap.
+1. 在 URL 栏中输入网站 URL。可以省略 `https://`：`yoursite.com` 会变为 `https://yoursite.com/`。
+2. 点按 **抓取**，或按 ⌘R 或 Return 键。
+3. 页面一经发现就会出现在表格中。你可以随时点按 **停止** 或按 ⌘. 停止抓取；站点地图将根据
+   已抓取的内容生成。
 
-Each URL ends up in one of these states:
+每次抓取时 App 会：
+- 读取 `/robots.txt`（如果开启了“遵守 robots.txt”或“以现有站点地图作为起点”）。
+- 从起始 URL（深度 0）开始；如果已开启，也从网站现有站点地图中的 URL（深度 1）开始。
+- 跟随每个页面中仍属于同一网站的链接，直到最大深度。
+- 在抓取前**规范化**每个 URL，避免同一页面因细微差异被抓取两次：域名小写、去掉 `#片段`、
+  去掉默认端口，并可按需去掉跟踪参数（`utm_*`、`gclid`、`fbclid` 等）。
+- **不抓取**图片、样式表、脚本、字体、视频、压缩包或办公文档：它们不是站点地图中的页面。
 
-| State | Meaning | In the sitemap? |
+每个 URL 最终处于以下状态之一：
+
+| 状态 | 含义 | 在站点地图中？ |
 |---|---|---|
-| **OK 200** | A valid HTML page or PDF. | Yes |
-| **Redirect 301/302…** | Redirects to another URL; the app crawls the target. | No |
-| **Excluded** | `noindex`, a different canonical or non‑HTML content. The note gives the reason. | No |
-| **Blocked** | Disallowed by robots.txt; it is never requested. | No |
-| **Error 404/500…** | Client, server or network error. | No |
+| **OK 200** | 有效的 HTML 页面或 PDF。 | 是 |
+| **重定向 301/302…** | 重定向到另一个 URL；App 会抓取目标。 | 否 |
+| **已排除** | `noindex`、规范网址不同或不是 HTML 内容。备注中会说明原因。 | 否 |
+| **已阻止** | 被 robots.txt 禁止；从不请求。 | 否 |
+| **错误 404/500…** | 客户端、服务器或网络错误。 | 否 |
 
-## 4. Crawl settings
+## 5. 抓取设置
 
-The Limits, Rules, Exclusions and Identification settings are locked while a crawl is running. They
-are not saved between sessions.
+设置分布在两个地方：
+- **边栏**中是每个网站各不相同的设置；
+- **设置**窗口（⌘, 或工具栏中的齿轮）中是只需设置一次的技术设置。
 
-### Limits
+所有设置都会保存，并在打开 App 时恢复。使用多个[标签页](#标签页)时：
+- 每个标签页都有自己的边栏。新标签页从你上次更改的值开始。
+- 标签页抓取期间，其边栏会被锁定，站点地图内容除外。
+- 设置窗口由所有标签页共用，可以随时更改：每次抓取在开始时读取设置，因此更改会在下一次抓取时生效。
 
-| Setting | Default | Range | Purpose |
+### 边栏：限制
+
+| 设置 | 默认值 | 范围 | 用途 |
 |---|---|---|---|
-| Max. pages | 2,000 | 1–500,000 | Maximum number of URLs requested. If it is reached, the log tells you how many were left in the queue. |
-| Max. depth | 10 | 0–100 | Clicks from the home page. 0 = only the start URL. |
-| Concurrent requests | 6 | 1–32 | More is faster but puts more load on the server. |
-| Pause between requests | 0 s | 0–5 s | How long each worker waits between one request and the next. |
-| Timeout | 20 s | 5–120 s | How long to wait for a page to respond. |
+| 最大页数 | 2,000 | 1–500,000 | 请求的 URL 数量上限。达到上限时，日志会提示队列中剩余多少个。 |
+| 最大深度 | 10 | 0–100 | 从首页开始的点击次数。0 = 仅起始 URL。 |
 
-### Crawl rules
+### 边栏：范围
 
-| Setting | Default | What it does |
+| 设置 | 默认值 | 作用 |
 |---|---|---|
-| Respect robots.txt | Yes | Doesn't request disallowed URLs (they show as «Blocked») and applies `Crawl-delay` (30 s at most) if it is longer than your pause. |
-| Use existing sitemaps as seed | Yes | Reads the sitemaps listed in robots.txt (or `/sitemap.xml`) to find pages that nothing links to. Each URL is still checked. |
-| Respect noindex | Yes | Excludes pages with `noindex` (meta robots or `X-Robots-Tag` header). |
-| Respect canonical URL | Yes | Excludes pages whose canonical points to another URL and crawls the canonical instead. |
-| Respect nofollow | Yes | Doesn't follow `rel="nofollow"` links or links on pages marked `nofollow`. |
-| Include subdomains | No | Also crawls `blog.yoursite.com`, `shop.yoursite.com`… |
-| Limit to the start path | No | With `https://yoursite.com/blog/`, only crawls what is under `/blog/`. |
-| Include PDFs | Yes | Adds linked PDFs to the sitemap (checked with a HEAD request). |
-| Remove tracking parameters | Yes | Removes `utm_*`, `gclid`, `fbclid`, `msclkid` and similar. |
-| Ignore all query parameters | No | Treats `/p?page=2` as `/p`. Useful on sites with endless filters. |
+| 包括子域名 | 否 | 同时抓取 `blog.yoursite.com`、`shop.yoursite.com` 等。 |
+| 仅限起始路径 | 否 | 使用 `https://yoursite.com/blog/` 时，只抓取 `/blog/` 下的内容。 |
+| 包括 PDF | 是 | 将链接到的 PDF 加入站点地图（用 HEAD 请求检查）。 |
 
-### Exclude URLs
+### 边栏：排除 URL
 
-One pattern per line, case‑insensitive:
-- With `*` as a wildcard: `*/tag/*`, `*?page=*`, `*/wp-admin/*`.
-- With `regex:` at the start, a regular expression: `regex:/\d{4}/\d{2}/$`.
-- Lines starting with `#` are comments.
+每行一个模式，不区分大小写：
+- 使用 `*` 作为通配符：`*/tag/*`、`*?page=*`、`*/wp-admin/*`。
+- 以 `regex:` 开头时为正则表达式：`regex:/\d{4}/\d{2}/$`。
+- 以 `#` 开头的行是注释。
 
-URLs excluded this way are neither crawled nor shown in the results.
+这样排除的 URL 既不会被抓取，也不会显示在结果中。
 
-### Identification
+### 设置窗口
 
-The **User-Agent** the crawler identifies itself with. By default it ends in
-`SitemapGenerator/1.0`. robots.txt can give specific rules to the `SitemapGenerator` agent.
+顶部是 **语言**（见[语言](#_2-语言)），分隔线下方是以下几部分。**恢复默认设置** 按钮会将它们恢复为
+默认值，不会改动语言和边栏。
 
-## 5. Sitemap content
+**性能**
 
-These settings can be changed at any time, including after the crawl: the XML is rebuilt instantly,
-without crawling again.
+| 设置 | 默认值 | 范围 | 用途 |
+|---|---|---|---|
+| 并发请求数 | 6 | 1–32 | 越多越快，但服务器负载也越大。 |
+| 请求间隔 | 0 秒 | 0–5 秒 | 每个工作线程在两次请求之间的等待时间。 |
+| 超时 | 20 秒 | 5–120 秒 | 等待页面响应的时间。 |
 
-| Setting | Default | Result in the XML |
+**抓取规则**
+
+| 设置 | 默认值 | 作用 |
 |---|---|---|
-| Images | Yes | One `<image:image>` per image on the page (up to 1,000). |
-| Alternate languages | Yes | One `<xhtml:link rel="alternate" hreflang="…">` per language. |
-| Last modified date | Yes | `<lastmod>` when the server or the page provides the date. |
-| Change frequency | Yes, weekly | `<changefreq>` with the chosen frequency. |
-| Priority | Yes | `<priority>`: automatic (1.0 for the home page, 0.2 less per level, down to 0.1) or fixed at 0.5. |
+| 遵守 robots.txt | 是 | 不请求被禁止的 URL（显示为“已阻止”），并在 `Crawl-delay`（最多 30 秒）大于你的间隔时应用它。 |
+| 以现有站点地图作为起点 | 是 | 读取 robots.txt 中列出的站点地图（或 `/sitemap.xml`），以发现没有链接指向的页面。每个 URL 仍会被检查。 |
+| 遵守 noindex | 是 | 排除带有 `noindex` 的页面（meta robots 或 `X-Robots-Tag` 标头）。 |
+| 遵守规范网址 | 是 | 排除规范网址指向其他 URL 的页面，并改为抓取规范网址。 |
+| 遵守 nofollow | 是 | 不跟随 `rel="nofollow"` 链接，也不跟随标记为 `nofollow` 的页面上的链接。 |
+| 移除跟踪参数 | 是 | 移除 `utm_*`、`gclid`、`fbclid`、`msclkid` 等。 |
+| 忽略所有查询参数 | 否 | 把 `/p?page=2` 视为 `/p`。适用于筛选条件无穷多的网站。 |
 
-URLs are sorted by depth and then alphabetically. With **more than 50,000 URLs** (the protocol
-limit) the sitemap is split into `sitemap-1.xml`, `sitemap-2.xml`… and `sitemap.xml` becomes an index
-that points to them at the root of your site.
+**标识**
 
-## 6. Reviewing the results
+抓取工具用来标识自己的 **User-Agent**。默认以 `SitemapGenerator/1.0` 结尾。robots.txt 可以为
+`SitemapGenerator` 代理设定专门的规则。
 
-### Pages tab
+## 6. 站点地图内容
 
-Columns: include checkbox, State, URL, Depth, Priority, Title, Images, Response time and Notes (the
-reason for an exclusion or an error).
+这些设置位于边栏，可以随时更改，包括抓取结束后：XML 会立即重新生成，无需再次抓取。
 
-- **Filter:** All, In the sitemap, Excluded or Errors.
-- **Search:** by URL or title.
-- **Include or exclude by hand:** tick or untick a row's checkbox. For several rows, select them and
-  use the context menu → «Include in the sitemap» or «Exclude from the sitemap».
-- **Context menu:** «Open in browser» (up to 10 URLs) and «Copy URL». Double‑clicking opens the URL.
-
-### sitemap.xml tab
-
-The generated XML, read‑only and selectable, with its size. If it is split, a picker lets you view
-each file with its number of URLs.
-
-### Log tab
-
-The crawl messages: robots.txt, sitemaps read, errors for each URL, limits reached and files saved.
-It keeps the last 5,000 entries.
-
-## 7. Exporting
-
-| Action | Where | Result |
+| 设置 | 默认值 | XML 中的结果 |
 |---|---|---|
-| **Save sitemap.xml** | Toolbar or ⌘S | With one file, asks where to save `sitemap.xml`. With several, asks for a folder and saves them all. Finder then shows the result. |
-| **Copy XML** | Toolbar | Copies `sitemap.xml` to the clipboard. |
-| **Export CSV report** | Toolbar | `informe-rastreo.csv` with one row per URL: `url, estado, codigo_http, profundidad, en_sitemap, prioridad, titulo, imagenes, hreflang, enlaces, tiempo_ms, lastmod, canonica, notas`. |
+| 图片 | 是 | 页面上每张图片一个 `<image:image>`（最多 1,000 张）。 |
+| 其他语言版本 | 是 | 每种语言一个 `<xhtml:link rel="alternate" hreflang="…">`。 |
+| 修改日期 | 是 | 服务器或页面提供日期时输出 `<lastmod>`。 |
+| 更改频率 | 是，每周 | 使用所选频率的 `<changefreq>`。 |
+| 优先级 | 是 | `<priority>`：自动（首页 1.0，每深一层减 0.2，最低 0.1）或固定为 0.5。 |
 
-Saving and exporting are disabled while a crawl is running.
+URL 先按深度、再按字母顺序排序。**超过 50,000 个 URL**（协议上限）时，站点地图会拆分为
+`sitemap-1.xml`、`sitemap-2.xml` 等，`sitemap.xml` 则成为指向它们（位于网站根目录）的索引。
 
-## 8. Menus and keyboard shortcuts
+## 7. 查看结果
 
-| Shortcut | Action |
+### 页面标签页
+
+列：包含复选框、状态、URL、深度、优先级、标题、图片、耗时和备注（排除或错误的原因）。
+
+- **筛选：** 全部、在站点地图中、已排除或错误。
+- **搜索：** 按 URL 或标题。
+- **手动包含或排除：** 勾选或取消勾选某一行的复选框。对多行操作时，选中它们并使用上下文菜单 →
+  “包含在站点地图中”或“从站点地图中排除”。
+- **上下文菜单：** “在浏览器中打开”（最多 10 个 URL）和“拷贝 URL”。连按两次会打开该 URL。
+
+### sitemap.xml 标签页
+
+生成的 XML，只读、可选择，并显示其大小。如果已拆分，可通过选择器查看每个文件及其 URL 数量。
+
+### 日志标签页
+
+抓取过程中的消息：robots.txt、读取的站点地图、每个 URL 的错误、达到的限制和保存的文件。
+保留最近 5,000 条。
+
+## 8. 导出
+
+**拷贝 XML**（工具栏）将 `sitemap.xml` 拷贝到剪贴板。
+
+**导出…**（工具栏或 ⌘S）会打开一个面板，提供两项选择。
+
+**URL：** 要导出的内容。每个选项都显示数量；没有内容的选项不可用。
+
+| 选项 | 内容 |
 |---|---|
-| ⌘R or Return (in the URL field) | Crawl |
-| ⌘. | Stop the crawl |
-| ⌘S | Save sitemap.xml |
-| View → Hide/Show Sidebar | Show or hide the settings |
-| Help → About Sitemap Generator | Panel with the AMAT logo and the version |
+| 全部 | 所有已抓取的 URL，不论状态。 |
+| 队列中 | 已发现但未抓取的 URL，原因是达到页面上限或你停止了抓取。 |
+| 在站点地图中 | 进入站点地图的 URL。 |
+| 已排除 | 已排除和已阻止的 URL 以及重定向。 |
+| 错误 | 出错的 URL。 |
+| 图片 | 站点地图页面中的图片，不重复，并附上所在页面。 |
 
-## 9. Use cases
+**格式：** 以下之一，或 **全部打包为 ZIP 文件**：
 
-- **First sitemap for a new website:** type the URL, press ⌘R and, when it finishes, ⌘S. Upload
-  `sitemap.xml` to the root of your server and add `Sitemap: https://yoursite.com/sitemap.xml` to your
-  robots.txt.
-- **Auditing a site:** filter by **Errors** to find broken links (404) and by **Excluded** to review
-  canonicals and `noindex`. Export the CSV to share it.
-- **Shop with endless filters:** turn on «Ignore all query parameters» or exclude `*?*` so you don't
-  crawl thousands of filter combinations.
-- **Only the blog:** use `https://yoursite.com/blog/` as the start URL and turn on «Limit to the
-  start path».
-- **Fragile server:** lower concurrent requests to 1–2 and raise the pause between requests.
+| 格式 | 用途 | 内容 |
+|---|---|---|
+| `sitemap.xml` | 搜索引擎（Google、Bing 等） | 站点地图。仅在选择“在站点地图中”时可用：含有错误或已排除 URL 的站点地图对搜索引擎没有用处。 |
+| `urls.txt` | 把列表交给其他工具 | 每行一个 URL。Google 和 Bing 也接受它作为站点地图。 |
+| `sitemap.html` | 在你的网站上发布索引页 | 独立页面，不依赖外部资源，以域名为标题，链接按栏目（路径的第一个文件夹）分组。每个链接显示页面标题。 |
+| `sitemap.csv` | Numbers 或 Excel | 每个 URL 一行：`url, estado, codigo_http, profundidad, en_sitemap, prioridad, titulo, imagenes, hreflang, enlaces, tiempo_ms, lastmod, canonica, notas`。选择“队列中”时只有 `url, profundidad`；选择“图片”时为 `imagen, pagina, pie`。 |
+| `sitemap.json` | 开发者和脚本 | 与 CSV 相同的数据，包含 `sitio`、`generado`、`seleccion`、`total` 和 `urls` 列表。 |
 
-## 10. Privacy and data
+无论 App 使用哪种语言，列名和键名始终相同。
 
-- The app runs in the **App Sandbox**: it can only connect to the internet and write to the files you
-  choose when saving.
-- It doesn't keep settings, history or results: when you quit, everything is discarded.
-- The crawler only visits the site you enter (and its subdomains, if you enable them).
+点按 **导出…** 后：
+- 如果结果是一个文件，App 会询问保存位置。
+- 如果有多个文件（超过 50,000 个 URL 的站点地图，或以同样方式拆分的 `urls.txt`），App 会要求选择
+  一个文件夹，并在替换已有文件前发出提醒。
+- 选择 **全部打包为 ZIP 文件** 时，会保存 `sitemap-<域名>-<日期>.zip`，其中包含该选择下可用的
+  全部格式。
 
-## 11. Troubleshooting
+随后“访达”会显示结果，日志也会记录。选择“在站点地图中”以外的选项时，建议的文件名会包含所选
+内容（例如 `错误.csv`）；保存时可以修改。面板会记住上次的选择和格式。抓取期间无法导出。
 
-| Problem | Cause and solution |
+## 9. 菜单与键盘快捷键
+
+| 快捷键 | 操作 |
 |---|---|
-| «Introduce una URL válida…» (enter a valid URL) | The domain must contain a dot (`yoursite.com`) or be `localhost`. |
-| Only the home page appears | Max. depth is 0, robots.txt blocks the rest, or the home page has no HTML links (for example, a site rendered only with JavaScript). Check the log. |
-| Many «Blocked» pages | robots.txt disallows them. If it's your site and you want them, turn off «Respect robots.txt» or fix the file. |
-| Many «Excluded» with «The canonical points to…» | They are variants of another URL; the canonical is included. That's correct for a sitemap. |
-| The crawl is slow | robots.txt sets a `Crawl-delay` (the log says so) or the server responds slowly. Raise concurrent requests if the server can handle it. |
-| «The limit of N pages was reached» | Raise «Max. pages» and crawl again. |
-| Timeout errors | Raise «Timeout» or lower concurrent requests. |
-| macOS won't open the app | It's a version without an Apple signature: go to **System Settings → Privacy & Security** and click **Open Anyway**, or follow the [installation page](https://ivanamat.github.io/macos/en/apps/macos-sitemap-generator/install). |
-| The site's `.gz` sitemaps aren't read | Compressed sitemaps aren't supported as seeds; pages are still discovered by following links. |
+| ⌘R 或 Return（在 URL 输入框中） | 抓取 |
+| ⌘. | 停止抓取 |
+| ⌘S | 导出… |
+| ⌘, | 设置 |
+| ⌘T | 新建标签页 |
+| ⌘W | 关闭标签页 |
+| 显示 → 隐藏/显示边栏 | 显示或隐藏边栏 |
+| 帮助 → 用户手册（⌘?） | 本指南，在 App 内以当前语言显示 |
+| 帮助 → 关于 Sitemap Generator | 显示 AMAT 标志和版本的面板 |
+
+## 10. 使用场景
+
+- **新网站的第一个站点地图：** 输入 URL，按 ⌘R；完成后按 ⌘S，选择“在站点地图中”导出
+  `sitemap.xml`。把它上传到服务器根目录，并在 robots.txt 中加入
+  `Sitemap: https://yoursite.com/sitemap.xml`。
+- **审查网站：** 按 **错误** 筛选以找出失效链接（404），按 **已排除** 筛选以检查规范网址和
+  `noindex`。选择“错误”导出 `sitemap.csv`，即可分享失效链接列表。
+- **给访客看的网站地图页面：** 选择“在站点地图中”导出 `sitemap.html`，并发布到你的网站上。
+- **把所有内容交给客户：** 导出 **全部打包为 ZIP 文件**。
+- **筛选条件无穷多的商店：** 在设置中开启“忽略所有查询参数”，或排除 `*?*`，以免抓取成千上万种
+  筛选组合。
+- **只抓取博客：** 以 `https://yoursite.com/blog/` 作为起始 URL，并开启“仅限起始路径”。
+- **承受能力弱的服务器：** 在设置中把并发请求数降到 1–2，并增大请求间隔。
+- **同时抓取多个网站：** 用 ⌘T 为每个网站打开一个标签页。每次抓取使用各自的并发请求数，因此同时抓取同一
+  服务器两次会使其负载加倍。
+
+## 11. 隐私与数据
+
+- App 在 **App 沙盒** 中运行：只能连接互联网，并写入你在保存时选择的文件。
+- 它会在偏好设置中保存你的设置和语言，以便打开时恢复。不保存历史记录或结果：退出时会丢弃
+  抓取结果。
+- 抓取工具只访问你输入的网站（以及你开启后的子域名）。
+
+## 12. 常见问题
+
+| 问题 | 原因与解决方法 |
+|---|---|
+| “请输入有效的 URL…” | 域名必须包含点（`yoursite.com`）或为 `localhost`。 |
+| 只出现首页 | 最大深度为 0、robots.txt 阻止了其余页面，或首页没有 HTML 链接（例如只用 JavaScript 渲染的网站）。请查看日志。 |
+| 很多页面显示“已阻止” | robots.txt 禁止了它们。如果是你自己的网站并想包含这些页面，请在设置中关闭“遵守 robots.txt”，或修正该文件。 |
+| 很多“已排除”且备注为“规范网址指向…” | 它们是另一个 URL 的变体；规范网址本身已包含在内。这对站点地图来说是正确的。 |
+| 抓取很慢 | robots.txt 设置了 `Crawl-delay`（日志会提示），或服务器响应缓慢。如果服务器能承受，可在设置中增加并发请求数。 |
+| “已达到 N 页的上限” | 增大“最大页数”后重新抓取。 |
+| 超时错误 | 在设置中增大“超时”，或减少并发请求数。 |
+| 导出时 `sitemap.xml` 不可用 | 只有选择“在站点地图中”时才能导出它。请在 URL 中选择该选项。 |
+| 在边栏中找不到某项设置 | 性能、抓取规则和 User-Agent 位于设置（⌘,）中。 |
+| 更改了设置但抓取没有使用 | 设置窗口中的更改在下一次抓取时生效，不影响正在进行的抓取。 |
+| macOS 无法打开 App | 这是没有 Apple 签名的版本：前往 **系统设置 → 隐私与安全性**，点按 **仍要打开**，或按照[安装页面](https://ivanamat.github.io/zh/apps/macos-sitemap-generator/install)操作。 |
+| 网站的 `.gz` 站点地图未被读取 | 不支持将压缩的站点地图作为起点；页面仍会通过跟随链接被发现。 |
