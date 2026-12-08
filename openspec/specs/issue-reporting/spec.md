@@ -2,7 +2,9 @@
 
 ## Purpose
 
-TBD - created by archiving change add-issue-forms. Update Purpose after archive.
+Canal único para informar de errores y proponer mejoras de las aplicaciones y del sitio: formularios de
+GitHub en este repositorio público, con la aplicación siempre identificada y enlazados desde el sitio
+(H-44).
 
 ## Requirements
 
