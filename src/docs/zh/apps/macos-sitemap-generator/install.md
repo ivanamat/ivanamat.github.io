@@ -22,9 +22,9 @@ App 目前仅提供**西班牙语**版本。
 <!-- download:start -->
 <!-- 此区块在每次发布时自动生成，请勿手动编辑。 -->
 
-- **版本:** 0.2.0 (发布于 2026-12-08)
-- **下载:** [AMAT-Sitemap-Generator-0.2.0.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-sitemap-generator-v0.2.0/AMAT-Sitemap-Generator-0.2.0.dmg)
-- **SHA-256:** `0557f007b2d26baf464c02757e9d546047fa25dd923d2ee998c59cfa10f590f9`
+- **版本:** 0.2.1 (发布于 2026-12-08)
+- **下载:** [AMAT-Sitemap-Generator-0.2.1.dmg](https://github.com/ivanamat/ivanamat.github.io/releases/download/macos-sitemap-generator-v0.2.1/AMAT-Sitemap-Generator-0.2.1.dmg)
+- **SHA-256:** `c13c85fd514095fe73e49806007d37a6613265f674953081dfc7d37e8751d4d0`
 - [所有版本](https://github.com/ivanamat/ivanamat.github.io/releases?q=macos-sitemap-generator-v&expanded=true)
 
 <!-- download:end -->

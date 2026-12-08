@@ -24,11 +24,11 @@
   ],
   "signed": false,
   "stable": {
-    "version": "0.2.0",
-    "tag": "macos-sitemap-generator-v0.2.0",
-    "asset": "AMAT-Sitemap-Generator-0.2.0.dmg",
-    "sha256": "0557f007b2d26baf464c02757e9d546047fa25dd923d2ee998c59cfa10f590f9",
-    "published_at": "2026-12-08T22:56:10Z"
+    "version": "0.2.1",
+    "tag": "macos-sitemap-generator-v0.2.1",
+    "asset": "AMAT-Sitemap-Generator-0.2.1.dmg",
+    "sha256": "c13c85fd514095fe73e49806007d37a6613265f674953081dfc7d37e8751d4d0",
+    "published_at": "2026-12-08T23:01:54Z"
   },
   "prerelease": null
 }
