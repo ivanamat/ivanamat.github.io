@@ -105,7 +105,7 @@ El sitio DEBE (MUST) mostrar la flecha del sistema sobre el texto, la mano sobre
 - **THEN** ve el cursor de texto
 
 ### Requirement: Anchos de página en escritorio
-Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las tarjetas y el contenido: mismo margen lateral (32 px desde 768 px) y 1376 px como máximo, con el texto del hero de hasta 720 px desde 1280 px. Las páginas sin barra lateral (listado de publicaciones y privacidad) DEBEN (MUST) usar esa misma caja. El texto de las páginas con barra lateral (publicaciones y páginas de cada app) DEBE (MUST) medir hasta 800 px, con el índice a su derecha.
+Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las tarjetas y el contenido: mismo margen lateral (32 px desde 768 px) y 1376 px como máximo, con el texto del hero de hasta 720 px desde 1280 px. El listado de publicaciones DEBE (MUST) usar esa misma caja, y la página de privacidad, el texto y el índice juntos y centrados. El texto de las páginas con barra lateral (publicaciones y páginas de cada app) DEBE (MUST) medir hasta 800 px, con el índice a su derecha.
 
 #### Scenario: Inicio en un portátil de 16″
 - **GIVEN** una ventana de 1728 px de ancho
@@ -134,8 +134,13 @@ Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las
 - **WHEN** el visitante abre cualquier página en una pantalla de 390 px
 - **THEN** los anchos y márgenes son los de VitePress
 
+#### Scenario: Privacidad en un portátil de 16″
+- **GIVEN** una ventana de 1728 px de ancho
+- **WHEN** el visitante abre `/es/privacy`
+- **THEN** el texto (800 px) y el índice «En esta página» se ven juntos y centrados, sin hueco entre ellos
+
 ### Requirement: Publicaciones en la barra lateral
-Cada publicación DEBE (MUST) mostrar una barra lateral «Publicaciones», enlazada al listado, con todas las publicaciones de su idioma de la más reciente a la más antigua y la abierta marcada. El listado de publicaciones NO DEBE (MUST NOT) mostrarla.
+Cada publicación DEBE (MUST) mostrar una barra lateral «Publicaciones», enlazada al listado, con todas las publicaciones de su idioma de la más reciente a la más antigua y la abierta marcada, con una línea entre cada publicación y la siguiente. El listado de publicaciones NO DEBE (MUST NOT) mostrarla.
 
 #### Scenario: Leer una publicación
 - **WHEN** el visitante abre `/es/posts/sitemap-generator-0-2-1` en escritorio
@@ -145,3 +150,7 @@ Cada publicación DEBE (MUST) mostrar una barra lateral «Publicaciones», enlaz
 - **GIVEN** una publicación nueva en `src/docs/es/posts/`
 - **WHEN** se compila el sitio
 - **THEN** aparece la primera en la barra lateral sin cambiar la configuración
+
+#### Scenario: Títulos largos
+- **WHEN** la barra lateral muestra varias publicaciones con títulos de varias líneas
+- **THEN** una línea horizontal separa cada publicación de la siguiente
