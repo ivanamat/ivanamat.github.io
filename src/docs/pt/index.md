@@ -5,7 +5,7 @@ titleTemplate: false
 description: "Iván Amat desenvolve aplicativos nativos para macOS e os compartilha: downloads oficiais, instalação passo a passo e guias de uso em seis idiomas."
 hero:
   name: Iván Amat
-  text: "Team Lead / DevSecOps / AI Engineering"
+  text: "DevSecOps / AI Engineering"
   tagline: "Arquitetura de plataformas cloud-native e desenvolvimento assistido por IA com metodologias Spec-Driven (SDD)"
   image:
     src: /assets/brand/png/logo-512.png
