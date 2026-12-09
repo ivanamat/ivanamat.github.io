@@ -95,3 +95,40 @@ textarea,
 [contenteditable='true'] {
   cursor: text;
 }
+
+/* Anchos de página en escritorio (H-46). Las portadas (Inicio y catálogo) usan el ancho de la cabecera
+   (--vp-layout-max-width − 64 px = 1376 px) y quedan alineadas con ella; el texto del hero, hasta 720 px
+   desde 1280 px (por debajo no cabría junto al logotipo).
+   El texto de la documentación, hasta 800 px (unas 90 letras por línea), con el índice a la derecha.
+   Tabletas y móviles conservan los anchos de VitePress. Las reglas de VitePress llevan el atributo del
+   componente, así que las de la documentación empiezan por .VPContent para tener más prioridad. */
+:root {
+  --app-wide-max-width: calc(var(--vp-layout-max-width) - 64px);
+  --app-hero-text-max-width: 720px;
+  --app-doc-text-max-width: 800px;
+}
+.VPHome .VPHero .container,
+.VPHome .VPFeatures .container {
+  max-width: var(--app-wide-max-width);
+}
+@media (min-width: 1280px) {
+  .VPHome .VPHero.has-image .main {
+    max-width: var(--app-hero-text-max-width);
+  }
+  .VPHome .VPHero .name,
+  .VPHome .VPHero .text,
+  .VPHome .VPHero .tagline {
+    max-width: var(--app-hero-text-max-width);
+  }
+}
+@media (min-width: 1280px) {
+  .VPContent .VPDoc.has-aside .content-container {
+    max-width: var(--app-doc-text-max-width);
+  }
+  .VPContent .VPDoc:not(.has-sidebar) .container {
+    max-width: var(--app-wide-max-width);
+  }
+  .VPContent .VPDoc:not(.has-sidebar) .content {
+    max-width: calc(var(--app-doc-text-max-width) + 64px);
+  }
+}

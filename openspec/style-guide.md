@@ -44,6 +44,17 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 - Escala: títulos de tarjeta 20 px/600; texto 15 px con interlineado 1,55; metadatos 13–14 px en
   `--vp-c-text-2`; insignias 12 px/600.
 
+### Anchos de página (H-46)
+
+| Zona | Ancho máximo | Desde |
+|---|---|---|
+| Cabecera y portadas (hero y tarjetas), alineadas | `--app-wide-max-width`: 1376 px (`--vp-layout-max-width` − 64 px) | Siempre |
+| Texto del hero | `--app-hero-text-max-width`: 720 px | 1280 px (por debajo, los 592 px de VitePress, para dejar sitio al logotipo) |
+| Columna de texto de la documentación | `--app-doc-text-max-width`: 800 px (unas 90 letras por línea), con el índice de 256 px a la derecha | 1280 px |
+
+En tabletas y móviles se usan los anchos de VitePress. No se ensancha más el texto largo: pasadas unas
+90 letras por línea se lee peor.
+
 ## 4. Componentes
 
 | Componente | Forma | Notas |
