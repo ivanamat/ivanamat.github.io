@@ -5,8 +5,8 @@ titleTemplate: false
 description: "Iván Amat 开发原生 macOS 应用并免费分享：提供官方下载、分步安装说明和完整的使用指南，支持六种语言，并随每个新版本持续更新。"
 hero:
   name: Iván Amat
-  text: "我开发软件，并与你分享"
-  tagline: "简洁实用的原生 macOS 应用，提供直接下载、分步安装说明和你所用语言的使用指南。"
+  text: "Team Lead / DevSecOps / AI Engineering"
+  tagline: "云原生平台架构，以及基于规格驱动开发（SDD）方法的 AI 辅助开发"
   image:
     src: /assets/brand/png/logo-512.png
     alt: AMAT

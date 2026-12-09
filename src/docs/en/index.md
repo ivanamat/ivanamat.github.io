@@ -5,8 +5,8 @@ titleTemplate: false
 description: "Iván Amat builds native macOS apps and shares them: official downloads, step-by-step installation and user guides in six languages."
 hero:
   name: Iván Amat
-  text: "I build software and share it"
-  tagline: "Native macOS apps, clean and made for everyday work, with direct downloads, step-by-step installation and a user guide in your language."
+  text: "Team Lead / DevSecOps / AI Engineering"
+  tagline: "Cloud-native platform architecture and AI-assisted development with Spec-Driven Development (SDD) methodologies"
   image:
     src: /assets/brand/png/logo-512.png
     alt: AMAT
