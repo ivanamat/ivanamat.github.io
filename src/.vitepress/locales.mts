@@ -2,7 +2,9 @@
 // las mismas páginas que los demás y añade aquí su entrada en `ui` (check-i18n lo exige).
 import type { DefaultTheme, LocaleConfig } from 'vitepress'
 import { loadApps, type AppData } from './apps.mts'
-import { navItems, type LangCode } from './domain.mts'
+import { resolve } from 'node:path'
+import { navItems, NAV_TEXT, type LangCode } from './domain.mts'
+import { loadPosts } from './posts.mts'
 
 export interface LocaleUI {
   label: string
@@ -282,6 +284,17 @@ function sidebar(code: string, apps: AppData[]): DefaultTheme.SidebarItem[] {
   }))]
 }
 
+// Barra lateral de las publicaciones (H-49): todas las del idioma, de la más reciente a la más antigua,
+// bajo «Publicaciones», que enlaza al listado. El listado (/<idioma>/posts/) no la muestra (sidebar: false).
+function postsSidebar(code: string): DefaultTheme.SidebarItem[] {
+  const posts = loadPosts(resolve(import.meta.dirname, '../docs'), code)
+  return [{
+    text: NAV_TEXT[code as LangCode].posts,
+    link: `/${code}/posts/`,
+    items: posts.map((post) => ({ text: post.title, link: `/${code}/posts/${post.slug}` })),
+  }]
+}
+
 export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
   const apps = loadApps()
   const year = new Date().getFullYear()
@@ -299,7 +312,7 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
           themeConfig: {
             // Menú principal del dominio (H-35): sale de NAV en domain.mts, igual en todas las webs.
             nav: navItems(code as LangCode, 'home'),
-            sidebar: { [`/${code}/apps/`]: sidebar(code, apps) },
+            sidebar: { [`/${code}/apps/`]: sidebar(code, apps), [`/${code}/posts/`]: postsSidebar(code) },
             footer: {
               // El enlace de preferencias lo atiende ConsentBanner.vue (data-consent-open).
               message: `${t.footer} · <a href="/${code}/privacy">${t.privacy}</a> · <a href="#cookie-preferences" data-consent-open>${t.cookiePrefs}</a>`,
