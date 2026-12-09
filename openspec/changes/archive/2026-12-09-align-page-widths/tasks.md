@@ -6,4 +6,4 @@
   de Inicio y del catálogo empiezan y terminan en el mismo punto en todos los anchos; el listado de
   publicaciones empieza donde una publicación (328 px a 1728 px).
 - [x] 1.5 Guía de estilo §3; `npm test`, comprobaciones, `docs:build` y `openspec validate --all --strict`.
-- [ ] 1.6 Publicación y comprobación en https://ivanamat.github.io.
+- [x] 1.6 Publicación y comprobación en https://ivanamat.github.io (medidas en vivo a 1728 y 1280 px).
