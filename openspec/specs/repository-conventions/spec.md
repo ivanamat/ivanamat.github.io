@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change enforce-commit-and-tag-conventions. Update Purpose after archive.
+Garantizar que todo commit del hub cumple Conventional Commits y que toda etiqueta es SemVer e inmutable, comprobándolo con commitlint (hook y CI) y con rulesets de GitHub (H-52).
 
 ## Requirements
 
