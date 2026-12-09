@@ -51,7 +51,7 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 | Cabecera y portadas (hero, tarjetas y contenido de debajo), alineadas, con 32 px de margen lateral | `--app-wide-max-width`: 1376 px (`--vp-layout-max-width` − 64 px) | Siempre (margen de 32 px desde 768 px, H-47) |
 | Texto del hero | `--app-hero-text-max-width`: 720 px | 1280 px (por debajo, los 592 px de VitePress, para dejar sitio al logotipo) |
 | Columna de texto de la documentación | `--app-doc-text-max-width`: 800 px (unas 90 letras por línea), con el índice de 256 px a la derecha | 1280 px |
-| Páginas sin índice (listado de publicaciones) | La caja del texto y el índice de una publicación: 1088 px, sin margen derecho | 1280 px |
+| Páginas sin barra lateral (publicaciones, su listado, privacidad) | La caja de la cabecera: texto de hasta 800 px pegado a la izquierda e índice en el borde derecho; sin índice, todo el ancho (H-48) | 768 px |
 
 En tabletas y móviles se usan los anchos de VitePress. No se ensancha más el texto largo: pasadas unas
 90 letras por línea se lee peor.

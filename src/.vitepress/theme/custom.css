@@ -138,19 +138,29 @@ textarea,
   .VPContent .VPDoc.has-aside .content-container {
     max-width: var(--app-doc-text-max-width);
   }
+}
+/* Páginas sin barra lateral (publicaciones, su listado y privacidad): alineadas con la cabecera como las
+   portadas (H-48). La columna de texto empieza en el borde izquierdo de la cabecera y el índice «En esta
+   página» acaba en el derecho; el listado, sin índice, ocupa todo el ancho. */
+@media (min-width: 768px) {
   .VPContent .VPDoc:not(.has-sidebar) .container {
     max-width: var(--app-wide-max-width);
+    justify-content: space-between;
   }
   .VPContent .VPDoc:not(.has-sidebar) .content {
-    max-width: calc(var(--app-doc-text-max-width) + 64px);
-  }
-  /* Páginas sin índice (el listado de publicaciones): ocupan la misma caja que el texto y el índice de
-     una publicación, para empezar en el mismo punto. */
-  .VPContent .VPDoc:not(.has-sidebar):not(.has-aside) .content {
-    max-width: calc(var(--app-doc-text-max-width) + 64px + 256px);
+    max-width: none;
+    padding-left: 0;
     padding-right: 0;
+  }
+  .VPContent .VPDoc:not(.has-sidebar) .content-container {
+    margin-left: 0;
   }
   .VPContent .VPDoc:not(.has-sidebar):not(.has-aside) .content-container {
     max-width: none;
+  }
+}
+@media (min-width: 1280px) {
+  .VPContent .VPDoc:not(.has-sidebar) .content {
+    flex-grow: 1;
   }
 }
