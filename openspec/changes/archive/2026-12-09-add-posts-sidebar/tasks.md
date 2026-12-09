@@ -5,4 +5,4 @@
   (a 1728 px, barra 408 px, texto 767 px e índice a continuación); el listado sigue alineado con la
   cabecera; la publicación abierta sale marcada en la barra.
 - [x] 1.4 Guía de estilo §3; `npm test`, comprobaciones, `docs:build` y `openspec validate --all --strict`.
-- [ ] 1.5 Publicación y comprobación en https://ivanamat.github.io.
+- [x] 1.5 Publicación y comprobación en https://ivanamat.github.io (medidas en vivo a 1728 px).

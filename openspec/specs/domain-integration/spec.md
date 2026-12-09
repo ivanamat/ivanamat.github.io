@@ -105,7 +105,7 @@ El sitio DEBE (MUST) mostrar la flecha del sistema sobre el texto, la mano sobre
 - **THEN** ve el cursor de texto
 
 ### Requirement: Anchos de página en escritorio
-Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las tarjetas y el contenido: mismo margen lateral (32 px desde 768 px) y 1376 px como máximo, con el texto del hero de hasta 720 px desde 1280 px. Las páginas sin barra lateral (publicaciones, su listado y privacidad) DEBEN (MUST) usar esa misma caja: texto de hasta 800 px desde el borde izquierdo e índice en el derecho.
+Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las tarjetas y el contenido: mismo margen lateral (32 px desde 768 px) y 1376 px como máximo, con el texto del hero de hasta 720 px desde 1280 px. Las páginas sin barra lateral (listado de publicaciones y privacidad) DEBEN (MUST) usar esa misma caja. El texto de las páginas con barra lateral (publicaciones y páginas de cada app) DEBE (MUST) medir hasta 800 px, con el índice a su derecha.
 
 #### Scenario: Inicio en un portátil de 16″
 - **GIVEN** una ventana de 1728 px de ancho
@@ -116,14 +116,14 @@ Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las
 - **WHEN** el visitante abre `/es/apps/` en cualquier ancho desde 768 px
 - **THEN** la cabecera, el hero, las tarjetas, la sección «Aplicaciones» y «Sobre este sitio» empiezan y terminan en el mismo punto
 
-#### Scenario: Publicación en un portátil de 16″
-- **GIVEN** una ventana de 1728 px de ancho
-- **WHEN** el visitante abre una publicación
-- **THEN** el texto mide 800 px como máximo y empieza donde la cabecera, y el índice «En esta página» termina donde ella
-
 #### Scenario: Listado de publicaciones
 - **WHEN** el visitante abre `/es/posts/` en cualquier ancho desde 768 px
 - **THEN** el listado empieza y termina en el mismo punto que la cabecera
+
+#### Scenario: Publicación en un portátil de 16″
+- **GIVEN** una ventana de 1728 px de ancho
+- **WHEN** el visitante abre una publicación
+- **THEN** ve la barra lateral de publicaciones, el texto con hasta 800 px y el índice «En esta página» a su derecha, sin hueco entre ellos
 
 #### Scenario: Guía de uso de una aplicación
 - **GIVEN** una ventana de 1728 px de ancho
@@ -133,3 +133,15 @@ Las portadas (Inicio y catálogo) DEBEN (MUST) alinear la cabecera, el hero, las
 #### Scenario: Móvil
 - **WHEN** el visitante abre cualquier página en una pantalla de 390 px
 - **THEN** los anchos y márgenes son los de VitePress
+
+### Requirement: Publicaciones en la barra lateral
+Cada publicación DEBE (MUST) mostrar una barra lateral «Publicaciones», enlazada al listado, con todas las publicaciones de su idioma de la más reciente a la más antigua y la abierta marcada. El listado de publicaciones NO DEBE (MUST NOT) mostrarla.
+
+#### Scenario: Leer una publicación
+- **WHEN** el visitante abre `/es/posts/sitemap-generator-0-2-1` en escritorio
+- **THEN** ve a la izquierda todas las publicaciones en español, la más reciente arriba, con esa marcada, y a la derecha el índice «En esta página» junto al texto
+
+#### Scenario: Publicación nueva
+- **GIVEN** una publicación nueva en `src/docs/es/posts/`
+- **WHEN** se compila el sitio
+- **THEN** aparece la primera en la barra lateral sin cambiar la configuración
