@@ -4,4 +4,4 @@
   privacidad: el texto empieza donde la cabecera (168 px a 1728 px; 32 px de 768 a 1440 px) y el índice
   acaba donde ella (1544 px a 1728 px); el listado mide lo mismo que la cabecera. En móvil, sin cambios.
 - [x] 1.3 Guía de estilo §3; `npm test`, comprobaciones, `docs:build` y `openspec validate --all --strict`.
-- [ ] 1.4 Publicación y comprobación en https://ivanamat.github.io.
+- [x] 1.4 Publicación y comprobación en https://ivanamat.github.io (medidas en vivo a 1728 px).
