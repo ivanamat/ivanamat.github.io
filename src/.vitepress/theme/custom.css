@@ -139,28 +139,36 @@ textarea,
     max-width: var(--app-doc-text-max-width);
   }
 }
-/* Páginas sin barra lateral (publicaciones, su listado y privacidad): alineadas con la cabecera como las
-   portadas (H-48). La columna de texto empieza en el borde izquierdo de la cabecera y el índice «En esta
-   página» acaba en el derecho; el listado, sin índice, ocupa todo el ancho. */
+/* Listado de publicaciones (sin barra lateral ni índice): alineado con la cabecera, como las portadas
+   (H-48), a todo su ancho. */
 @media (min-width: 768px) {
-  .VPContent .VPDoc:not(.has-sidebar) .container {
+  .VPContent .VPDoc:not(.has-sidebar):not(.has-aside) .container {
     max-width: var(--app-wide-max-width);
-    justify-content: space-between;
   }
-  .VPContent .VPDoc:not(.has-sidebar) .content {
+  .VPContent .VPDoc:not(.has-sidebar):not(.has-aside) .content {
     max-width: none;
     padding-left: 0;
     padding-right: 0;
-  }
-  .VPContent .VPDoc:not(.has-sidebar) .content-container {
-    margin-left: 0;
   }
   .VPContent .VPDoc:not(.has-sidebar):not(.has-aside) .content-container {
     max-width: none;
   }
 }
+/* Páginas sin barra lateral pero con índice (privacidad): texto e índice juntos y centrados (H-50). */
 @media (min-width: 1280px) {
-  .VPContent .VPDoc:not(.has-sidebar) .content {
-    flex-grow: 1;
+  .VPContent .VPDoc:not(.has-sidebar).has-aside .container {
+    max-width: var(--app-wide-max-width);
   }
+  .VPContent .VPDoc:not(.has-sidebar).has-aside .content {
+    max-width: calc(var(--app-doc-text-max-width) + 64px);
+  }
+}
+
+/* Barra lateral de publicaciones (H-49, H-50): una línea separa cada publicación de la siguiente, para
+   distinguir títulos largos de varias líneas. Solo en las publicaciones, no en el catálogo de apps. */
+.VPSidebarItem.level-1:has(> .item > a[href*="/posts/"]) {
+  padding: 6px 0;
+}
+.VPSidebarItem.level-1:has(> .item > a[href*="/posts/"]) + .VPSidebarItem.level-1 {
+  border-top: 1px solid var(--vp-c-divider);
 }

@@ -51,7 +51,8 @@ Superficies, texto y divisores: los neutros de VitePress (`--vp-c-bg`, `--vp-c-b
 | Cabecera y portadas (hero, tarjetas y contenido de debajo), alineadas, con 32 px de margen lateral | `--app-wide-max-width`: 1376 px (`--vp-layout-max-width` − 64 px) | Siempre (margen de 32 px desde 768 px, H-47) |
 | Texto del hero | `--app-hero-text-max-width`: 720 px | 1280 px (por debajo, los 592 px de VitePress, para dejar sitio al logotipo) |
 | Columna de texto de la documentación | `--app-doc-text-max-width`: 800 px (unas 90 letras por línea), con el índice de 256 px a la derecha | 1280 px |
-| Páginas sin barra lateral (listado de publicaciones, privacidad) | La caja de la cabecera: texto de hasta 800 px pegado a la izquierda e índice en el borde derecho; sin índice, todo el ancho (H-48) | 768 px |
+| Listado de publicaciones (sin barra ni índice) | La caja de la cabecera, a todo su ancho (H-48) | 768 px |
+| Páginas sin barra lateral con índice (privacidad) | Texto de hasta 800 px e índice, juntos y centrados (H-50) | 1280 px |
 | Páginas con barra lateral (cada publicación, con la lista de publicaciones; páginas de cada app, con el catálogo) | Rejilla de VitePress: barra, texto de hasta 800 px e índice, juntos (H-49) | 1280 px |
 
 En tabletas y móviles se usan los anchos de VitePress. No se ensancha más el texto largo: pasadas unas
@@ -66,6 +67,7 @@ En tabletas y móviles se usan los anchos de VitePress. No se ensancha más el t
 | Tarjeta | `--app-card-radius`, fondo `--vp-c-bg-soft`, borde 1 px, `padding: 22px` | Catálogo de apps |
 | Caja de descarga | Como la tarjeta, `padding: 24px`, icono + botón + metadatos + SHA-256 | `DownloadButton.vue` |
 | Insignia | Píldora 12 px, `--vp-c-brand-soft` / `--vp-c-brand-1` | Versión, «Próximamente» en neutro |
+| Barra lateral de publicaciones | Títulos completos, una línea `--vp-c-divider` de 1 px entre publicación y publicación, la abierta en `--vp-c-brand-1` | Publicaciones (H-49, H-50) |
 | Aviso flotante | `--vp-c-bg-elv`, radio 14 px, sombra `0 12px 40px rgba(0,0,0,.18)` | `ConsentBanner.vue`; opciones con el mismo peso |
 | Avisos de contenido | `::: info`, `::: tip`, `::: warning` de VitePress | Con título corto |
 | Menú con selección | Lista del menú de VitePress; la opción en uso lleva a la izquierda una ✓ (`--vp-c-brand-1`) y va en negrita; las demás dejan el mismo hueco | Idioma y apariencia (Automático / Claro / Oscuro), `components/menus/` (H-41) |
