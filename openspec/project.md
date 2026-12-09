@@ -82,6 +82,8 @@ Los comandos de npm se ejecutan dentro de `src/`; los de OpenSpec, en la raíz.
     slug de una app;
   - ejemplos: `feat(site): add download redirect page`,
     `chore(release): macos-file-transfer-client 1.2.0`.
+  - se comprueban con commitlint en el hook `commit-msg` (`src/.husky/`, se instala con `npm ci` en
+    `src/`) y en el job «Conventional Commits» del CI (H-52).
 - **Versionado de etiquetas y releases (obligatorio):** [SemVer 2.0.0](https://semver.org/lang/es/).
   Nunca se reutiliza ni se mueve una etiqueta versionada.
   - Releases de apps: `<slug>-vX.Y.Z` (y prereleases `-alpha.N`, `-beta.N`, `-rc.N`). La versión es la
@@ -90,6 +92,9 @@ Los comandos de npm se ejecutan dentro de `src/`; los de OpenSpec, en la raíz.
     `publisher-vX`, que se mueve a la última `publisher-vX.y.z` (como `actions/checkout@v5`). MAJOR si
     cambian sus entradas o el contrato del aviso de forma incompatible, MINOR si se añaden funciones
     compatibles y PATCH si solo hay correcciones.
+  - GitHub lo hace cumplir con rulesets (H-52): «Tags: SemVer only» solo deja crear etiquetas
+    `macos-*-vX.Y.Z…`, `publisher-vX.Y.Z` y los alias `publisher-vN`; «Tags: immutable» impide mover
+    o borrar cualquier etiqueta salvo los alias; «main: no force push or deletion» protege `main`.
 - **Versión vigente (obligatorio):** cada release estable de una app se publica en el hub en la
   misma ejecución que la crea (job `publish` del `release.yml` de su repo). El sitio ofrece siempre
   la última versión estable; `release-drift.yml` lo comprueba a diario.

@@ -17,6 +17,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  commits:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: src/.nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - name: Instalar dependencias
+        working-directory: src
+        run: npm ci --no-audit --no-fund
+      - name: commitlint (H-52)
+        working-directory: src
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          zero=0000000000000000000000000000000000000000
+          if [[ "$EVENT" == pull_request ]]; then
+            npx --no -- commitlint --from "$BASE" --to "$HEAD"
+          elif [[ "$EVENT" == push && -n "$BEFORE" && "$BEFORE" != "$zero" ]] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            npx --no -- commitlint --from "$BEFORE" --to HEAD
+          else
+            git log -1 --format=%B | npx --no -- commitlint
+          fi
+
   check:
     name: Comprobar
     runs-on: ubuntu-latest

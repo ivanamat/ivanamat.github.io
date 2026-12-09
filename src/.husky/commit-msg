@@ -1,0 +1,2 @@
+msg="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+cd src && npx --no -- commitlint --edit "$msg"
