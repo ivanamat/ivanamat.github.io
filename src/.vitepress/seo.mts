@@ -13,6 +13,20 @@ export const base = '/'
 export const siteUrl = `${ORIGIN}${base}`
 export const author = { '@type': 'Person', name: 'Iván Amat', url: siteUrl, sameAs: ['https://github.com/ivanamat'] }
 
+/** Perfil del autor para la portada (ProfilePage, H-51): puesto y especialidades de su presentación. */
+export const profile = {
+  ...author,
+  jobTitle: 'DevSecOps / AI Engineering',
+  knowsAbout: [
+    'DevSecOps',
+    'AI Engineering',
+    'Cloud-native platform architecture',
+    'AI-assisted software development',
+    'Spec-Driven Development (SDD)',
+    'macOS app development',
+  ],
+}
+
 /** Idioma de cada locale: código del sitio → BCP 47 y locale de Open Graph. */
 export const LOCALES: Record<string, { hreflang: string; og: string; name: string }> = {
   es: { hreflang: 'es', og: 'es_ES', name: 'Iván Amat' },
@@ -184,7 +198,10 @@ export function seoHead(
   }
   if (lang && splitLang(path)[1] === '') {
     head.push(ld(website(lang, page.description)))
-    head.push(ld({ '@context': 'https://schema.org', ...author }))
+    head.push(ld({
+      '@context': 'https://schema.org', '@type': 'ProfilePage', url, inLanguage: LOCALES[lang].hreflang,
+      name: page.title, description: page.description, mainEntity: profile,
+    }))
   }
   if (article && lang) {
     const date = isoDate(fm.date)

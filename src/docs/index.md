@@ -1,7 +1,7 @@
 ---
-title: Iván Amat · GitHub
+title: Iván Amat · DevSecOps / AI Engineering
 titleTemplate: false
-description: Iván Amat builds native macOS apps and shares them · Iván Amat desarrolla aplicaciones nativas para macOS. Downloads, installation and user guides in six languages.
+description: Iván Amat, DevSecOps and AI Engineering · Arquitectura cloud-native y desarrollo asistido por IA con Spec-Driven Development (SDD). Native macOS apps.
 layout: page
 sidebar: false
 aside: false

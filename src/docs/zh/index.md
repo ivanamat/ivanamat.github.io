@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Iván Amat · GitHub"
+title: "Iván Amat · DevSecOps / AI Engineering"
 titleTemplate: false
-description: "Iván Amat 开发原生 macOS 应用并免费分享：提供官方下载、分步安装说明和完整的使用指南，支持六种语言，并随每个新版本持续更新。"
+description: "Iván Amat，专注 DevSecOps 与 AI 工程（AI Engineering）：云原生平台架构、基于规格驱动开发（Spec-Driven Development，SDD）的 AI 辅助开发，以及原生 macOS 应用。"
 hero:
   name: Iván Amat
   text: "DevSecOps / AI Engineering"

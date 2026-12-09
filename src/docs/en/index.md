@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Iván Amat · GitHub"
+title: "Iván Amat · DevSecOps / AI Engineering"
 titleTemplate: false
-description: "Iván Amat builds native macOS apps and shares them: official downloads, step-by-step installation and user guides in six languages."
+description: "Iván Amat, DevSecOps and AI Engineering: cloud-native architecture, AI-assisted development with Spec-Driven Development (SDD) and native macOS apps."
 hero:
   name: Iván Amat
   text: "DevSecOps / AI Engineering"
