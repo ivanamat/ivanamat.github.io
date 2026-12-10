@@ -3,15 +3,17 @@
 #
 #   jobs:
 #     publish:
-#       uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.0.0
+#       uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.1.0
 #       with:
 #         tag: v1.2.0                       # etiqueta de la release del repo privado
 #         app-name: File Transfer
+#         runs-on: '["self-hosted","amat"]' # opcional (H-53); por defecto, "ubuntu-latest"
 #         hub-app-client-id: ${{ vars.HUB_APP_CLIENT_ID }}
 #       secrets:
 #         hub-app-private-key: ${{ secrets.HUB_APP_PRIVATE_KEY }}
 #
-# Se ejecuta en el contexto del repo privado. Su GITHUB_TOKEN (contents: read) solo lee la release y
+# Se ejecuta en el contexto del repo privado, también sus runners: «runs-on» elige entre los de GitHub
+# (por defecto) y los runners propios del repo que llama (H-53). Su GITHUB_TOKEN (contents: read) solo lee la release y
 # docs/; para escribir en el hub usa un token de 1 hora de la GitHub App, limitado a ivanamat/ivanamat.github.io.
 # Al hub solo llegan el .dmg, su línea de SHA256SUMS.txt, las guías de uso y las notas saneadas.
 name: Publish app (reusable)
@@ -43,6 +45,10 @@ on:
         description: Versión de los scripts del hub (debe coincidir con la de este workflow)
         type: string
         default: publisher-v2
+      runs-on:
+        description: Runner en JSON, p. ej. '"ubuntu-latest"' o '["self-hosted","amat"]' (H-53)
+        type: string
+        default: '"ubuntu-latest"'
     secrets:
       hub-app-private-key:
         description: Clave privada de la GitHub App del hub (secrets.HUB_APP_PRIVATE_KEY)
@@ -54,7 +60,7 @@ permissions:
 jobs:
   publish:
     name: Publicar en el hub
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
     timeout-minutes: 15
     permissions:
       contents: read

@@ -232,11 +232,13 @@ lanza **Actions → App released → Run workflow** con el slug y la versión.
        publish:
          # Versión exacta del publicador, en `uses` y en `publisher-ref` (las dos iguales). La v2 publica
          # en ivanamat/ivanamat.github.io (H-38); las v1 apuntaban a ivanamat/macos.
-         uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.0.0
+         uses: ivanamat/ivanamat.github.io/.github/workflows/publish-app.yml@publisher-v2.1.0
          with:
            tag: ${{ inputs.tag || github.event.release.tag_name }}
-           publisher-ref: publisher-v2.0.0
+           publisher-ref: publisher-v2.1.0
            app-name: Otra App
+           # Opcional (H-53): runners propios del repo de la app; por defecto, "ubuntu-latest".
+           runs-on: '["self-hosted","amat"]'
            hub-app-client-id: ${{ vars.HUB_APP_CLIENT_ID }}
          secrets:
            hub-app-private-key: ${{ secrets.HUB_APP_PRIVATE_KEY }}
