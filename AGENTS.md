@@ -13,8 +13,9 @@ Lo imprescindible:
   documentación para el usuario final y recursos gráficos.
 - **Fuentes de verdad:** `openspec/project.md`, `openspec/config.yaml`, `openspec/specs/` y
   `src/apps/<slug>/app.json`.
-- **Estilo visual:** `openspec/style-guide.md` es la referencia para cualquier cambio visual y para
-  cualquier otro desarrollo web del usuario.
+- **Estilo visual:** la guía general de AMAT está en el repo privado `ivanamat/brand`
+  (`~/Proyectos/brand/guidelines/style-guide.md`); `openspec/site-guide.md` recoge lo propio de este
+  sitio. Los recursos de marca son copias de `brand` (`brand.json`, H-54): nunca se editan aquí.
 - **Seis idiomas:** cada página existe en `src/docs/{es,en,fr,de,pt,zh}/` con el mismo nombre de archivo (H-27).
 - **Antes de implementar:** debe existir un cambio validado en `openspec/changes/<cambio>/`.
 - **Acciones en GitHub** (repos, releases, secretos, Pages): solo con confirmación del usuario.

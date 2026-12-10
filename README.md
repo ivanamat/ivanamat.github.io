@@ -75,10 +75,12 @@ npm run check:seo       # título, descripción (70–160) y alt de imágenes
 npm run docs:build      # compilación de producción (falla con enlaces rotos)
 ```
 
-- **Logotipos y favicons:** se regeneran con `swift scripts/brand/generate-brand.swift`. Solo funciona
-  en macOS.
-- **Estilo visual:** [`openspec/style-guide.md`](openspec/style-guide.md) es la referencia para
-  cualquier cambio visual.
+- **Marca:** los logotipos, favicons, la imagen social, los iconos web de las aplicaciones y los
+  tokens de color (`src/.vitepress/theme/amat-tokens.css`) son copias del repo privado `ivanamat/brand`,
+  declaradas en `brand.json` (H-54). No se editan aquí: se cambian en `brand`, se publica una versión y
+  se actualizan con `brand-sync . --version X.Y.Z`. El CI las comprueba con `python3 .brand/check.py`.
+- **Estilo visual:** la guía general está en `brand` (`guidelines/style-guide.md`);
+  [`openspec/site-guide.md`](openspec/site-guide.md) recoge lo propio de este sitio.
 - **Cambios:** se proponen y validan con OpenSpec (`openspec validate --all --strict`). Ver
   [`AGENTS.md`](AGENTS.md).
 

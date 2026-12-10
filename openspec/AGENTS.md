@@ -39,7 +39,7 @@ Se aplican siempre, a cualquier agente y en cualquier fase.
 | Cambios en curso | `openspec/changes/<cambio>/` |
 | Cambios terminados | `openspec/changes/archive/AAAA-MM-DD-<cambio>/` |
 | Versión publicada de cada app | `src/apps/<slug>/app.json` |
-| Estilo visual (referencia para cualquier desarrollo) | `openspec/style-guide.md` |
+| Estilo visual | General: `ivanamat/brand`, `guidelines/style-guide.md`; propio del sitio: `openspec/site-guide.md` |
 
 ## 2. Flujo de trabajo
 

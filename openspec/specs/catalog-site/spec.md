@@ -70,7 +70,7 @@ recursos de `src/assets/` (`src/assets/brand/` y `src/assets/apps/<slug>/`, con 
 `src/assets/README.md`). Si falta un recurso de app, usa un sustituto neutro sin inventar logotipos.
 
 #### Scenario: Logotipo de marca
-- **GIVEN** existe `src/assets/brand/source/app-icon-1024.png` y sus derivados en `src/assets/brand/png/`
+- **GIVEN** `brand.json` declara los logotipos de `src/assets/brand/png/`
 - **WHEN** se compila el sitio
 - **THEN** la cabecera de todas las páginas muestra ese logotipo, y el favicon y la imagen social son los de `src/assets/brand/favicon/` y `src/assets/brand/social/`
 
@@ -110,18 +110,16 @@ y los botones en cualquier ancho desde 320 px, en modo claro y oscuro.
 - **THEN** el borde inferior del icono queda por encima del borde superior del título
 
 ### Requirement: Guía de estilo de referencia
-El aspecto del sitio DEBE (MUST) estar documentado en `openspec/style-guide.md`:
-- colores y tokens;
-- tipografía;
-- componentes;
-- capturas e iconos;
-- tono de los textos.
+El aspecto del sitio DEBE (MUST) seguir la guía general de AMAT del repo `ivanamat/brand`
+(`guidelines/style-guide.md`: colores y tokens, tipografía, componentes, capturas e iconos, tono). Lo
+propio del sitio (implementación en VitePress, anchos de página, base técnica y normas del dominio)
+DEBE (MUST) estar documentado en `openspec/site-guide.md`.
 
-Todo cambio visual actualiza esa guía.
+Todo cambio visual actualiza la guía que corresponda: la general en `brand` o la del sitio aquí.
 
 #### Scenario: Nuevo componente
 - **WHEN** un cambio añade un componente visual al tema
-- **THEN** el mismo cambio lo documenta en la guía de estilo
+- **THEN** el mismo cambio lo documenta en `openspec/site-guide.md` o, si es de uso general, en la guía de `brand`
 
 ### Requirement: Sitemap Generator en el catálogo
 El catálogo DEBE (MUST) incluir Sitemap Generator (`macos-sitemap-generator`) con su `app.json`, sus páginas de presentación, instalación, descarga y guía en los seis idiomas (H-27), sus iconos claros y oscuros y una captura, usando el nombre visible «Sitemap Generator» y el archivo `AMATSitemapGenerator.app` (H-25).
@@ -149,3 +147,10 @@ El botón principal de la portada de las aplicaciones (`/<idioma>/apps/`) DEBE (
 #### Scenario: Ver todas desde la portada
 - **WHEN** el visitante está en `/es/apps/` y pulsa «Ver todas las aplicaciones»
 - **THEN** llega a `/es/apps/all`
+
+### Requirement: Recursos de marca desde ivanamat/brand
+Los logotipos, favicons, la imagen social, los iconos web de las apps y los tokens de color DEBEN (MUST) ser copias sin editar de una versión de `ivanamat/brand`, declaradas en `brand.json` y comprobadas en el CI con `.brand/check.py` (H-54).
+
+#### Scenario: Logotipo editado en el hub
+- **WHEN** se modifica `src/assets/brand/png/logo-tile-32.png` sin pasar por `brand`
+- **THEN** el CI falla y nombra el archivo

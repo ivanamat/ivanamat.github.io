@@ -1,30 +1,26 @@
-/* Estética macOS: fuente del sistema (SF Pro en Mac), rojo de marca #C63F55 como acento y superficies
-   neutras que siguen el modo claro/oscuro del sistema. */
+/* Estética macOS: fuente del sistema (SF Pro en Mac), rojo de marca como acento y superficies neutras que
+   siguen el modo claro/oscuro del sistema. Los valores salen de los tokens de la marca (amat-tokens.css,
+   copia de ivanamat/brand con brand-sync, H-54); aquí solo se asignan a las variables de VitePress. */
 :root {
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
-  --vp-font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+  --vp-font-family-base: var(--amat-font-family-base);
+  --vp-font-family-mono: var(--amat-font-family-mono);
 
-  --brand-red: #c63f55;
-  --vp-c-brand-1: #b23149;
-  --vp-c-brand-2: #c63f55;
-  --vp-c-brand-3: #c63f55;
-  --vp-c-brand-soft: rgba(198, 63, 85, 0.12);
+  --brand-red: var(--amat-brand-red);
+  --vp-c-brand-1: var(--amat-brand-text);
+  --vp-c-brand-2: var(--amat-brand-text-2);
+  --vp-c-brand-3: var(--amat-brand-red);
+  --vp-c-brand-soft: var(--amat-brand-soft);
 
   --vp-home-hero-name-color: var(--brand-red);
   --vp-button-brand-bg: var(--brand-red);
-  --vp-button-brand-hover-bg: #b23149;
-  --vp-button-brand-active-bg: #9e2b40;
+  --vp-button-brand-hover-bg: var(--amat-brand-red-hover);
+  --vp-button-brand-active-bg: var(--amat-brand-red-active);
 
-  --app-card-radius: 14px;
-  --app-icon-radius: 22.5%;
+  --app-card-radius: var(--amat-radius-card);
+  --app-icon-radius: var(--amat-radius-icon);
 }
 
-.dark {
-  --vp-c-brand-1: #f07b8e;
-  --vp-c-brand-2: #e2607a;
-  --vp-c-brand-3: #c63f55;
-  --vp-c-brand-soft: rgba(226, 96, 122, 0.16);
-}
+/* El modo oscuro (clase .dark de VitePress) ya cambia los tokens --amat-* en amat-tokens.css. */
 
 .VPHero .name,
 .VPHero .text {

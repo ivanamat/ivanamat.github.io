@@ -29,7 +29,7 @@ context: |
     última versión (obligatorio; control diario release-drift.yml).
   - Las páginas usan el nombre visible de la app (app.json → name); bundle y legacy_names solo
     donde corresponde (npm run check:naming).
-  - Estilo visual: openspec/style-guide.md es la referencia para cualquier cambio visual.
+  - Estilo visual: guía general en ivanamat/brand (guidelines/style-guide.md) y lo propio del sitio en openspec/site-guide.md; los recursos de marca son copias de brand (brand.json, H-54).
 
 rules:
   proposal:

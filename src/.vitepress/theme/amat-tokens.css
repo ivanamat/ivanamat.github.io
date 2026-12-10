@@ -1,0 +1,47 @@
+/* Generado por scripts/tokens.py desde tokens/tokens.json. No se edita a mano. */
+:root {
+  --amat-brand-red: #c63f55;
+  --amat-brand-red-hover: #b23149;
+  --amat-brand-red-active: #9e2b40;
+  --amat-brand-text: #b23149;
+  --amat-brand-text-2: #c63f55;
+  --amat-brand-soft: rgba(198, 63, 85, 0.12);
+  --amat-surface: #ffffff;
+  --amat-surface-soft: #f6f6f7;
+  --amat-text: #3c3c43;
+  --amat-text-muted: #67676c;
+  --amat-divider: #e2e2e3;
+  --amat-ink: #1d1d1f;
+  --amat-on-brand: #ffffff;
+  --amat-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --amat-font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+  --amat-font-size-base: 15px;
+  --amat-font-line-height-base: 1.55;
+  --amat-font-size-meta: 13px;
+  --amat-font-size-badge: 12px;
+  --amat-font-size-card-title: 20px;
+  --amat-font-hero-letter-spacing: -0.02em;
+  --amat-radius-card: 14px;
+  --amat-radius-icon: 22.5%;
+  --amat-radius-pill: 999px;
+  --amat-radius-screenshot: 10px;
+  --amat-shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.18);
+  --amat-shadow-screenshot: 0 10px 40px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --amat-size-wide-max-width: 1376px;
+  --amat-size-text-max-width: 800px;
+  --amat-size-hero-text-max-width: 720px;
+}
+
+/* Modo oscuro: clase .dark (VitePress) o atributo data-bs-theme / data-theme (Bootstrap y otros). */
+.dark,
+[data-bs-theme='dark'],
+[data-theme='dark'] {
+  --amat-brand-text: #f07b8e;
+  --amat-brand-text-2: #e2607a;
+  --amat-brand-soft: rgba(226, 96, 122, 0.16);
+  --amat-surface: #1b1b1f;
+  --amat-surface-soft: #202127;
+  --amat-text: #dfdfd6;
+  --amat-text-muted: #98989f;
+  --amat-divider: #2e2e32;
+}

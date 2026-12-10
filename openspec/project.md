@@ -44,7 +44,7 @@ Autor: Iván Amat. Licencia: todos los derechos reservados.
 | Automatización | GitHub Actions + `gh` CLI + scripts Node (`src/scripts/`) |
 | Credencial entre repos | GitHub App «Iván Amat - macOS», instalada solo en `ivanamat/ivanamat.github.io` |
 | Especificaciones | OpenSpec (`schema: spec-driven`) |
-| Estilo visual | `openspec/style-guide.md`: obligatorio para este sitio y referencia para cualquier otro desarrollo web |
+| Estilo visual | Guía general en `ivanamat/brand` (`guidelines/style-guide.md`), obligatoria para cualquier desarrollo; `openspec/site-guide.md`, lo propio de este sitio |
 | SEO | `src/.vitepress/seo.mts` (canonical, hreflang, Open Graph, JSON-LD) y `npm run check:seo` |
 | Analítica | Google Tag Manager `GTM-PD2KCFR2` (GA4) con Modo de consentimiento v2 (`src/.vitepress/analytics.mts`) |
 
