@@ -20,9 +20,9 @@
 
 - [x] 3.1 `npm test`, `check:i18n`, `check:naming`, `check:seo`, `check:issue-forms` y `docs:build` en
   `src/`.
-- [ ] 3.2 Capturas antes y después (portada, catálogo, aplicación, descarga, publicaciones y aviso de
+- [x] 3.2 Capturas antes y después (portada, catálogo, aplicación, descarga, publicaciones y aviso de
   cookies) en claro y oscuro, escritorio y móvil, con Archivo y con la fuente del sistema.
-- [ ] 3.3 Elección de la tipografía y aprobación de Iván Amat; actualizar `openspec/site-guide.md` §1.
+- [x] 3.3 Elección de la tipografía y aprobación de Iván Amat; actualizar `openspec/site-guide.md` §1.
 
 ## Workflow follow-up
 

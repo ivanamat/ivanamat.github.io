@@ -11,7 +11,6 @@ import DownloadButton from './components/DownloadButton.vue'
 import DownloadRedirect from './components/DownloadRedirect.vue'
 import PostList from './components/PostList.vue'
 import PostMeta from './components/PostMeta.vue'
-import './fonts.css'
 import './brand/amat-vitepress.css'
 import './custom.css'
 

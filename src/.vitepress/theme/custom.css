@@ -148,11 +148,10 @@ textarea,
   border-top: 1px solid var(--vp-c-divider);
 }
 
-/* Fuente del sistema (H-57): para volver a SF Pro en el Mac (y la del sistema en el resto), quitar la
-   importación de fonts.css en index.ts y descomentar este bloque (con `html:root`, como el tema de la
-   marca, para ganarle).
+/* Fuente del sistema (H-57): SF Pro en el Mac y la del sistema en el resto, elegida por Iván Amat el
+   2026-12-14 en lugar de Archivo. `html:root`, como el tema de la marca, para ganarle. Para pasar a
+   Archivo: borrar este bloque e importar ./fonts.css en index.ts, antes de la hoja de la marca. */
 html:root {
   --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
   --vp-font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 }
-*/

@@ -57,22 +57,20 @@ clases `.amat-*` para los componentes propios (B-49) y paquetes firmados con fil
 - *Alternativa descartada:* mantener los estilos de los componentes con los colores nuevos. Sería
   receta de marca en un proyecto.
 
-### H-57: Tipografía de la marca, reversible
+### H-57: Fuente del sistema, con Archivo a un paso
 
-- `fonts.css` declara Archivo (400, 500, 600, 700 y 800) y JetBrains Mono (400 y 500) desde
-  `brand/fonts/`, con `font-display: swap`; el tema de la marca ya asigna `--vp-font-family-base` y
-  `--vp-font-family-mono`.
-- Para volver a la fuente del sistema basta con un bloque al final de `custom.css`, que se deja
-  escrito y comentado:
+Iván Amat comparó el 2026-12-14 el hub con Archivo y con la fuente del sistema (capturas de la tarea
+3.2) y eligió **la fuente del sistema** (SF Pro en el Mac), la que ya tenía el hub: con Archivo los
+títulos son más anchos y el de la portada pasa a dos líneas.
 
-  ```css
-  html:root { --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif; }
-  ```
-
-  y quitar la importación de `fonts.css`. Las capturas del cambio muestran las dos para que Iván Amat
-  elija antes de archivarlo; si elige la del sistema, se queda así y se anota aquí.
-- Rendimiento: solo se precargan Archivo 400 y 700 (los pesos del texto y los títulos); se comprueba
-  con las pruebas de `site-performance`.
+- Un bloque al final de `custom.css` asigna la fuente del sistema a `--vp-font-family-base` y
+  `--vp-font-family-mono`, con `html:root`: el tema de la marca las asigna con ese selector y `:root`
+  no le gana.
+- `fonts.css` (los `@font-face` de Archivo y JetBrains Mono desde `brand/fonts/`) y el paquete `fonts`
+  se quedan sin importar, así que no se publican. Para pasar a Archivo: importar `fonts.css` en
+  `index.ts` antes de la hoja de la marca y borrar el bloque de `custom.css`.
+- Es una excepción del hub a la tipografía de la marca (B-28), decidida por Iván Amat; el resto del
+  tema (colores, acabado, componentes) es el de la marca.
 
 ## Risks / Trade-offs
 

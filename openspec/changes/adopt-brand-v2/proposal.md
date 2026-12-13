@@ -20,9 +20,8 @@ de la fase 5 de la marca: migrar los cuatro proyectos a la v2.
 - **Componentes propios (H-56):** `AppCatalog`, `DownloadButton`, `PostList`, `ConsentBanner` y los
   demás usan las clases `.amat-*` del tema (tarjetas, botones e insignias) en lugar de sus estilos de
   acabado; se quedan con su maquetación.
-- **Tipografía (H-57):** Archivo y JetBrains Mono de la marca, servidas por el sitio. Iván Amat quiere
-  poder volver a la fuente del sistema si no le convence: la fuente está en un único punto del tema y
-  se revisa con capturas de las dos antes de cerrar el cambio.
+- **Tipografía (H-57):** la fuente del sistema (SF Pro en el Mac), elegida por Iván Amat tras comparar
+  con Archivo; Archivo queda preparada a un paso (`fonts.css` y el paquete `fonts`, sin importar).
 - **Recursos con nombres v2:** logotipo cuadrado de Tech en la barra y la portada, favicon e imagen
   social nuevos, iconos de las aplicaciones; las páginas de los seis idiomas y `seo.mts` apuntan a las
   rutas nuevas.

@@ -1,10 +1,10 @@
 # Guía del sitio ivanamat.github.io
 
-**La guía de estilo general de AMAT** (principios, colores, tipografía, componentes, logotipo,
-imágenes y tono) vive en el repo privado `ivanamat/brand`, en `guidelines/style-guide.md` y
-`guidelines/logo-usage.md` (H-54; antes estaba aquí, H-24). Los colores y medidas llegan a este sitio
-como `src/.vitepress/theme/amat-tokens.css`, copia de `brand` con `brand-sync`, y `custom.css` solo
-los asigna a las variables de VitePress.
+**La marca AMAT** (Manual de Marca, Guía de Estilos y Sistema de Diseño) vive en el repo privado
+`ivanamat/brand`, en `docs/`. Llega a este sitio por paquetes con `brand-sync` v2 (H-55): el tema de
+VitePress `src/.vitepress/theme/brand/amat-vitepress.css`, que da colores, acabado glossy, modos claro
+y oscuro y las clases `.amat-*` de los componentes propios (H-56), y los logotipos, el favicon, la
+imagen social y los iconos de las aplicaciones en `src/assets/`.
 
 Esta guía recoge lo **propio del sitio**: cómo se aplica la guía general con VitePress y las normas
 del dominio. Implementación: `src/.vitepress/theme/custom.css` y `components/`; textos en
@@ -12,11 +12,12 @@ del dominio. Implementación: `src/.vitepress/theme/custom.css` y `components/`;
 
 ## 1. Implementación en VitePress
 
-- Tema por defecto ampliado, sin fuentes web (`vitepress/theme-without-fonts`).
-- Tokens de VitePress que usa el sitio, asignados en `custom.css` desde `--amat-*`: `--vp-c-brand-1`
-  (enlaces), `--vp-c-brand-2`, `--vp-c-brand-3`, `--vp-c-brand-soft` (insignias),
-  `--vp-button-brand-*` (botón principal), `--app-card-radius` y `--app-icon-radius`. Superficies,
-  texto y divisores: los neutros de VitePress, que coinciden con los de la marca.
+- Tema por defecto ampliado, sin fuentes web (`vitepress/theme-without-fonts`), con el tema de la marca
+  encima, línea Tech. `custom.css` no asigna colores: solo la maquetación del sitio y la fuente.
+- Fuente del sistema (SF Pro en el Mac), excepción a Archivo elegida por Iván Amat (H-57); Archivo
+  está preparada en `fonts.css`, sin importar.
+- Acabado de los componentes propios con las clases de la marca: tarjetas `.amat-card`, botones
+  `.amat-button` y `.amat-button-secondary`, insignias `.amat-badge` y `.amat-badge-neutral` (H-56).
 - Componentes del tema: `AppCatalog`, `AppIcon`, `DownloadButton` (caja de descarga: icono, botón,
   metadatos y SHA-256), `ConsentBanner` (aviso flotante), `PostList`, `PostMeta`, `DocFooterLinks` y los
   menús de idioma y apariencia de `components/menus/` (H-41).

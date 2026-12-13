@@ -80,7 +80,7 @@ npm run docs:build      # compilación de producción (falla con enlaces rotos)
   declaradas por paquetes en `brand.json` (H-55). No se editan aquí: se cambian en `brand`, se publica
   una versión, se sube `version` en `brand.json` y se ejecuta `.brand/brand-sync sync` (necesita acceso
   a `ivanamat/brand`). El CI las comprueba con `python3 .brand/brand-sync check`.
-- **Estilo visual:** la guía general está en `brand` (`guidelines/style-guide.md`);
+- **Estilo visual:** la marca está en `brand` (`docs/`: Manual de Marca, Guía de Estilos y Sistema de Diseño);
   [`openspec/site-guide.md`](openspec/site-guide.md) recoge lo propio de este sitio.
 - **Cambios:** se proponen y validan con OpenSpec (`openspec validate --all --strict`). Ver
   [`AGENTS.md`](AGENTS.md).
