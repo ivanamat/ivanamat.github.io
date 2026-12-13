@@ -8,7 +8,7 @@ hero:
   text: Software nativo para o seu Mac
   tagline: Baixe a versão mais recente de cada aplicativo, instale em poucos minutos e aprenda a aproveitá-lo ao máximo com o guia de uso.
   image:
-    src: /assets/brand/png/logo-512.png
+    src: /assets/brand/logo/png/amat-tech-square-512.png
     alt: AMAT
   actions:
     - theme: brand

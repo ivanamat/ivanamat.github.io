@@ -15,7 +15,7 @@ const fmt = (d: string) => new Intl.DateTimeFormat(lang.value, { dateStyle: 'lon
 <template>
   <div class="post-list">
     <p v-if="!list.length">{{ t.postEmpty }}</p>
-    <article v-for="p in list" :key="p.url" class="post-card">
+    <article v-for="p in list" :key="p.url" class="post-card amat-card">
       <a :href="withBase(p.url)" class="post-link">
         <img v-if="p.image" :src="withBase(webpPath(p.image))" alt="" class="post-image" loading="lazy" width="1200" height="630" />
         <div class="post-body">
@@ -33,14 +33,9 @@ const fmt = (d: string) => new Intl.DateTimeFormat(lang.value, { dateStyle: 'lon
 <style scoped>
 .post-list { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .post-rss { grid-column: 1 / -1; }
-.post-card {
-  border-radius: var(--app-card-radius);
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.post-card:hover { border-color: var(--vp-c-brand-2); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+/* Acabado de la marca: .amat-card (H-56); el borde del acento al pasar el puntero, como las tarjetas enlazadas. */
+.post-card { overflow: hidden; }
+.post-card:hover { border-color: var(--amat-color-accent); }
 .vp-doc .post-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 .vp-doc .post-image { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; margin: 0; }
 .post-body { padding: 20px 24px; }

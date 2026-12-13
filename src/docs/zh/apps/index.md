@@ -8,7 +8,7 @@ hero:
   text: 为你的 Mac 打造的原生软件
   tagline: 下载每个应用的最新版本，几分钟内即可完成安装，并通过使用指南充分发挥它的作用。
   image:
-    src: /assets/brand/png/logo-512.png
+    src: /assets/brand/logo/png/amat-tech-square-512.png
     alt: AMAT
   actions:
     - theme: brand

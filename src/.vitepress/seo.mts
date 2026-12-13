@@ -170,7 +170,7 @@ export function seoHead(
   const title = page.title || LOCALES[lang ?? DEFAULT_LANG].name
   const fm = page.frontmatter ?? {}
   const article = isPostPath(page.relativePath) && !page.noindex
-  const image = fm.image ? `${ORIGIN}${fm.image}` : `${siteUrl}assets/brand/social/og-image.png`
+  const image = fm.image ? `${ORIGIN}${fm.image}` : `${siteUrl}assets/brand/social/og/ivanamat-github-io.png`
   const head: HeadConfig[] = [
     ['link', { rel: 'canonical', href: url }],
     ['meta', { property: 'og:type', content: article ? 'article' : 'website' }],

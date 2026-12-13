@@ -45,8 +45,8 @@ onBeforeUnmount(() => document.removeEventListener('click', onClick))
         <a :href="withBase(`/${code}/privacy`)">{{ t.consentMore }}</a>
       </p>
       <div class="consent-actions">
-        <button type="button" class="consent-btn" @click="choose('denied')">{{ t.consentReject }}</button>
-        <button type="button" class="consent-btn" @click="choose('granted')">{{ t.consentAccept }}</button>
+        <button type="button" class="consent-btn amat-button-secondary" @click="choose('denied')">{{ t.consentReject }}</button>
+        <button type="button" class="consent-btn amat-button-secondary" @click="choose('granted')">{{ t.consentAccept }}</button>
       </div>
     </section>
   </Transition>
@@ -62,10 +62,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onClick))
   max-width: 440px;
   margin-left: auto;
   padding: 18px 20px;
-  border-radius: 14px;
+  border-radius: var(--amat-radius-lg);
   background: var(--vp-c-bg-elv);
   border: 1px solid var(--vp-c-divider);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--amat-shadow-lg);
 }
 .consent-title {
   margin: 0 0 6px;
@@ -88,23 +88,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onClick))
   gap: 10px;
   margin-top: 14px;
 }
-/* Mismo estilo para las dos opciones (sin «patrón oscuro»). */
+/* Mismo estilo para las dos opciones (sin «patrón oscuro»): el secundario de la marca (H-56). */
 .consent-btn {
   padding: 8px 14px;
-  border-radius: 20px;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-default-soft);
-  border: 1px solid var(--vp-c-divider);
-  transition: background-color 0.2s;
-}
-.consent-btn:hover {
-  background: var(--vp-c-default-3);
-}
-.consent-btn:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
 }
 .consent-enter-active,
 .consent-leave-active {

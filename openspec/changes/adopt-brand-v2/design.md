@@ -66,7 +66,7 @@ clases `.amat-*` para los componentes propios (B-49) y paquetes firmados con fil
   escrito y comentado:
 
   ```css
-  :root { --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif; }
+  html:root { --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif; }
   ```
 
   y quitar la importación de `fonts.css`. Las capturas del cambio muestran las dos para que Iván Amat

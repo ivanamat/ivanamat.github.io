@@ -39,6 +39,7 @@ export default defineConfig({
     ['meta', { name: 'google-site-verification', content: 'SQhih8L5sY3FvMBVHW6-svnjlMQzN71O0R48t2C7kVw' }],
     ['link', { rel: 'icon', sizes: '48x48', href: asset('brand/favicon/favicon.ico') }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: asset('brand/favicon/favicon-32.png') }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: asset('brand/favicon/favicon.svg') }],
     ['link', { rel: 'apple-touch-icon', href: asset('brand/favicon/apple-touch-icon.png') }],
     ['link', { rel: 'manifest', href: `${base}site.webmanifest` }],
     ['meta', { name: 'theme-color', content: '#C63F55' }],
@@ -73,7 +74,7 @@ export default defineConfig({
     )
   },
   themeConfig: {
-    logo: { src: '/assets/brand/png/logo-tile-64.webp', alt: 'AMAT', width: 24, height: 24 },
+    logo: { src: '/assets/brand/logo/png/amat-tech-square-128.webp', alt: 'AMAT', width: 24, height: 24 },
     siteTitle: 'Iván Amat',
     socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat' }],
     search: { provider: 'local', options: { locales: searchLocales } },

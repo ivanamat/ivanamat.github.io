@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/brand/png/logo-256.png" width="128" height="128" alt="AMAT">
+  <img src="src/assets/brand/logo/png/amat-tech-square-256.png" width="128" height="128" alt="AMAT">
 </p>
 
 <h1 align="center">Iván Amat · ivanamat.github.io</h1>
@@ -75,10 +75,11 @@ npm run check:seo       # título, descripción (70–160) y alt de imágenes
 npm run docs:build      # compilación de producción (falla con enlaces rotos)
 ```
 
-- **Marca:** los logotipos, favicons, la imagen social, los iconos web de las aplicaciones y los
-  tokens de color (`src/.vitepress/theme/amat-tokens.css`) son copias del repo privado `ivanamat/brand`,
-  declaradas en `brand.json` (H-54). No se editan aquí: se cambian en `brand`, se publica una versión y
-  se actualizan con `brand-sync . --version X.Y.Z`. El CI las comprueba con `python3 .brand/check.py`.
+- **Marca:** los logotipos, favicons, la imagen social, los iconos web de las aplicaciones, las fuentes
+  y el tema de VitePress (`src/.vitepress/theme/brand/`) son copias del repo privado `ivanamat/brand`,
+  declaradas por paquetes en `brand.json` (H-55). No se editan aquí: se cambian en `brand`, se publica
+  una versión, se sube `version` en `brand.json` y se ejecuta `.brand/brand-sync sync` (necesita acceso
+  a `ivanamat/brand`). El CI las comprueba con `python3 .brand/brand-sync check`.
 - **Estilo visual:** la guía general está en `brand` (`guidelines/style-guide.md`);
   [`openspec/site-guide.md`](openspec/site-guide.md) recoge lo propio de este sitio.
 - **Cambios:** se proponen y validan con OpenSpec (`openspec validate --all --strict`). Ver

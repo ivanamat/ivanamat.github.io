@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""brand-sync v2: sincroniza la marca AMAT en un proyecto (spec brand-distribution, B-36).
+
+  brand-sync sync      [--project DIR] [--source DIR]
+  brand-sync check     [--project DIR]
+  brand-sync outdated  [--project DIR] [--source DIR]
+
+El proyecto declara en brand.json la versión y, por paquete, la carpeta donde lo quiere o, para
+copiar solo parte del paquete, la carpeta y patrones de sus rutas (B-55):
+
+  {"version": "0.7.0", "packages": {"tokens-css": "src/styles/brand/",
+                                    "logo": {"to": "public/", "files": ["png/amat-tech-square-*.png"]}}}
+
+- sync: descarga de la release privada vX.Y.Z de ivanamat/brand (con `gh`) los paquetes declarados,
+  catalog.json, SHA256SUMS y SHA256SUMS.sig; verifica la firma con la clave fijada en esta
+  herramienta, las sumas de los activos y las de cada archivo del catálogo; y solo si todo pasa copia
+  los archivos, borra los que puso antes y ya no están, instala esta herramienta de la versión en
+  .brand/brand-sync y escribe brand.lock. Si algo falla, el proyecto queda sin cambios.
+- check: sin red ni acceso a la marca, comprueba que brand.lock corresponde a brand.json, que cada
+  archivo copiado existe con su suma y que .brand/brand-sync es la versión fijada. Es lo que ejecuta
+  el CI del proyecto.
+- outdated: avisa, sin fallar, si hay una versión más reciente que la declarada (parche, menor o
+  mayor). Las etiquetas v1.x de la marca anterior no cuentan.
+
+--source DIR usa una carpeta local con una subcarpeta por etiqueta (vX.Y.Z/) en lugar de GitHub.
+Solo biblioteca estándar de Python 3 y OpenSSH (`ssh-keygen`).
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+TOOL_VERSION = 2
+REPO = "ivanamat/brand"
+SIGNER = "dev@ivanamat.es"
+NAMESPACE = "amat-brand"
+# Clave que firma SHA256SUMS (B-35). Rotarla exige publicar una versión nueva de brand-sync.
+SIGNERS = ('dev@ivanamat.es namespaces="amat-brand" ssh-ed25519 '
+           "AAAAC3NzaC1lZDI1NTE5AAAAIJr75qEfV9WxmlUEn/KHfCa4a0+uV+/K+Mgo5Hev55r+")
+LEGACY_TAGS = {"v1.0.0", "v1.1.0"}
+MANIFEST, LOCK = "brand.json", "brand.lock"
+TOOL_PATH = ".brand/brand-sync"
+SUMS, SIGNATURE, CATALOG = "SHA256SUMS", "SHA256SUMS.sig", "catalog.json"
+SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+PACKAGE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+MIGRATION = "docs/sistema-de-diseno/distribucion.md de la marca («Migrar desde brand-sync v1»)"
+
+
+class SyncError(Exception):
+    pass
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def semver(version: str) -> tuple[int, int, int]:
+    m = SEMVER.match(version)
+    if not m:
+        raise SyncError(f"«{version}» no es una versión X.Y.Z")
+    return tuple(int(x) for x in m.groups())  # type: ignore[return-value]
+
+
+# -- declaración ------------------------------------------------------------------------------
+def inside(project: Path, rel: str, what: str) -> Path:
+    """Ruta dentro del proyecto, o error si sale de él (también por enlaces simbólicos)."""
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise SyncError(f"{what}: «{rel}» debe ser una ruta relativa dentro del proyecto")
+    target = (project / rel).resolve()
+    if target != project.resolve() and project.resolve() not in target.parents:
+        raise SyncError(f"{what}: «{rel}» apunta fuera del proyecto")
+    return target
+
+
+def read_manifest(project: Path) -> dict:
+    path = project / MANIFEST
+    if not path.exists():
+        raise SyncError(f"falta {MANIFEST} en {project}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SyncError(f"{MANIFEST}: JSON no válido ({exc.msg}, línea {exc.lineno})") from None
+    if not isinstance(data, dict):
+        raise SyncError(f"{MANIFEST}: debe ser un objeto")
+    if "files" in data:
+        raise SyncError(f"{MANIFEST} es de brand-sync v1 (clave «files»): brand-sync v2 no lo mezcla. "
+                        f"Migra a la v2 con la guía de {MIGRATION}")
+    unknown = set(data) - {"$schema", "$description", "version", "packages"}
+    if unknown:
+        raise SyncError(f"{MANIFEST}: claves desconocidas {', '.join(sorted(unknown))}")
+    semver(str(data.get("version", "")))
+    packages = data.get("packages")
+    if not isinstance(packages, dict) or not packages:
+        raise SyncError(f"{MANIFEST}: «packages» debe declarar al menos un paquete y su carpeta")
+    for name, dest in packages.items():
+        if not PACKAGE.match(name):
+            raise SyncError(f"{MANIFEST}: «{name}» no es un nombre de paquete")
+        folder, _ = destination(name, dest)
+        inside(project, folder, f"{MANIFEST}: paquete {name}")
+    return data
+
+
+def destination(name: str, dest) -> tuple[str, list[str] | None]:
+    """Carpeta y patrones de un paquete: una carpeta sola o {"to": carpeta, "files": [patrones]}."""
+    if isinstance(dest, str):
+        return dest, None
+    where = f"{MANIFEST}: paquete {name}"
+    if not isinstance(dest, dict):
+        raise SyncError(f"{where}: debe ser una carpeta o un objeto con «to» y «files»")
+    unknown = set(dest) - {"to", "files"}
+    if unknown:
+        raise SyncError(f"{where}: claves desconocidas {', '.join(sorted(unknown))}")
+    folder, patterns = dest.get("to"), dest.get("files")
+    if not isinstance(folder, str):
+        raise SyncError(f"{where}: «to» debe ser la carpeta del paquete")
+    if (not isinstance(patterns, list) or not patterns
+            or not all(isinstance(x, str) and x.strip() for x in patterns)):
+        raise SyncError(f"{where}: «files» debe ser una lista no vacía de patrones")
+    return folder, patterns
+
+
+def select(package: str, files: dict[str, bytes], patterns: list[str] | None) -> dict[str, bytes]:
+    """Los archivos del paquete que casan con algún patrón; falla si un patrón no casa con ninguno."""
+    if patterns is None:
+        return files
+    unmatched = [p for p in patterns if not any(fnmatch.fnmatchcase(name, p) for name in files)]
+    if unmatched:
+        raise SyncError(f"paquete {package}: {', '.join(f'«{p}»' for p in unmatched)} no casa con ningún "
+                        f"archivo de la versión; sus archivos están en {CATALOG}")
+    return {name: data for name, data in files.items() if any(fnmatch.fnmatchcase(name, p) for p in patterns)}
+
+
+# -- origen de las releases -------------------------------------------------------------------
+class GitHubSource:
+    def __init__(self, repo: str = REPO):
+        self.repo = repo
+
+    def download(self, tag: str, names: list[str], dest: Path) -> None:
+        args = ["gh", "release", "download", tag, "--repo", self.repo, "--dir", str(dest)]
+        for name in names:
+            args += ["--pattern", name]
+        res = subprocess.run(args, capture_output=True, text=True)
+        if res.returncode != 0:
+            raise SyncError(f"no se pudo descargar {tag} de {self.repo}: {res.stderr.strip()}")
+
+    def tags(self) -> list[str]:
+        res = subprocess.run(["gh", "release", "list", "--repo", self.repo, "--limit", "200",
+                              "--json", "tagName"], capture_output=True, text=True)
+        if res.returncode != 0:
+            raise SyncError(f"no se pudieron listar las versiones de {self.repo}: {res.stderr.strip()}")
+        return [r["tagName"] for r in json.loads(res.stdout or "[]")]
+
+
+class LocalSource:
+    """Releases en una carpeta: <dir>/vX.Y.Z/<activos> (pruebas y uso sin red)."""
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+
+    def download(self, tag: str, names: list[str], dest: Path) -> None:
+        release = self.folder / tag
+        if not release.is_dir():
+            raise SyncError(f"no existe la release {tag} en {self.folder}")
+        for name in names:
+            if (release / name).is_file():
+                shutil.copy(release / name, dest / name)
+
+    def tags(self) -> list[str]:
+        return [p.name for p in self.folder.iterdir() if p.is_dir()]
+
+
+# -- verificación -----------------------------------------------------------------------------
+def verify_signature(folder: Path, tag: str) -> None:
+    if not (folder / SIGNATURE).is_file():
+        raise SyncError(f"{tag} no está firmada (falta {SIGNATURE}): no se considera publicada")
+    with tempfile.TemporaryDirectory(prefix="brand-sync-") as tmp:
+        signers = Path(tmp) / "allowed_signers"
+        signers.write_text(SIGNERS + "\n", encoding="utf-8")
+        with (folder / SUMS).open("rb") as data:
+            res = subprocess.run(["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", SIGNER,
+                                  "-n", NAMESPACE, "-s", str(folder / SIGNATURE)],
+                                 stdin=data, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise SyncError(f"la firma de {SUMS} de {tag} no es válida: {res.stderr.strip() or res.stdout.strip()}")
+
+
+def parse_sums(text: str) -> dict[str, str]:
+    sums = {}
+    for line in text.splitlines():
+        digest, sep, name = line.partition("  ")
+        if not sep or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise SyncError(f"{SUMS}: línea no válida «{line}»")
+        sums[name] = digest
+    return sums
+
+
+def unpack(archive: bytes, expected: dict[str, str], package: str) -> dict[str, bytes]:
+    """Archivos de un paquete, comprobados contra el catálogo; no escribe nada en disco."""
+    files: dict[str, bytes] = {}
+    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
+        for member in tar.getmembers():
+            name = member.name
+            if not member.isfile() or name.startswith("/") or ".." in Path(name).parts:
+                raise SyncError(f"paquete {package}: entrada no permitida «{name}»")
+            files[name] = tar.extractfile(member).read()
+    if set(files) != set(expected):
+        raise SyncError(f"paquete {package}: sus archivos no coinciden con {CATALOG}")
+    for name, data in files.items():
+        if sha256(data) != expected[name]:
+            raise SyncError(f"paquete {package}: {name} no coincide con su suma de {CATALOG}")
+    return files
+
+
+def fetch(source, tag: str, packages: list[str]) -> tuple[dict, dict[str, dict[str, bytes]]]:
+    """Descarga y verifica todo; devuelve el catálogo y los archivos de cada paquete."""
+    with tempfile.TemporaryDirectory(prefix="brand-sync-") as tmp:
+        folder = Path(tmp)
+        source.download(tag, [SUMS, SIGNATURE, CATALOG], folder)
+        if not (folder / SUMS).is_file():
+            raise SyncError(f"{tag} no tiene {SUMS}")
+        verify_signature(folder, tag)
+        sums = parse_sums((folder / SUMS).read_text(encoding="utf-8"))
+        if CATALOG not in sums or not (folder / CATALOG).is_file():
+            raise SyncError(f"{tag} no tiene {CATALOG} firmado")
+        if sha256((folder / CATALOG).read_bytes()) != sums[CATALOG]:
+            raise SyncError(f"{CATALOG} de {tag} no coincide con {SUMS}")
+        catalog = json.loads((folder / CATALOG).read_text(encoding="utf-8"))
+        if catalog.get("version") != tag[1:]:
+            raise SyncError(f"{CATALOG} es de la versión {catalog.get('version')}, no de {tag}")
+        missing = [p for p in packages if p not in catalog.get("packages", {})]
+        if missing:
+            raise SyncError(f"{tag} no tiene los paquetes {', '.join(missing)}; "
+                            f"hay: {', '.join(catalog.get('packages', {}))}")
+        archives = [catalog["packages"][p]["archive"] for p in packages]
+        source.download(tag, archives, folder)
+        result = {}
+        for package, archive in zip(packages, archives):
+            path = folder / archive
+            if not path.is_file():
+                raise SyncError(f"no se ha descargado {archive}")
+            data = path.read_bytes()
+            if archive not in sums or sha256(data) != sums[archive]:
+                raise SyncError(f"{archive} no coincide con {SUMS}: activo alterado")
+            if sha256(data) != catalog["packages"][package].get("sha256"):
+                raise SyncError(f"{archive} no coincide con {CATALOG}")
+            result[package] = unpack(data, catalog["packages"][package]["files"], package)
+    return catalog, result
+
+
+# -- órdenes ----------------------------------------------------------------------------------
+def read_lock(project: Path) -> dict | None:
+    path = project / LOCK
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SyncError(f"{LOCK}: JSON no válido ({exc.msg})") from None
+
+
+def write_atomic(path: Path, data: bytes, mode: int = 0o644) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.brand-sync")
+    tmp.write_bytes(data)
+    tmp.chmod(mode)
+    os.replace(tmp, path)
+
+
+def sync(project: Path, source) -> list[str]:
+    manifest = read_manifest(project)
+    tag = f"v{manifest['version']}"
+    declared = dict(manifest["packages"])
+    wanted = list(declared) + (["brand-sync"] if "brand-sync" not in declared else [])
+    catalog, unpacked = fetch(source, tag, wanted)
+
+    plan: dict[str, tuple[bytes, int]] = {}
+    for package, files in unpacked.items():
+        if package == "brand-sync" and "brand-sync" not in declared:
+            plan[TOOL_PATH] = (files["brand-sync"], 0o755)
+            continue
+        base, patterns = destination(package, declared[package])
+        for name, data in sorted(select(package, files, patterns).items()):
+            rel = (Path(base) / name).as_posix()
+            inside(project, rel, f"paquete {package}")
+            if rel in plan:
+                raise SyncError(f"{rel}: lo ponen dos paquetes; cambia sus carpetas en {MANIFEST}")
+            plan[rel] = (data, 0o755 if name == "brand-sync" else 0o644)
+
+    # Todas las verificaciones han pasado: ahora se escribe.
+    previous = (read_lock(project) or {}).get("files", {})
+    for rel, (data, mode) in plan.items():
+        write_atomic(project / rel, data, mode)
+    removed = []
+    for rel in sorted(set(previous) - set(plan)):
+        path = project / rel
+        if path.is_file():
+            path.unlink()
+            removed.append(rel)
+    lock = {
+        "$description": "Escrito por brand-sync sync: no se edita a mano.",
+        "version": manifest["version"],
+        "packages": declared,
+        "brand-sync": sha256(plan[TOOL_PATH][0]) if TOOL_PATH in plan else None,
+        "files": {rel: sha256(data) for rel, (data, _) in sorted(plan.items())},
+    }
+    write_atomic(project / LOCK, (json.dumps(lock, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    return removed
+
+
+def check(project: Path) -> list[str]:
+    manifest = read_manifest(project)
+    lock = read_lock(project)
+    if lock is None:
+        return [f"falta {LOCK}: ejecuta brand-sync sync"]
+    found = []
+    if lock.get("version") != manifest["version"] or lock.get("packages") != manifest["packages"]:
+        found.append(f"{LOCK} no corresponde a {MANIFEST} (versión o paquetes): ejecuta brand-sync sync")
+    for rel, digest in sorted(lock.get("files", {}).items()):
+        path = project / rel
+        if not path.is_file():
+            found.append(f"{rel}: falta; ejecuta brand-sync sync")
+        elif sha256(path.read_bytes()) != digest:
+            found.append(f"{rel}: no coincide con la marca (¿editado a mano?); se cambia en la marca y se "
+                         "publica una versión, nunca en la copia")
+    return found
+
+
+def outdated(project: Path, source) -> str:
+    current = semver(read_manifest(project)["version"])
+    versions = [semver(t[1:]) for t in source.tags()
+                if t not in LEGACY_TAGS and t.startswith("v") and SEMVER.match(t[1:])]
+    newer = sorted(v for v in versions if v > current)
+    if not newer:
+        return f"brand-sync: {'.'.join(map(str, current))} es la versión más reciente"
+    latest = newer[-1]
+    kind = "mayor" if latest[0] > current[0] else "menor" if latest[1] > current[1] else "de parche"
+    return (f"brand-sync: hay una versión {kind} nueva, {'.'.join(map(str, latest))} "
+            f"(el proyecto declara {'.'.join(map(str, current))})")
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="brand-sync", description=__doc__.splitlines()[0])
+    parser.add_argument("command", choices=["sync", "check", "outdated"])
+    parser.add_argument("--project", default=".", help="raíz del proyecto (por defecto, la carpeta actual)")
+    parser.add_argument("--source", help="carpeta local con las releases, en lugar de GitHub")
+    args = parser.parse_args(argv[1:])
+    project = Path(args.project).resolve()
+    source = LocalSource(Path(args.source).resolve()) if args.source else GitHubSource()
+    try:
+        if args.command == "sync":
+            removed = sync(project, source)
+            lock = read_lock(project)
+            print(f"brand-sync: marca {lock['version']} sincronizada ({len(lock['files'])} archivos"
+                  + (f", {len(removed)} retirados" if removed else "") + ")")
+        elif args.command == "check":
+            found = check(project)
+            for problem in found:
+                print(f"✗ {problem}", file=sys.stderr)
+            if found:
+                return 1
+            print("brand-sync: la marca del proyecto coincide con brand.lock")
+        else:
+            print(outdated(project, source))
+    except SyncError as exc:
+        print(f"✗ brand-sync: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

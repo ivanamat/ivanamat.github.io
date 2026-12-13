@@ -11,12 +11,12 @@ const ASSETS = resolve(import.meta.dirname, '../../assets')
 const SHOT = '/assets/apps/macos-file-transfer-client/screenshots/es/main-window.png'
 
 test('rutas, calidad y tamaño', () => {
-  assert.equal(webpPath('/assets/brand/png/logo-512.png'), '/assets/brand/png/logo-512.webp')
+  assert.equal(webpPath('/assets/brand/logo/png/amat-tech-square-512.png'), '/assets/brand/logo/png/amat-tech-square-512.webp')
   assert.equal(webpPath('https://example.com/a.png'), 'https://example.com/a.png')
-  assert.equal(webpOptions('brand/png/logo-512.png').quality, 90)
+  assert.equal(webpOptions('brand/logo/png/amat-tech-square-512.png').quality, 90)
   assert.equal(webpOptions('apps/macos-x/icon/icon-256.png').quality, 90)
   assert.equal(webpOptions('apps/macos-x/screenshots/es/main.png').lossless, true)
-  assert.deepEqual(pngSize(resolve(ASSETS, 'brand/png/logo-512.png')), { width: 512, height: 512 })
+  assert.deepEqual(pngSize(resolve(ASSETS, 'brand/logo/png/amat-tech-square-512.png')), { width: 512, height: 512 })
   assert.ok(assetSize(SHOT, ASSETS).width > 0)
 })
 
@@ -37,10 +37,10 @@ test('imagen de Markdown', async () => {
 })
 
 test('imagen principal de la portada', () => {
-  const fm = { hero: { image: { src: '/assets/brand/png/logo-512.png', alt: 'AMAT' } } }
+  const fm = { hero: { image: { src: '/assets/brand/logo/png/amat-tech-square-512.png', alt: 'AMAT' } } }
   const link = heroImage(fm, ASSETS)
-  assert.deepEqual(fm.hero.image, { src: '/assets/brand/png/logo-512.webp', alt: 'AMAT', width: 512, height: 512, fetchpriority: 'high' })
-  assert.equal(link[1].href, '/assets/brand/png/logo-512.webp')
+  assert.deepEqual(fm.hero.image, { src: '/assets/brand/logo/png/amat-tech-square-512.webp', alt: 'AMAT', width: 512, height: 512, fetchpriority: 'high' })
+  assert.equal(link[1].href, '/assets/brand/logo/png/amat-tech-square-512.webp')
   assert.equal(heroImage({ title: 'x' }, ASSETS), null)
 })
 
@@ -48,8 +48,8 @@ test('el sitio compilado usa WebP y la portada precarga su imagen', () => {
   const dist = resolve(import.meta.dirname, '../../.vitepress/dist')
   if (!existsSync(resolve(dist, 'es/index.html'))) return // sin compilar
   const home = readFileSync(resolve(dist, 'es/index.html'), 'utf8')
-  assert.match(home, /<link rel="preload" as="image" href="\/assets\/brand\/png\/logo-512\.webp"/)
-  assert.match(home, /<img[^>]*src="\/assets\/brand\/png\/logo-512\.webp"[^>]*>/)
+  assert.match(home, /<link rel="preload" as="image" href="\/assets\/brand\/logo\/png\/amat-tech-square-512\.webp"/)
+  assert.match(home, /<img[^>]*src="\/assets\/brand\/logo\/png\/amat-tech-square-512\.webp"[^>]*>/)
   const guide = readFileSync(resolve(dist, 'es/apps/macos-file-transfer-client/user_guide.html'), 'utf8')
   for (const [, src] of guide.matchAll(/<img[^>]*src="(\/assets\/[^"]+)"/g)) {
     assert.ok(src.endsWith('.webp'), src)

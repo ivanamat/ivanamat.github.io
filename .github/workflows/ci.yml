@@ -71,8 +71,8 @@ jobs:
         working-directory: src
         run: npm ci --no-audit --no-fund
 
-      - name: Marca (copias de ivanamat/brand, H-54)
-        run: python3 .brand/check.py
+      - name: Marca (copias de ivanamat/brand, H-55)
+        run: python3 .brand/brand-sync check
 
       - name: Validar OpenSpec
         run: npx --yes @fission-ai/openspec@2.3.0 validate --all --strict --no-interactive

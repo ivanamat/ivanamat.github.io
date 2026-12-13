@@ -1,0 +1,68 @@
+/* Fuentes de la marca (H-57): Archivo y JetBrains Mono del paquete `fonts` (brand/fonts/, SIL OFL 1.1).
+   El tema de la marca ya las asigna a --vp-font-family-base y --vp-font-family-mono. Para volver a la
+   fuente del sistema: quitar la importación de este archivo en index.ts y activar el bloque del final
+   de custom.css. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-semi-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./brand/fonts/archivo/archivo-extra-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./brand/fonts/jetbrains-mono/jetbrains-mono-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./brand/fonts/jetbrains-mono/jetbrains-mono-medium.woff2') format('woff2');
+}

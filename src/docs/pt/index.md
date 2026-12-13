@@ -8,7 +8,7 @@ hero:
   text: "DevSecOps / AI Engineering"
   tagline: "Arquitetura de plataformas cloud-native e desenvolvimento assistido por IA com metodologias Spec-Driven (SDD)"
   image:
-    src: /assets/brand/png/logo-512.png
+    src: /assets/brand/logo/png/amat-tech-square-512.png
     alt: AMAT
   actions:
     - theme: brand

@@ -13,12 +13,12 @@ const archs = computed(() => data.value.requirements.arch.map((a) => t.value.arc
 </script>
 
 <template>
-  <div class="download">
+  <div class="download amat-card">
     <div class="main">
       <AppIcon :slug="data.slug" :size="88" />
       <div class="info">
         <template v-if="data.stable">
-          <a class="button" :href="downloadUrl(data.stable)" download>
+          <a class="button amat-button" :href="downloadUrl(data.stable)" download>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
             {{ t.download(data.name, data.stable.version) }}
           </a>
@@ -39,15 +39,11 @@ const archs = computed(() => data.value.requirements.arch.map((a) => t.value.arc
 </template>
 
 <style scoped>
-.download { margin: 24px 0; padding: 24px; border-radius: var(--app-card-radius); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); }
+/* Acabado de la marca: .amat-card y .amat-button (H-56). */
+.download { margin: 24px 0; padding: 24px; }
 .main { display: flex; gap: 22px; align-items: center; }
 .info { min-width: 0; }
-.button {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
-  background: var(--brand-red); color: #fff !important; font-weight: 600; text-decoration: none !important;
-  transition: background .2s;
-}
-.button:hover { background: var(--vp-button-brand-hover-bg); }
+.button { gap: 8px; padding: 10px 20px; }
 .meta { margin: 10px 0 0 !important; font-size: 14px; color: var(--vp-c-text-2); line-height: 1.5 !important; }
 .sha { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 .sha code { font-size: 12px !important; word-break: break-all; }
