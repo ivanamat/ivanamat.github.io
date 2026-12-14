@@ -3,6 +3,8 @@ title: "如何为网站生成 sitemap.xml：适用于 Mac 的 Sitemap Generator 
 description: "在 Mac 上免费生成任意网站的 sitemap.xml 网站地图：抓取整个网站，遵守 robots.txt 和 noindex，并导出为 XML、TXT、HTML、CSV 或 JSON 格式。"
 date: "2026-12-09"
 image: /assets/posts/sitemap-generator-0-2-1/og.png
+cover: /assets/posts/sitemap-generator-0-2-1/main-window.png
+app: macos-sitemap-generator
 ---
 
 # 如何用 Sitemap Generator 0.2.1 为网站生成 sitemap.xml

@@ -13,21 +13,24 @@ import { feed } from '../feeds.mjs'
 const root = resolve(import.meta.dirname, '../..')
 const docs = join(root, 'docs')
 
-test('publicaciones: las mismas en los seis idiomas, con fecha', () => {
-  const slugs = LANG_CODES.map((l) => loadPosts(docs, l).map((p) => `${p.slug}@${p.date}`).join(','))
+test('publicaciones: las mismas en los seis idiomas, con fecha, captura y aplicación', () => {
+  const slugs = LANG_CODES.map((l) => loadPosts(docs, l).map((p) => `${p.slug}@${p.date}@${p.cover}@${p.app}`).join(','))
   assert.ok(slugs[0].length > 0)
   assert.equal(new Set(slugs).size, 1)
 })
 
-test('publicación sin fecha o con imagen inexistente: se indica', () => {
+test('publicación sin fecha, con imagen o captura inexistente o con aplicación desconocida: se indica', () => {
   const copy = mkdtempSync(join(tmpdir(), 'posts-'))
   cpSync(docs, join(copy, 'docs'), { recursive: true })
   cpSync(join(root, 'assets'), join(copy, 'assets'), { recursive: true })
+  cpSync(join(root, 'apps'), join(copy, 'apps'), { recursive: true })
   const f = join(copy, 'docs/es/posts/file-transfer-0-2-0.md')
-  writeFileSync(f, readFileSync(f, 'utf8').replace(/^date: .*$/m, '').replace(/^image: .*$/m, 'image: /assets/posts/nada.png'))
+  writeFileSync(f, readFileSync(f, 'utf8').replace(/^date: .*$/m, '').replace(/^image: .*$/m, 'image: /assets/posts/nada.png').replace(/^cover: .*$/m, 'cover: /assets/posts/nada-ventana.png').replace(/^app: .*$/m, 'app: macos-nada'))
   const errors = checkSeo(copy)
   assert.ok(errors.some((e) => e.includes('falta la fecha')), errors.join('\n'))
   assert.ok(errors.some((e) => e.includes('no existe la imagen')), errors.join('\n'))
+  assert.ok(errors.some((e) => e.includes('no existe la captura')), errors.join('\n'))
+  assert.ok(errors.some((e) => e.includes('no existe la aplicación macos-nada')), errors.join('\n'))
 })
 
 test('RSS: canal del idioma, entrada con enlace, fecha e imagen', () => {

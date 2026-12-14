@@ -3,6 +3,8 @@ title: "File Transfer 0.2.0: S3, Android-Smartphones und sechs Sprachen"
 description: "Die neue Version von File Transfer für macOS bringt S3-Verbindungen, Zugriff auf Android-Smartphones per USB und die ganze Anwendung in sechs Sprachen."
 date: "2026-12-07"
 image: /assets/posts/file-transfer-0-2-0/og.png
+cover: /assets/posts/file-transfer-0-2-0/main-window.png
+app: macos-file-transfer-client
 ---
 
 # File Transfer 0.2.0: S3, Android-Smartphones und sechs Sprachen

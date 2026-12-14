@@ -1,5 +1,6 @@
 // Publicaciones: docs/<idioma>/posts/<slug>.md, con el mismo <slug> en los seis idiomas.
-// Frontmatter obligatorio: title, description, date (AAAA-MM-DD); opcional: image (ruta pública).
+// Frontmatter obligatorio: title, description, date (AAAA-MM-DD); opcional: image (ruta pública, para
+// compartir y el RSS), cover (captura del listado, H-58) y app (slug de src/apps/).
 // Lo usan seo.mts (BlogPosting), el listado (posts.data.mts) y scripts/feeds.mjs (RSS).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,6 +12,8 @@ export interface Post {
   description: string
   date: string
   image?: string
+  cover?: string
+  app?: string
 }
 
 /** Frontmatter sencillo (clave: valor en una línea, con o sin comillas). */
@@ -36,7 +39,7 @@ export function loadPosts(srcDir: string, lang: string): Post[] {
     .filter((f) => f.endsWith('.md') && f !== 'index.md')
     .map((f) => {
       const fm = frontmatter(readFileSync(join(dir, f), 'utf8'))
-      return { lang, slug: f.replace(/\.md$/, ''), title: fm.title, description: fm.description, date: fm.date, image: fm.image }
+      return { lang, slug: f.replace(/\.md$/, ''), title: fm.title, description: fm.description, date: fm.date, image: fm.image, cover: fm.cover, app: fm.app }
     })
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }

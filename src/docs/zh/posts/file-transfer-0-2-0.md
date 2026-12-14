@@ -3,6 +3,8 @@ title: "File Transfer 0.2.0：S3、Android 手机和六种语言"
 description: "适用于 macOS 的 File Transfer 新版本带来了 S3 连接、通过 USB 访问 Android 手机的功能，整个应用也全面支持六种语言，包括菜单、窗口、提示和用户手册。"
 date: "2026-12-07"
 image: /assets/posts/file-transfer-0-2-0/og.png
+cover: /assets/posts/file-transfer-0-2-0/main-window.png
+app: macos-file-transfer-client
 ---
 
 # File Transfer 0.2.0：S3、Android 手机和六种语言

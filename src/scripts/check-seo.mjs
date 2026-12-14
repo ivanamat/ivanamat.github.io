@@ -45,10 +45,13 @@ export function checkSeo(root) {
         if (!d) errors.push(`${rel}: falta «description» en el front matter`)
         else if (d.length < MIN || d.length > MAX) errors.push(`${rel}: la descripción tiene ${d.length} caracteres (entre ${MIN} y ${MAX})`)
       }
-      // Publicaciones (home-and-posts): fecha AAAA-MM-DD e imagen existente en assets/.
+      // Publicaciones (home-and-posts): fecha AAAA-MM-DD e imágenes existentes en assets/.
       if (/\/posts\/(?!index\.md$)[^/]+\.md$/.test(rel)) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '')) errors.push(`${rel}: falta la fecha (date: "AAAA-MM-DD")`)
         if (fm.image && !existsSync(join(root, fm.image.replace(/^\//, '')))) errors.push(`${rel}: no existe la imagen ${fm.image}`)
+        // Tarjeta del listado (H-58): captura y aplicación existentes.
+        if (fm.cover && !existsSync(join(root, fm.cover.replace(/^\//, '')))) errors.push(`${rel}: no existe la captura ${fm.cover}`)
+        if (fm.app && !existsSync(join(root, 'apps', fm.app, 'app.json'))) errors.push(`${rel}: no existe la aplicación ${fm.app}`)
       }
       // Imágenes sin texto alternativo (fuera de bloques de código).
       const body = md.replace(/```[\s\S]*?```/g, '')

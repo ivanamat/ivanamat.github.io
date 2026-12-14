@@ -3,6 +3,8 @@ title: "Como criar o sitemap.xml do seu site: Sitemap Generator 0.2.1 para Mac"
 description: "Gere grátis o sitemap.xml de qualquer site no seu Mac: rastreie o site, respeite robots.txt e noindex e exporte em XML, TXT, HTML, CSV ou JSON."
 date: "2026-12-09"
 image: /assets/posts/sitemap-generator-0-2-1/og.png
+cover: /assets/posts/sitemap-generator-0-2-1/main-window.png
+app: macos-sitemap-generator
 ---
 
 # Como criar o sitemap.xml do seu site com o Sitemap Generator 0.2.1
