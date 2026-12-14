@@ -158,3 +158,12 @@ Los logotipos, favicons, la imagen social, los iconos web de las apps, las fuent
 #### Scenario: Tarjeta del catálogo
 - **WHEN** se muestra una aplicación en el catálogo
 - **THEN** su tarjeta lleva la clase `amat-card` del tema de la marca y su componente no define colores propios
+
+### Requirement: Acabado de cristal de la marca
+El sitio MUST usar el acabado de cristal del tema de la marca en tarjetas y botones, con el foco que
+sigue al cursor (`amat-spotlight.js`), sin reglas propias que cambien el borde, el fondo o la sombra
+de las tarjetas con `:hover`.
+
+#### Scenario: Cursor sobre una publicación
+- **WHEN** el visitante pasa el cursor por una tarjeta de `/es/posts/`
+- **THEN** la tarjeta muestra el canto blanco y el foco de la marca, sin borde rojo
