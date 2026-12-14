@@ -1,6 +1,6 @@
 {
   "$description": "Escrito por brand-sync sync: no se edita a mano.",
-  "version": "0.7.0",
+  "version": "0.8.1",
   "packages": {
     "components-vitepress": "src/.vitepress/theme/brand/",
     "fonts": {
@@ -46,8 +46,9 @@
   "brand-sync": "9f0a189f3b649cd2823d4da3f601f4da6fd069b23c233f046d780f486514529d",
   "files": {
     ".brand/brand-sync": "9f0a189f3b649cd2823d4da3f601f4da6fd069b23c233f046d780f486514529d",
-    "src/.vitepress/theme/brand/README.md": "dbdca1106b164f7c765a375c3dd3ba88c9f64f70f5a71f3ca3d3cee922b43c1f",
-    "src/.vitepress/theme/brand/amat-vitepress.css": "54a288853c929e6e4adefc96ebbffe4b0b5b523918f95eae4679ff992788d85a",
+    "src/.vitepress/theme/brand/README.md": "3dd9d3988fde2489ebb8934d831a6b0261078b26a31d0598e33d35ef72e35641",
+    "src/.vitepress/theme/brand/amat-spotlight.js": "b9470504c3629df28ccda015fd0a8dac247a7b356b4b245c57f9ce6837e58727",
+    "src/.vitepress/theme/brand/amat-vitepress.css": "22b82094f6153495c615f229bcebd9f32dcb155f8d232f4732955876d4f1dbd6",
     "src/.vitepress/theme/brand/fonts/archivo/archivo-bold.woff2": "e289950dd907735e2d22f91b3af387fb5bf235f26dc45fb1b9133875d4b4b23d",
     "src/.vitepress/theme/brand/fonts/archivo/archivo-condensed-extra-bold.woff2": "3bba32d558fd57fe3b2bac33790035edc4241e69fb2dbdae0fca6cf0aecdaecb",
     "src/.vitepress/theme/brand/fonts/archivo/archivo-extra-bold.woff2": "8cc0e60eef220aac8cbd4835928eb7bb89514f2e1458d130004a9f0283ad1c79",

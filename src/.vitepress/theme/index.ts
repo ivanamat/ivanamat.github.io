@@ -12,6 +12,7 @@ import DownloadRedirect from './components/DownloadRedirect.vue'
 import PostList from './components/PostList.vue'
 import PostMeta from './components/PostMeta.vue'
 import './brand/amat-vitepress.css'
+import './brand/amat-spotlight.js'
 import './custom.css'
 
 declare global { interface Window { dataLayer?: unknown[] } }

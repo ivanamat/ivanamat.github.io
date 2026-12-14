@@ -41,7 +41,7 @@ h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; }
 .vendor { margin: 2px 0 0; font-size: 13px; color: var(--vp-c-text-2); }
 .summary { margin: 0; flex: 1; color: var(--vp-c-text-2); line-height: 1.55; font-size: 15px; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.badge { font-size: 12px; padding: 1px 10px; }
+.badge { font-size: 12px; padding: 3px 10px; }
 .links { display: flex; gap: 8px; }
 .btn { font-size: 14px; padding: 5px 14px; }
 </style>

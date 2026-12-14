@@ -41,9 +41,8 @@ const cover = (p: (typeof posts)[number]) => p.cover ?? p.image
 <style scoped>
 .post-list { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .post-rss { grid-column: 1 / -1; }
-/* Acabado de la marca: .amat-card (H-56); el borde del acento al pasar el puntero, como las tarjetas enlazadas. */
+/* Acabado de la marca: .amat-card de cristal, con su canto y su foco al pasar el puntero (H-56, H-59). */
 .post-card { overflow: hidden; }
-.post-card:hover { border-color: var(--amat-color-accent); }
 .vp-doc .post-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 /* Escenario (H-58): proporción fija y la captura entera, como una ventana de macOS. */
 .post-stage {

@@ -24,6 +24,7 @@ Este archivo viaja en el paquete `components-vitepress` de cada versión.
    import DefaultTheme from 'vitepress/theme-without-fonts'
    import './fonts.css'
    import './brand/amat-vitepress.css'
+   import './brand/amat-spotlight.js'
 
    export default DefaultTheme
    ```
@@ -31,8 +32,12 @@ Este archivo viaja en el paquete `components-vitepress` de cada versión.
 3. La línea Tech es la de por defecto. Para la Audiovisual, `data-amat-line="visual"` en `<html>`
    (con `head` en la configuración o un script del tema) o en un antepasado de la zona.
 
-Las tarjetas de la portada y del equipo llevan un glossy suave con intensidad 40; se cambia de 10 a
-100 con `--amat-card-gloss` en `:root` o en un componente (por ejemplo `.VPFeature`).
+Las tarjetas (`.amat-card` y las de la portada) son de cristal translúcido (B-56). Con `:hover`,
+tarjetas y botones muestran un canto blanco iluminado y un foco blanco suave que sigue al cursor; las
+tarjetas suben 2 px con un halo y, en claro, se oscurecen un poco. `amat-spotlight.js` pasa la
+posición del cursor (`--amat-spot-x`, `--amat-spot-y`); sin él, el foco queda arriba a la izquierda.
+Las insignias son planas (B-57) y el nombre de la portada va en rojo sangre en los dos modos (B-58).
+Bootstrap y SwiftUI mantienen el glossy suave, con la intensidad de `--amat-card-gloss`.
 
 La hoja ya incluye los tokens y los modos claro y oscuro (`html.dark`), que siguen al interruptor de
 VitePress. Solo cubre los componentes del tema por defecto de la versión indicada arriba: con otra

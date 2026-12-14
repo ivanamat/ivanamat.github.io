@@ -1,4 +1,4 @@
-{"version": "0.7.0", "packages": {
+{"version": "0.8.1", "packages": {
   "components-vitepress": "src/.vitepress/theme/brand/",
   "fonts": {"to": "src/.vitepress/theme/brand/fonts/", "files": ["*.woff2", "*/ofl.txt"]},
   "favicon": {"to": "src/assets/brand/favicon/", "files": ["*.png", "favicon.ico", "favicon.svg"]},

@@ -416,7 +416,7 @@ html:root {
   --vp-nav-screen-bg-color: var(--amat-color-surface);
   --vp-local-nav-bg-color: var(--amat-material-glass-background);
   --vp-sidebar-bg-color: var(--amat-color-surface-sunken);
-  --vp-home-hero-name-color: var(--amat-color-accent);
+  --vp-home-hero-name-color: var(--amat-color-action);
   --vp-local-search-bg: var(--amat-color-surface);
   --vp-local-search-result-bg: var(--amat-color-surface-raised);
   --vp-local-search-result-border: var(--amat-color-border);
@@ -1271,5 +1271,168 @@ a.amat-card-featured:focus-visible {
     border-color: ButtonText;
     color: ButtonText;
     forced-color-adjust: none;
+  }
+}
+:root {
+  --amat-crystal-glass: color-mix(in srgb, var(--amat-color-neutral-0) 55%, transparent);
+  --amat-crystal-glass-hover: color-mix(in srgb, var(--amat-color-neutral-200) 80%, transparent);
+  --amat-crystal-edge: color-mix(in srgb, var(--amat-color-neutral-1000) 9%, transparent);
+  --amat-crystal-inner: color-mix(in srgb, var(--amat-color-neutral-0) 95%, transparent);
+  --amat-crystal-rim: var(--amat-color-neutral-0);
+  --amat-crystal-rim-mid: color-mix(in srgb, var(--amat-color-neutral-500) 45%, transparent);
+  --amat-crystal-spot: color-mix(in srgb, var(--amat-color-neutral-0) 90%, transparent);
+  --amat-crystal-spot-mid: color-mix(in srgb, var(--amat-color-neutral-0) 40%, transparent);
+  --amat-crystal-spot-blend: normal;
+  --amat-crystal-halo: transparent;
+  --amat-crystal-lift: 0 14px 36px color-mix(in srgb, var(--amat-color-neutral-1000) 16%, transparent);
+}
+
+.dark {
+  --amat-crystal-glass: color-mix(in srgb, var(--amat-color-neutral-850) 45%, transparent);
+  --amat-crystal-glass-hover: var(--amat-crystal-glass);
+  --amat-crystal-edge: color-mix(in srgb, var(--amat-color-neutral-0) 10%, transparent);
+  --amat-crystal-inner: color-mix(in srgb, var(--amat-color-neutral-0) 16%, transparent);
+  --amat-crystal-rim-mid: color-mix(in srgb, var(--amat-color-neutral-0) 28%, transparent);
+  --amat-crystal-spot: color-mix(in srgb, var(--amat-color-neutral-0) 8.5%, transparent);
+  --amat-crystal-spot-mid: color-mix(in srgb, var(--amat-color-neutral-0) 3.5%, transparent);
+  --amat-crystal-spot-blend: plus-lighter;
+  --amat-crystal-halo: color-mix(in srgb, var(--amat-color-neutral-0) 22%, transparent);
+  --amat-crystal-lift: 0 18px 44px color-mix(in srgb, var(--amat-color-neutral-1000) 55%, transparent);
+}
+
+.amat-card, a.amat-card, .VPFeature, .VPFeature.link {
+  overflow: hidden;
+  border: 1px solid var(--amat-crystal-edge);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--amat-color-neutral-0) 16%, transparent), color-mix(in srgb, var(--amat-color-neutral-0) 3%, transparent) 42%, transparent 60%, color-mix(in srgb, var(--amat-color-neutral-0) 6%, transparent)), var(--amat-crystal-glass);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 0 var(--amat-crystal-inner), 0 8px 24px color-mix(in srgb, var(--amat-color-neutral-1000) 8%, transparent);
+  transition: box-shadow var(--amat-duration-normal) ease, transform var(--amat-duration-normal) ease, border-color var(--amat-duration-normal) ease, background-color var(--amat-duration-normal) ease;
+}
+
+.VPButton.alt,
+.amat-button-secondary {
+  border: 1px solid var(--amat-crystal-edge);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--amat-color-neutral-0) 22%, transparent), color-mix(in srgb, var(--amat-color-neutral-0) 4%, transparent) 55%, color-mix(in srgb, var(--amat-color-neutral-0) 10%, transparent)), var(--amat-crystal-glass);
+  backdrop-filter: blur(12px);
+  color: var(--vp-c-text-1);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 var(--amat-crystal-inner);
+}
+
+.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary {
+  position: relative;
+  isolation: isolate;
+}
+
+.VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary {
+  --amat-spot-size: 70px;
+}
+
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--amat-crystal-rim) 0%, var(--amat-crystal-rim-mid) 22%, transparent 42%, transparent 58%, var(--amat-crystal-rim-mid) 78%, var(--amat-crystal-rim) 100%);
+  mask: linear-gradient(var(--amat-color-neutral-1000) 0 0) content-box exclude, linear-gradient(var(--amat-color-neutral-1000) 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--amat-duration-normal) ease;
+}
+
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::before,
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary):hover::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(var(--amat-spot-size, 260px) circle at var(--amat-spot-x, 32%) var(--amat-spot-y, 30%), var(--amat-crystal-spot) 0%, var(--amat-crystal-spot-mid) 35%, transparent 70%);
+  mix-blend-mode: var(--amat-crystal-spot-blend);
+  pointer-events: none;
+  transition: opacity var(--amat-duration-normal) ease;
+}
+
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::before {
+  opacity: 0;
+}
+
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary):hover::after,
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary):hover::before {
+  opacity: 1;
+}
+
+:is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link):hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--amat-color-neutral-0) 50%, transparent);
+  background-color: var(--amat-crystal-glass-hover);
+  background-image: linear-gradient(160deg, color-mix(in srgb, var(--amat-color-neutral-0) 10%, transparent), transparent 50%);
+  box-shadow: inset 0 1px 0 var(--amat-color-neutral-0), 0 0 0 1px color-mix(in srgb, var(--amat-color-neutral-0) 25%, transparent), 0 0 30px var(--amat-crystal-halo), var(--amat-crystal-lift);
+}
+
+:is(.VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary):hover {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--amat-color-neutral-0) 70%, transparent), 0 0 18px var(--amat-crystal-halo), 0 0 0 1px color-mix(in srgb, var(--amat-color-neutral-0) 30%, transparent);
+}
+
+html:not(.dark) :is(.VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary) {
+  --amat-crystal-spot: color-mix(in srgb, var(--amat-color-neutral-0) 32%, transparent);
+  --amat-crystal-spot-mid: color-mix(in srgb, var(--amat-color-neutral-0) 12%, transparent);
+}
+
+.amat-badge,
+.amat-badge-neutral {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  line-height: 1.4;
+}
+
+.amat-badge {
+  background: var(--amat-line-gloss-bottom);
+  color: var(--amat-line-on-gloss);
+}
+
+.amat-badge-neutral {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
+
+.amat-badge::before,
+.amat-badge-neutral::before {
+  display: none;
+}
+
+.vp-doc a.amat-badge {
+  color: var(--amat-line-on-gloss);
+}
+
+.vp-doc a.amat-badge-neutral {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc a.amat-button-secondary,
+.vp-doc a.amat-button-secondary:hover {
+  color: var(--vp-c-text-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary),
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::before,
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::after {
+    transition: none;
+  }
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link):hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::before,
+  :is(.amat-card, a.amat-card, .VPFeature, .VPFeature.link, .VPButton.brand, .VPButton.alt, .amat-button, .amat-button-secondary)::after {
+    display: none;
   }
 }
