@@ -1,9 +1,30 @@
-/* Lo propio del sitio (H-56). Colores, tipografía, radios y acabado de la marca vienen del tema de la
-   marca (brand/amat-vitepress.css, paquete components-vitepress de ivanamat/brand con brand-sync, H-55):
-   aquí no se asigna ninguno. */
+/* Estética macOS: fuente del sistema (SF Pro en Mac), rojo de marca como acento y superficies neutras que
+   siguen el modo claro/oscuro del sistema. Los valores salen de los tokens de la marca (amat-tokens.css,
+   copia de ivanamat/brand con brand-sync, H-54); aquí solo se asignan a las variables de VitePress. */
 :root {
-  --app-card-radius: var(--amat-radius-xl);
-  --app-icon-radius: 22.5%;
+  --vp-font-family-base: var(--amat-font-family-base);
+  --vp-font-family-mono: var(--amat-font-family-mono);
+
+  --brand-red: var(--amat-brand-red);
+  --vp-c-brand-1: var(--amat-brand-text);
+  --vp-c-brand-2: var(--amat-brand-text-2);
+  --vp-c-brand-3: var(--amat-brand-red);
+  --vp-c-brand-soft: var(--amat-brand-soft);
+
+  --vp-home-hero-name-color: var(--brand-red);
+  --vp-button-brand-bg: var(--brand-red);
+  --vp-button-brand-hover-bg: var(--amat-brand-red-hover);
+  --vp-button-brand-active-bg: var(--amat-brand-red-active);
+
+  --app-card-radius: var(--amat-radius-card);
+  --app-icon-radius: var(--amat-radius-icon);
+}
+
+/* El modo oscuro (clase .dark de VitePress) ya cambia los tokens --amat-* en amat-tokens.css. */
+
+.VPHero .name,
+.VPHero .text {
+  letter-spacing: -0.02em;
 }
 
 /* Imágenes de contenido (capturas) con el aspecto de una ventana. */
@@ -146,12 +167,4 @@ textarea,
 }
 .VPSidebarItem.level-1:has(> .item > a[href*="/posts/"]) + .VPSidebarItem.level-1 {
   border-top: 1px solid var(--vp-c-divider);
-}
-
-/* Fuente del sistema (H-57): SF Pro en el Mac y la del sistema en el resto, elegida por Iván Amat el
-   2026-12-14 en lugar de Archivo. `html:root`, como el tema de la marca, para ganarle. Para pasar a
-   Archivo: borrar este bloque e importar ./fonts.css en index.ts, antes de la hoja de la marca. */
-html:root {
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
-  --vp-font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 }
