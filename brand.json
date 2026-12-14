@@ -1,6 +1,4 @@
 {"version": "0.8.1", "packages": {
-  "components-vitepress": "src/.vitepress/theme/brand/",
-  "fonts": {"to": "src/.vitepress/theme/brand/fonts/", "files": ["*.woff2", "*/ofl.txt"]},
   "favicon": {"to": "src/assets/brand/favicon/", "files": ["*.png", "favicon.ico", "favicon.svg"]},
   "logo": {"to": "src/assets/brand/logo/", "files": ["png/amat-tech-square-*.png"]},
   "social": {"to": "src/assets/brand/social/", "files": ["og/ivanamat-github-io.png"]},

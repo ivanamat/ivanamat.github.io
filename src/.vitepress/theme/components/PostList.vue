@@ -20,7 +20,7 @@ const cover = (p: (typeof posts)[number]) => p.cover ?? p.image
 <template>
   <div class="post-list">
     <p v-if="!list.length">{{ t.postEmpty }}</p>
-    <article v-for="p in list" :key="p.url" class="post-card amat-card">
+    <article v-for="p in list" :key="p.url" class="post-card">
       <a :href="withBase(p.url)" class="post-link">
         <div v-if="cover(p)" class="post-stage">
           <img :src="withBase(webpPath(cover(p)!))" alt="" class="post-image" loading="lazy" />
@@ -41,8 +41,15 @@ const cover = (p: (typeof posts)[number]) => p.cover ?? p.image
 <style scoped>
 .post-list { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .post-rss { grid-column: 1 / -1; }
-/* Acabado de la marca: .amat-card de cristal, con su canto y su foco al pasar el puntero (H-56, H-59). */
-.post-card { overflow: hidden; }
+/* Tarjeta del sitio (H-60): la de antes de la marca v2, con la disposición de H-58. */
+.post-card {
+  border-radius: var(--app-card-radius);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.post-card:hover { border-color: var(--vp-c-brand-2); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
 .vp-doc .post-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 /* Escenario (H-58): proporción fija y la captura entera, como una ventana de macOS. */
 .post-stage {

@@ -2,14 +2,6 @@
   "$description": "Escrito por brand-sync sync: no se edita a mano.",
   "version": "0.8.1",
   "packages": {
-    "components-vitepress": "src/.vitepress/theme/brand/",
-    "fonts": {
-      "to": "src/.vitepress/theme/brand/fonts/",
-      "files": [
-        "*.woff2",
-        "*/ofl.txt"
-      ]
-    },
     "favicon": {
       "to": "src/assets/brand/favicon/",
       "files": [
@@ -46,20 +38,6 @@
   "brand-sync": "9f0a189f3b649cd2823d4da3f601f4da6fd069b23c233f046d780f486514529d",
   "files": {
     ".brand/brand-sync": "9f0a189f3b649cd2823d4da3f601f4da6fd069b23c233f046d780f486514529d",
-    "src/.vitepress/theme/brand/README.md": "3dd9d3988fde2489ebb8934d831a6b0261078b26a31d0598e33d35ef72e35641",
-    "src/.vitepress/theme/brand/amat-spotlight.js": "b9470504c3629df28ccda015fd0a8dac247a7b356b4b245c57f9ce6837e58727",
-    "src/.vitepress/theme/brand/amat-vitepress.css": "22b82094f6153495c615f229bcebd9f32dcb155f8d232f4732955876d4f1dbd6",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-bold.woff2": "e289950dd907735e2d22f91b3af387fb5bf235f26dc45fb1b9133875d4b4b23d",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-condensed-extra-bold.woff2": "3bba32d558fd57fe3b2bac33790035edc4241e69fb2dbdae0fca6cf0aecdaecb",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-extra-bold.woff2": "8cc0e60eef220aac8cbd4835928eb7bb89514f2e1458d130004a9f0283ad1c79",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-italic.woff2": "84377d8fd063525351f583e315bf665c8af931ffe47bae7dc53c920b1adb2625",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-medium.woff2": "15a9502c5af2e23747c2e32bd739b1c86ed4b88d6b9f5a5dd9c57cb6625eb51b",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-regular.woff2": "b315af549bc79d980abe0bca0a648ecfa0106be1bf205bf9ed809e6381f24d0a",
-    "src/.vitepress/theme/brand/fonts/archivo/archivo-semi-bold.woff2": "5eb4dd14550d2c8771c20a8907fb17f0e9bcf57aa017fbc2cf571897b23a4135",
-    "src/.vitepress/theme/brand/fonts/archivo/ofl.txt": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
-    "src/.vitepress/theme/brand/fonts/jetbrains-mono/jetbrains-mono-medium.woff2": "086c48dfbea9ddaff1320f7e09399b8e2924e88ce67453721255db3bdbb5a353",
-    "src/.vitepress/theme/brand/fonts/jetbrains-mono/jetbrains-mono-regular.woff2": "a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2",
-    "src/.vitepress/theme/brand/fonts/jetbrains-mono/ofl.txt": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad",
     "src/assets/apps/macos-file-transfer-client/icon/icon-1024.png": "665b2386a5e89487cbe03a8dae00b0b6aeb5d807c51f455228dcf1988a8c19cb",
     "src/assets/apps/macos-file-transfer-client/icon/icon-128.png": "1af6e1227859f9fadc850c794695efce26a37c3712731d884643ddba9d8ffeb0",
     "src/assets/apps/macos-file-transfer-client/icon/icon-16.png": "3e75e19fff0b0616f73cfb6e2a5b2d61f1f76872bcf760e05cb9183c81522bb8",

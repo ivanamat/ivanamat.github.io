@@ -7,7 +7,7 @@
 
 ## 2. Revisión
 
-- [ ] 2.1 `npm test`, `check:i18n`, `check:naming`, `check:seo`, `check:issue-forms`, `docs:build` y
+- [x] 2.1 `npm test`, `check:i18n`, `check:naming`, `check:seo`, `check:issue-forms`, `docs:build` y
   capturas en claro y oscuro.
 
 ## Workflow follow-up
