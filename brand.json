@@ -1,6 +1,6 @@
 {"version": "0.8.1", "packages": {
   "favicon": {"to": "src/assets/brand/favicon/", "files": ["*.png", "favicon.ico", "favicon.svg"]},
-  "logo": {"to": "src/assets/brand/logo/", "files": ["png/amat-tech-square-*.png"]},
+  "logo": {"to": "src/assets/brand/logo/", "files": ["png/amat-tech-square-*.png", "png/amat-tech-flat-128.png"]},
   "social": {"to": "src/assets/brand/social/", "files": ["og/ivanamat-github-io.png"]},
   "app-icon-macos-file-transfer-client": {"to": "src/assets/apps/macos-file-transfer-client/icon/", "files": ["icon-*.png"]},
   "app-icon-macos-sitemap-generator": {"to": "src/assets/apps/macos-sitemap-generator/icon/", "files": ["icon-*.png"]}

@@ -17,7 +17,6 @@ export interface LocaleUI {
   install: string
   guide: string
   copyright: (year: number) => string
-  footer: string
   privacy: string
   cookiePrefs: string
   outline: string
@@ -48,7 +47,6 @@ export const ui: Record<string, LocaleUI> = {
     install: 'Instalación',
     guide: 'Guía de uso',
     copyright: (y) => `© ${y} Iván Amat. Todos los derechos reservados.`,
-    footer: "Software para macOS de Iván Amat.",
     privacy: 'Privacidad y cookies',
     cookiePrefs: 'Preferencias de cookies',
     outline: 'En esta página',
@@ -86,7 +84,6 @@ export const ui: Record<string, LocaleUI> = {
     install: 'Installation',
     guide: 'User guide',
     copyright: (y) => `© ${y} Iván Amat. All rights reserved.`,
-    footer: "Software for macOS by Iván Amat.",
     privacy: 'Privacy and cookies',
     cookiePrefs: 'Cookie preferences',
     outline: 'On this page',
@@ -124,7 +121,6 @@ export const ui: Record<string, LocaleUI> = {
     install: 'Installation',
     guide: 'Guide d’utilisation',
     copyright: (y) => `© ${y} Iván Amat. Tous droits réservés.`,
-    footer: "Logiciels pour macOS d’Iván Amat.",
     privacy: 'Confidentialité et cookies',
     cookiePrefs: 'Préférences de cookies',
     outline: 'Sur cette page',
@@ -162,7 +158,6 @@ export const ui: Record<string, LocaleUI> = {
     install: 'Installation',
     guide: 'Benutzerhandbuch',
     copyright: (y) => `© ${y} Iván Amat. Alle Rechte vorbehalten.`,
-    footer: "Software für macOS von Iván Amat.",
     privacy: 'Datenschutz und Cookies',
     cookiePrefs: 'Cookie-Einstellungen',
     outline: 'Auf dieser Seite',
@@ -200,7 +195,6 @@ export const ui: Record<string, LocaleUI> = {
     install: 'Instalação',
     guide: 'Guia de uso',
     copyright: (y) => `© ${y} Iván Amat. Todos os direitos reservados.`,
-    footer: "Software para macOS de Iván Amat.",
     privacy: 'Privacidade e cookies',
     cookiePrefs: 'Preferências de cookies',
     outline: 'Nesta página',
@@ -238,7 +232,6 @@ export const ui: Record<string, LocaleUI> = {
     install: '安装',
     guide: '使用指南',
     copyright: (y) => `© ${y} Iván Amat。保留所有权利。`,
-    footer: "Iván Amat 的 macOS 软件。",
     privacy: '隐私与 Cookie',
     cookiePrefs: 'Cookie 偏好设置',
     outline: '本页内容',
@@ -315,7 +308,7 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
             sidebar: { [`/${code}/apps/`]: sidebar(code, apps), [`/${code}/posts/`]: postsSidebar(code) },
             footer: {
               // El enlace de preferencias lo atiende ConsentBanner.vue (data-consent-open).
-              message: `${t.footer} · <a href="/${code}/privacy">${t.privacy}</a> · <a href="#cookie-preferences" data-consent-open>${t.cookiePrefs}</a>`,
+              message: `<a href="/${code}/privacy">${t.privacy}</a> · <a href="#cookie-preferences" data-consent-open>${t.cookiePrefs}</a>`,
               copyright: t.copyright(year),
             },
             outline: { label: t.outline, level: [2, 3] },

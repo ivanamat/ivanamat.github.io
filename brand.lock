@@ -13,7 +13,8 @@
     "logo": {
       "to": "src/assets/brand/logo/",
       "files": [
-        "png/amat-tech-square-*.png"
+        "png/amat-tech-square-*.png",
+        "png/amat-tech-flat-128.png"
       ]
     },
     "social": {
@@ -73,6 +74,7 @@
     "src/assets/brand/favicon/icon-192.png": "105e2fc24d304bfa2f9e8914bc8ae9cb193293fd45da7d16a4b748295bb6c729",
     "src/assets/brand/favicon/icon-512.png": "8b1d99681c7c5a322c6dde340b26af466c369332c7ad96f36d1975300e60e3ea",
     "src/assets/brand/favicon/icon-maskable-512.png": "b2e28d427d5124442252f79d99ff0ff768bb8e9ddc9193398f555d8888b530e3",
+    "src/assets/brand/logo/png/amat-tech-flat-128.png": "448bd700a4fed8af4f89cd3c0419ccdafb5240d2550b493e1450982eaf035f6e",
     "src/assets/brand/logo/png/amat-tech-square-1024.png": "5b2eb2dc2979dc446bf651c3401e4a254ea287f718992436bd8d61003bb1363e",
     "src/assets/brand/logo/png/amat-tech-square-128.png": "56b32cee8f189ec30f0311ab9fc8a6f00ec1198b2e32070fc35bd347ba1383ef",
     "src/assets/brand/logo/png/amat-tech-square-256.png": "ea01f13abec3e6fd3bee45fdccb62f6c5f6cd287c18ae40a59ac02e03b245c96",

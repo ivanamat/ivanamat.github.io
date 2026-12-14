@@ -168,3 +168,13 @@ textarea,
 .VPSidebarItem.level-1:has(> .item > a[href*="/posts/"]) + .VPSidebarItem.level-1 {
   border-top: 1px solid var(--vp-c-divider);
 }
+
+/* El mismo pie en todas las páginas (H-61): VitePress lo oculta cuando hay barra lateral. */
+.VPFooter.has-sidebar { display: block; }
+.VPFooter.has-sidebar .container p { text-align: center; }
+@media (min-width: 960px) {
+  .VPFooter.has-sidebar { padding-left: calc(var(--vp-sidebar-width) + 32px); }
+}
+@media (min-width: 1440px) {
+  .VPFooter.has-sidebar { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) + 32px); }
+}

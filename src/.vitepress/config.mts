@@ -74,7 +74,7 @@ export default defineConfig({
     )
   },
   themeConfig: {
-    logo: { src: '/assets/brand/logo/png/amat-tech-square-128.webp', alt: 'AMAT', width: 24, height: 24 },
+    logo: { src: '/assets/brand/logo/png/amat-tech-flat-128.webp', alt: 'AMAT', width: 24, height: 24 },
     siteTitle: 'Iván Amat',
     socialLinks: [{ icon: 'github', link: 'https://github.com/ivanamat' }],
     search: { provider: 'local', options: { locales: searchLocales } },
