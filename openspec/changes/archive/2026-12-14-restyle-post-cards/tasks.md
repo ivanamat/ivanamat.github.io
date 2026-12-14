@@ -13,7 +13,7 @@
 ## 3. Revisión
 
 - [x] 3.1 `npm test`, `check:i18n`, `check:naming`, `check:seo`, `check:issue-forms` y `docs:build`.
-- [ ] 3.2 Capturas del listado en claro y oscuro, escritorio y móvil; aprobación de Iván Amat.
+- [x] 3.2 Capturas del listado en claro y oscuro, escritorio y móvil; aprobación de Iván Amat.
 
 ## Workflow follow-up
 
