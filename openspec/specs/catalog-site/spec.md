@@ -149,7 +149,7 @@ El botón principal de la portada de las aplicaciones (`/<idioma>/apps/`) DEBE (
 - **THEN** llega a `/es/apps/all`
 
 ### Requirement: Recursos de marca desde ivanamat/brand
-Los logotipos, favicons, la imagen social, los iconos web de las apps, las fuentes y el tema de la marca DEBEN (MUST) ser copias sin editar de una versión de `ivanamat/brand`, declaradas por paquetes en `brand.json` (`brand-sync` v2, solo con los archivos que usa el sitio) y comprobadas en el CI con `.brand/brand-sync check` (H-54, H-55). Los colores y el acabado de los componentes del sitio DEBEN (MUST) salir del tema de la marca y de sus clases `.amat-*`, sin recetas propias (H-56).
+Los logotipos, favicons, la imagen social y los iconos web de las apps DEBEN (MUST) ser copias sin editar de una versión de `ivanamat/brand`, declaradas por paquetes en `brand.json` (`brand-sync` v2, solo con los archivos que usa el sitio) y comprobadas en el CI con `.brand/brand-sync check` (H-54, H-55). El aspecto del sitio DEBE (MUST) seguir siendo el de antes de la marca v2 (`amat-tokens.css` y `custom.css`) hasta que se decida el estilo nuevo (H-60).
 
 #### Scenario: Logotipo editado en el hub
 - **WHEN** se modifica `src/assets/brand/logo/png/amat-tech-square-128.png` sin pasar por `brand`
@@ -157,13 +157,4 @@ Los logotipos, favicons, la imagen social, los iconos web de las apps, las fuent
 
 #### Scenario: Tarjeta del catálogo
 - **WHEN** se muestra una aplicación en el catálogo
-- **THEN** su tarjeta lleva la clase `amat-card` del tema de la marca y su componente no define colores propios
-
-### Requirement: Acabado de cristal de la marca
-El sitio MUST usar el acabado de cristal del tema de la marca en tarjetas y botones, con el foco que
-sigue al cursor (`amat-spotlight.js`), sin reglas propias que cambien el borde, el fondo o la sombra
-de las tarjetas con `:hover`.
-
-#### Scenario: Cursor sobre una publicación
-- **WHEN** el visitante pasa el cursor por una tarjeta de `/es/posts/`
-- **THEN** la tarjeta muestra el canto blanco y el foco de la marca, sin borde rojo
+- **THEN** su tarjeta usa el estilo del sitio de antes de la marca v2, sin las clases `.amat-*`
